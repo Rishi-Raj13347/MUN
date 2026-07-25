@@ -7,6 +7,10 @@ import { RulesOfProcedure } from "@/components/sections/RulesOfProcedure";
 import { VenueMap } from "@/components/sections/VenueMap";
 import { CountryMatrix } from "@/components/sections/CountryMatrix";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
+import { Button } from "@/components/ui/moving-border";
+import { HoverEffect } from "@/components/ui/card-hover-effect";
+import { SparklesCore } from "@/components/ui/sparkles";
 
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,7 +50,7 @@ export default function LandingPage() {
         <div className="hidden md:flex items-center gap-4">
           <ThemeToggle />
           <a
-            href="#register"
+            href="/register"
             className="flex items-center gap-2 border border-black/30 dark:border-white/30 hover:border-black/60 dark:hover:border-white/60 px-6 py-3 text-xs tracking-widest uppercase hover:bg-black/5 dark:hover:bg-white/10 transition-all text-black dark:text-white group"
           >
             REGISTER
@@ -103,7 +107,7 @@ export default function LandingPage() {
             </a>
           ))}
           <a
-            href="#register"
+            href="/register"
             onClick={() => setMenuOpen(false)}
             className="mt-8 flex items-center gap-2 border border-black/30 dark:border-white/30 px-8 py-4 text-xs tracking-widest uppercase hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-500 ease-out text-black dark:text-white"
             style={{
@@ -128,24 +132,26 @@ export default function LandingPage() {
           </span>
         </div>
 
-        <h1 className="animate-fade-up-delay-1 font-podium text-black dark:text-white uppercase leading-[0.92] tracking-tight text-[clamp(2.8rem,8vw,7rem)]">
-          <span className="block">Model</span>
-          <span className="block text-black/90 dark:text-white/90">United</span>
-          <span className="block text-black/50 dark:text-white/50">Nations.</span>
-        </h1>
+        <TextGenerateEffect 
+          words="Model \n United \n Nations." 
+          className="animate-fade-up-delay-1 font-podium text-black dark:text-white uppercase leading-[0.92] tracking-tight text-[clamp(2.8rem,8vw,7rem)]"
+        />
 
         <p className="animate-fade-up-delay-2 mt-6 lg:mt-8 text-black/70 dark:text-white/70 text-sm sm:text-base font-inter leading-relaxed max-w-md">
           A two-day conference where delegates debate, negotiate, and draft resolutions on the issues shaping the world — <strong className="text-black dark:text-white font-semibold">chaired by a trained Executive Board.</strong>
         </p>
 
         <div className="animate-fade-up-delay-3 mt-8 lg:mt-10 flex flex-wrap items-center gap-4 sm:gap-6">
-          <a
-            href="#register"
+          <Button
+            as="a"
+            href="/register"
+            borderRadius="0"
+            containerClassName="w-auto h-auto"
             className="flex items-center gap-2 bg-black dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 border border-black dark:border-white px-5 sm:px-7 py-3 sm:py-4 text-[11px] sm:text-xs tracking-widest uppercase text-white dark:text-black font-semibold transition-colors group"
           >
             REGISTER NOW
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          </Button>
 
           <a
             href="#committees"
@@ -193,25 +199,16 @@ export default function LandingPage() {
             <h2 className="font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">THE COMMITTEES</h2>
             <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mb-16">Explore the diverse councils simulating global diplomacy. Each committee is designed to challenge delegates on pressing international issues.</p>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { code: "UNGA", name: "General Assembly", agenda: "Addressing the geopolitical implications of artificial intelligence in warfare.", diff: "Beginner" },
-                { code: "UNSC", name: "Security Council", agenda: "Emergency session on the escalating crisis in the South China Sea.", diff: "Advanced" },
-                { code: "UNHRC", name: "Human Rights Council", agenda: "Protecting the rights of climate refugees globally.", diff: "Intermediate" },
-                { code: "WHO", name: "World Health Org", agenda: "Formulating a global response framework for antibiotic resistance.", diff: "Intermediate" },
-                { code: "AIPPM", name: "All India Political Parties Meet", agenda: "Reviewing the Uniform Civil Code and its socio-political impact.", diff: "Advanced" },
-                { code: "IPC", name: "Int. Press Corps", agenda: "Documenting the conference through journalism and photography.", diff: "All Levels" },
-              ].map(c => (
-                <div key={c.code} className="border border-black/10 dark:border-white/10 p-8 hover:border-black/40 dark:hover:border-white/40 transition-colors bg-black/5 dark:bg-white/5 group">
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="text-black/50 dark:text-white/50 font-podium text-xl tracking-widest uppercase">{c.code}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-black/40 dark:text-white/40 border border-black/10 dark:border-white/10 px-2 py-1">{c.diff}</span>
-                  </div>
-                  <h3 className="text-black dark:text-white font-podium text-3xl mb-3 group-hover:text-black/80 dark:group-hover:text-white/80 transition-colors uppercase">{c.name}</h3>
-                  <p className="text-black/60 dark:text-white/60 font-inter text-sm leading-relaxed">{c.agenda}</p>
-                </div>
-              ))}
-            </div>
+            <HoverEffect 
+              items={[
+                { link: "#", title: "General Assembly", description: "Addressing the geopolitical implications of artificial intelligence in warfare.", code: "UNGA", diff: "Beginner" },
+                { link: "#", title: "Security Council", description: "Emergency session on the escalating crisis in the South China Sea.", code: "UNSC", diff: "Advanced" },
+                { link: "#", title: "Human Rights Council", description: "Protecting the rights of climate refugees globally.", code: "UNHRC", diff: "Intermediate" },
+                { link: "#", title: "World Health Org", description: "Formulating a global response framework for antibiotic resistance.", code: "WHO", diff: "Intermediate" },
+                { link: "#", title: "All India Political Parties Meet", description: "Reviewing the Uniform Civil Code and its socio-political impact.", code: "AIPPM", diff: "Advanced" },
+                { link: "#", title: "Int. Press Corps", description: "Documenting the conference through journalism and photography.", code: "IPC", diff: "All Levels" },
+              ]}
+            />
           </div>
         </section>
 
@@ -248,7 +245,19 @@ export default function LandingPage() {
 
         <section id="register" className="px-6 sm:px-10 lg:px-16 py-16 sm:py-24 border-t border-black/10 dark:border-white/10">
           <div className="max-w-7xl mx-auto text-center">
-            <h2 className="font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">REGISTRATION TIERS</h2>
+            <div className="relative">
+              <h2 className="relative z-20 font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">REGISTRATION TIERS</h2>
+              <div className="w-full max-w-[40rem] h-32 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-difference dark:mix-blend-normal opacity-50 dark:opacity-100">
+                <SparklesCore
+                  background="transparent"
+                  minSize={0.4}
+                  maxSize={1.2}
+                  particleDensity={80}
+                  className="w-full h-full"
+                  particleColor="#ffffff"
+                />
+              </div>
+            </div>
             <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mx-auto mb-16">Choose your registration type. Early registration is recommended as committees fill up quickly.</p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
@@ -269,7 +278,7 @@ export default function LandingPage() {
                       </li>
                     ))}
                   </ul>
-                  <a href="#register" className="block text-center w-full py-4 border border-black/20 dark:border-white/20 hover:border-black dark:hover:border-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-black dark:text-white text-xs tracking-widest uppercase">
+                  <a href="/register" className="block text-center w-full py-4 border border-black/20 dark:border-white/20 hover:border-black dark:hover:border-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-black dark:text-white text-xs tracking-widest uppercase">
                     Select Tier
                   </a>
                 </div>
