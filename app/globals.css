@@ -6,6 +6,7 @@
 @theme {
   --font-podium: "FSP DEMO - PODIUM Sharp 4.11", sans-serif;
   --font-inter: "Inter", sans-serif;
+  
   --animate-fade-up: fade-up 0.8s ease-out forwards;
   --animate-fade-in: fade-in 0.8s ease-out forwards;
   --animate-scale-in: scale-in 0.8s ease-out forwards;
