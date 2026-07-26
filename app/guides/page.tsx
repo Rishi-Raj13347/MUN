@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { createClient } from "@/lib/supabase/server";
+
 import { PasscodeForm } from "./PasscodeForm";
 import { ArrowLeft, Download } from "lucide-react";
 import Link from "next/link";
@@ -15,42 +15,25 @@ export default async function GuidesPage() {
   }
 
   // 2. Fetch Data
-  const supabase = await createClient();
-  
-  if (!supabase) {
-    return (
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center p-6 text-black dark:text-white font-inter text-center">
-        Database connection not available yet. Please add your Supabase environment variables.
-      </div>
-    );
-  }
-
-  const { data: guides, error } = await supabase
-    .from("background_guides")
-    .select(`
-      id,
-      title,
-      file_path,
-      uploaded_at,
-      committee:committees (
-        code,
-        name
-      )
-    `)
-    .order("uploaded_at", { ascending: false });
-
-  // Generate signed URLs for all guides
-  const guidesWithUrls = await Promise.all((guides || []).map(async (g) => {
-    const { data: urlData } = await supabase
-      .storage
-      .from('guides') // The bucket name
-      .createSignedUrl(g.file_path, 3600); // 1 hour expiry
-    
-    return {
-      ...g,
-      downloadUrl: urlData?.signedUrl || null
-    };
-  }));
+  // Return static mock data instead of connecting to Supabase
+  const guidesWithUrls = [
+    {
+      id: "g1",
+      title: "UNGA Background Guide",
+      file_path: "unga-guide.pdf",
+      uploaded_at: new Date().toISOString(),
+      committee: { code: "UNGA", name: "General Assembly" },
+      downloadUrl: "#"
+    },
+    {
+      id: "g2",
+      title: "UNSC Background Guide",
+      file_path: "unsc-guide.pdf",
+      uploaded_at: new Date().toISOString(),
+      committee: { code: "UNSC", name: "Security Council" },
+      downloadUrl: "#"
+    }
+  ];
 
   // Group by committee
   const groupedGuides = guidesWithUrls.reduce((acc, guide) => {

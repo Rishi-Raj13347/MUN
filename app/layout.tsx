@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KPSMUN 2026 | Krishna Public School",
+  title: "MUN 2026 | Krishna Public School",
   description: "A two-day conference where delegates debate, negotiate, and draft resolutions on the issues shaping the world.",
 };
 

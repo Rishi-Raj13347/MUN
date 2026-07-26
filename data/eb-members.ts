@@ -12,7 +12,7 @@ export const ebMembers = [
     name: "Aarav Sharma",
     role: "Director-General",
     committee_id: null,
-    bio: "Aarav brings a wealth of experience in logistics and event management, ensuring KPSMUN runs flawlessly.",
+    bio: "Aarav brings a wealth of experience in logistics and event management, ensuring MUN runs flawlessly.",
     photo_url: null,
   },
   {

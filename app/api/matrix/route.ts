@@ -1,34 +1,36 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
 
 export const revalidate = 60; // Cache for 60 seconds at the edge if possible
 
 export async function GET() {
-  const supabase = await createClient();
-  
-  if (!supabase) {
-    return NextResponse.json({ error: "Supabase not configured" }, { status: 503 });
-  }
+  // Return mock data instead of using Supabase
+  const matrix = [
+    {
+      id: "1",
+      country_name: "United States",
+      status: "available",
+      committee: { id: "c1", code: "UNGA", name: "General Assembly" }
+    },
+    {
+      id: "2",
+      country_name: "China",
+      status: "allotted",
+      committee: { id: "c1", code: "UNGA", name: "General Assembly" }
+    },
+    {
+      id: "3",
+      country_name: "India",
+      status: "pending",
+      committee: { id: "c2", code: "UNSC", name: "Security Council" }
+    },
+    {
+      id: "4",
+      country_name: "Russia",
+      status: "available",
+      committee: { id: "c2", code: "UNSC", name: "Security Council" }
+    }
+  ];
 
-  // Fetch committees and countries_portfolios
-  const { data: matrix, error } = await supabase
-    .from("countries_portfolios")
-    .select(`
-      id,
-      country_name,
-      status,
-      committee:committees (
-        id,
-        code,
-        name
-      )
-    `)
-    .order('country_name', { ascending: true });
-
-  if (error) {
-    console.error("Matrix fetch error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ matrix });
+  return NextResponse.json({ data: matrix });
 }
+// Force Next.js to recompile

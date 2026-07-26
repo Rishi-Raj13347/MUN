@@ -100,7 +100,7 @@ export function RegistrationForm() {
           <div className="space-y-4 font-inter text-sm">
             <div className="flex gap-4">
               <span className="text-black/50 dark:text-white/50 w-24 tracking-widest uppercase text-xs">UPI</span>
-              <span className="text-black dark:text-white font-medium">kpsmun2026@sbi</span>
+              <span className="text-black dark:text-white font-medium">mun2026@sbi</span>
             </div>
             <div className="flex gap-4">
               <span className="text-black/50 dark:text-white/50 w-24 tracking-widest uppercase text-xs">A/C Transfer</span>

@@ -9,7 +9,7 @@ export function EBProfiles() {
     <section id="executive-board" className="px-6 sm:px-10 lg:px-16 py-16 sm:py-24 border-t border-black/10 dark:border-white/10 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <h2 className="font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">EXECUTIVE BOARD</h2>
-        <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mb-16">Meet the experienced Secretariat and Committee Directors steering the debate at KPSMUN 2026.</p>
+        <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mb-16">Meet the experienced Secretariat and Committee Directors steering the debate at MUN 2026.</p>
         
         {/* Secretariat */}
         <h3 className="font-podium text-2xl text-black dark:text-white mb-8 border-b border-black/10 dark:border-white/10 pb-4 tracking-widest uppercase">Secretariat</h3>

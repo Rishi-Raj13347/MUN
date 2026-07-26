@@ -32,7 +32,7 @@ export default function LandingPage() {
       {/* Navbar */}
       <nav className="relative z-40 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-5 lg:py-7">
         <div className="font-podium text-black dark:text-white uppercase text-2xl sm:text-3xl tracking-wider select-none">
-          KPSMUN
+          MUN
         </div>
 
         <div className="hidden md:flex items-center gap-8">
@@ -80,7 +80,7 @@ export default function LandingPage() {
       >
         <div className="flex items-center justify-between px-6 sm:px-10 py-5">
           <div className="font-podium text-black dark:text-white uppercase text-2xl sm:text-3xl tracking-wider select-none">
-            KPSMUN
+            MUN
           </div>
           <button
             onClick={() => setMenuOpen(false)}
@@ -291,11 +291,11 @@ export default function LandingPage() {
         <footer className="relative border-t border-black/10 dark:border-white/10 px-6 sm:px-10 lg:px-16 py-32 text-center overflow-hidden">
           {/* Creative Background Watermark */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[clamp(8rem,25vw,25rem)] font-podium text-black/[0.02] dark:text-white/[0.02] uppercase select-none pointer-events-none tracking-tighter whitespace-nowrap">
-            KPSMUN
+            MUN
           </div>
           
           <div className="relative z-10">
-            <div className="font-podium text-black dark:text-white text-4xl mb-6 uppercase tracking-widest">KPSMUN 2026</div>
+            <div className="font-podium text-black dark:text-white text-4xl mb-6 uppercase tracking-widest">MUN 2026</div>
             <p className="font-inter text-black/50 dark:text-white/50 text-sm mb-12">Krishna Public School, Sarona, Raipur, Chhattisgarh 492099</p>
             <div className="flex flex-wrap justify-center gap-6 sm:gap-12 mb-16">
               {["Instagram", "LinkedIn", "Email"].map(link => (
@@ -305,7 +305,7 @@ export default function LandingPage() {
               ))}
             </div>
             <div className="text-[10px] tracking-widest text-black/20 dark:text-white/20 uppercase font-inter">
-              © 2026 KPSMUN. All rights reserved.
+              © 2026 MUN. All rights reserved.
             </div>
           </div>
         </footer>

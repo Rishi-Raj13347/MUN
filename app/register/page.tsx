@@ -31,7 +31,7 @@ export default function RegisterPage() {
             />
           </div>
           <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mx-auto">
-            Secure your seat at KPSMUN 2026. Complete the multi-step form below to reserve your committee and portfolio preferences. 
+            Secure your seat at MUN 2026. Complete the multi-step form below to reserve your committee and portfolio preferences. 
           </p>
         </div>
 
