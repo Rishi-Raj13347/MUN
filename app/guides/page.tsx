@@ -72,7 +72,7 @@ export default async function GuidesPage() {
                   {items.map(guide => (
                     <div key={guide.id} className="border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] p-6 group hover:border-black/40 dark:hover:border-white/40 transition-colors flex flex-col h-full">
                       <h3 className="font-podium text-xl text-black dark:text-white mb-2 uppercase leading-tight">{guide.title}</h3>
-                      <div className="text-black/40 dark:text-white/40 font-inter text-xs mb-8">
+                      <div className="text-black/60 dark:text-white/60 font-inter text-xs mb-8">
                         Added: {new Date(guide.uploaded_at).toLocaleDateString()}
                       </div>
                       

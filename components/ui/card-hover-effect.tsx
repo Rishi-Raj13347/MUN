@@ -25,14 +25,17 @@ export const HoverEffect = ({
         className
       )}
     >
-      {items.map((item, idx) => (
-        <a
-          href={item?.link}
-          key={item?.title}
-          className="relative group block h-full w-full"
-          onMouseEnter={() => setHoveredIndex(idx)}
-          onMouseLeave={() => setHoveredIndex(null)}
-        >
+      {items.map((item, idx) => {
+        const isInteractive = item?.link && item.link !== "#";
+        const Component = isInteractive ? "a" : "div";
+        return (
+          <Component
+            href={isInteractive ? item.link : undefined}
+            key={item?.title}
+            className="relative group block h-full w-full"
+            onMouseEnter={() => setHoveredIndex(idx)}
+            onMouseLeave={() => setHoveredIndex(null)}
+          >
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
@@ -52,14 +55,15 @@ export const HoverEffect = ({
           </AnimatePresence>
           <Card>
             <div className="flex justify-between items-start mb-6">
-              <span className="text-black/50 dark:text-white/50 font-podium text-xl tracking-widest uppercase">{item.code}</span>
-              <span className="text-[10px] uppercase tracking-widest text-black/40 dark:text-white/40 border border-black/10 dark:border-white/10 px-2 py-1">{item.diff}</span>
+              <span className="text-black/60 dark:text-white/60 font-podium text-xl tracking-widest uppercase">{item.code}</span>
+              <span className="text-[10px] uppercase tracking-widest text-black/60 dark:text-white/60 border border-black/10 dark:border-white/10 px-2 py-1">{item.diff}</span>
             </div>
             <CardTitle>{item.title}</CardTitle>
             <CardDescription>{item.description}</CardDescription>
           </Card>
-        </a>
-      ))}
+        </Component>
+        );
+      })}
     </div>
   );
 };
@@ -93,9 +97,9 @@ export const CardTitle = ({
   children: React.ReactNode;
 }) => {
   return (
-    <h4 className={cn("text-black dark:text-white font-podium text-3xl mb-3 uppercase transition-colors group-hover:text-black/80 dark:group-hover:text-white/80", className)}>
+    <h3 className={cn("text-black dark:text-white font-podium text-3xl mb-3 uppercase transition-colors group-hover:text-black/80 dark:group-hover:text-white/80", className)}>
       {children}
-    </h4>
+    </h3>
   );
 };
 

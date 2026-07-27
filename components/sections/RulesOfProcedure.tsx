@@ -14,8 +14,8 @@ export function RulesOfProcedure() {
               <dd className="w-2/3 flex flex-col gap-3 font-inter">
                 <p className="text-black/70 dark:text-white/70 text-sm leading-relaxed">{term.explanation}</p>
                 <div className="flex gap-2 items-start mt-2">
-                  <span className="text-[9px] uppercase tracking-widest text-black/40 dark:text-white/40 border border-black/10 dark:border-white/10 px-2 py-1 shrink-0 mt-0.5">USAGE</span>
-                  <p className="text-black/50 dark:text-white/50 text-xs italic leading-relaxed">{term.usage}</p>
+                  <span className="text-[9px] uppercase tracking-widest text-black/60 dark:text-white/60 border border-black/10 dark:border-white/10 px-2 py-1 shrink-0 mt-0.5">USAGE</span>
+                  <p className="text-black/60 dark:text-white/60 text-xs italic leading-relaxed">{term.usage}</p>
                 </div>
               </dd>
             </div>

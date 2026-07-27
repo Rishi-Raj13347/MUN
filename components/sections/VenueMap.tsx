@@ -8,11 +8,11 @@ export function VenueMap() {
         {/* Left Column - Instructions */}
         <div className="lg:w-1/3 flex flex-col justify-center">
           <div className="flex items-center gap-3 mb-6">
-            <MapPin className="w-5 h-5 text-black/50 dark:text-white/50" />
-            <span className="font-inter text-xs tracking-[0.2em] uppercase text-black/50 dark:text-white/50">Campus Layout</span>
+            <MapPin className="w-5 h-5 text-black/60 dark:text-white/60" />
+            <span className="font-inter text-xs tracking-[0.2em] uppercase text-black/60 dark:text-white/60">Campus Layout</span>
           </div>
           <h2 className="font-podium text-4xl sm:text-6xl text-black dark:text-white mb-6 uppercase leading-none">NAVI-<br/>GATION</h2>
-          <p className="font-inter text-black/60 dark:text-white/60 mb-8 leading-relaxed">
+          <p className="font-inter text-black/60 dark:text-white/60 mb-8 leading-relaxed max-w-[65ch]">
             Krishna Public School features a sprawling campus. Use the interactive map to locate your committee rooms, the cafeteria, and the main auditorium for opening/closing ceremonies.
           </p>
           <div className="space-y-4 font-inter text-sm text-black/70 dark:text-white/70">

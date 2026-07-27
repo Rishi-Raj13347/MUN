@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, stagger, useAnimate } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +15,19 @@ export const TextGenerateEffect = ({
   duration?: number;
 }) => {
   const [scope, animate] = useAnimate();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   let wordsArray = words.split(" ");
+
   useEffect(() => {
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mql.matches);
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
     animate(
       "span",
       {
@@ -28,7 +39,7 @@ export const TextGenerateEffect = ({
         delay: stagger(0.2),
       }
     );
-  }, [scope.current]);
+  }, [scope.current, prefersReducedMotion]);
 
   const renderWords = () => {
     return (
@@ -37,9 +48,10 @@ export const TextGenerateEffect = ({
           return (
             <motion.span
               key={word + idx}
-              className="dark:text-white text-black opacity-0"
+              className="dark:text-white text-black"
               style={{
-                filter: filter ? "blur(10px)" : "none",
+                opacity: prefersReducedMotion ? 1 : 0,
+                filter: prefersReducedMotion ? "none" : (filter ? "blur(10px)" : "none"),
               }}
             >
               {word === "\\n" ? <br /> : word + " "}
@@ -56,3 +68,4 @@ export const TextGenerateEffect = ({
     </div>
   );
 };
+

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowUpRight, Crown, X } from "lucide-react";
 import { EBProfiles } from "@/components/sections/EBProfiles";
 import { RulesOfProcedure } from "@/components/sections/RulesOfProcedure";
@@ -12,37 +12,129 @@ import { Button } from "@/components/ui/moving-border";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { SparklesCore } from "@/components/ui/sparkles";
 
+const NAV_SECTIONS = ["committees", "executive-board", "schedule", "venue"] as const;
+const NAV_LABELS: Record<string, string> = {
+  "committees": "Committees",
+  "executive-board": "Executive Board",
+  "schedule": "Schedule",
+  "venue": "Venue",
+};
+
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [showMobileCta, setShowMobileCta] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
+  const menuOpenBtnRef = useRef<HTMLButtonElement>(null);
+
+  // §3 — IntersectionObserver for active section highlighting
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    NAV_SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveSection(id);
+        },
+        { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  // §6 — Show sticky mobile CTA once user scrolls past hero
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowMobileCta(window.scrollY > window.innerHeight * 0.8);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // §3 — Mobile menu: focus trap + Escape key
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    // Focus the close button when menu opens
+    menuCloseRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuOpenBtnRef.current?.focus();
+        return;
+      }
+      // Focus trap
+      if (e.key === "Tab" && mobileMenuRef.current) {
+        const focusable = mobileMenuRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    // Prevent body scroll while menu is open
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuOpenBtnRef.current?.focus();
+  }, []);
 
   return (
     <div className="relative w-full min-h-screen overflow-y-auto overflow-x-hidden bg-white dark:bg-black selection:bg-black/10 dark:selection:bg-white/30 selection:text-black dark:selection:text-white">
-      {/* Background Video (Dark Mode Only) */}
+      {/* §3 — Skip to main content */}
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
+
+      {/* Background Video */}
       <video
         autoPlay
         muted
         loop
         playsInline
-        className="hidden dark:block fixed inset-0 w-full h-full object-cover opacity-60 mix-blend-screen pointer-events-none"
+        className="fixed inset-0 w-full h-full object-cover opacity-30 dark:opacity-60 dark:mix-blend-screen pointer-events-none"
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260606_154941_df1a96e1-a06f-450c-bd02-d863414cc1a0.mp4"
       />
-      {/* Video Overlay - Vanguard Pure Black (Dark Mode Only) */}
-      <div className="hidden dark:block fixed inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/60 pointer-events-none" />
+      {/* Video Overlay */}
+      <div className="fixed inset-0 bg-gradient-to-t from-white/80 via-white/20 to-white/60 dark:from-black/80 dark:via-black/20 dark:to-black/60 pointer-events-none" />
 
-      {/* Navbar */}
-      <nav className="relative z-40 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-5 lg:py-7">
-        <div className="font-podium text-black dark:text-white uppercase text-2xl sm:text-3xl tracking-wider select-none">
+      {/* Navbar — §3 sticky */}
+      <nav className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-5 lg:py-7 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-transparent" style={{ borderColor: 'transparent' }}>
+        <a href="/" className="font-podium text-black dark:text-white uppercase text-2xl sm:text-3xl tracking-wider select-none">
           MUN
-        </div>
+        </a>
 
         <div className="hidden md:flex items-center gap-8">
-          {["Committees", "Executive Board", "Schedule", "Venue"].map((item) => (
+          {NAV_SECTIONS.map((id) => (
             <a
-              key={item}
-              href={`#${item.toLowerCase().replace(" ", "-")}`}
-              className="font-inter text-sm text-black/70 dark:text-white/70 tracking-widest uppercase hover:text-black dark:hover:text-white transition-colors"
+              key={id}
+              href={`#${id}`}
+              className={`font-inter text-sm tracking-widest uppercase transition-colors ${
+                activeSection === id
+                  ? 'text-black dark:text-white border-b-2 border-black dark:border-white pb-0.5'
+                  : 'text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white'
+              }`}
             >
-              {item}
+              {NAV_LABELS[id]}
             </a>
           ))}
         </div>
@@ -61,9 +153,11 @@ export default function LandingPage() {
         <div className="md:hidden flex items-center gap-4">
           <ThemeToggle />
           <button
+            ref={menuOpenBtnRef}
             onClick={() => setMenuOpen(true)}
-            className="flex flex-col justify-center items-end space-y-1.5 p-2 group"
+            className="flex flex-col justify-center items-end space-y-1.5 p-3 min-w-[44px] min-h-[44px] group"
             aria-label="Open menu"
+            aria-expanded={menuOpen}
           >
             <div className="w-6 h-0.5 bg-black dark:bg-white transition-all group-hover:w-5" />
             <div className="w-6 h-0.5 bg-black dark:bg-white" />
@@ -72,10 +166,14 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay — §3 focus trap + aria */}
       <div
+        ref={mobileMenuRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
         className={`fixed inset-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-sm transition-all duration-500 flex flex-col ${
-          menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
+          menuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
       >
         <div className="flex items-center justify-between px-6 sm:px-10 py-5">
@@ -83,33 +181,35 @@ export default function LandingPage() {
             MUN
           </div>
           <button
-            onClick={() => setMenuOpen(false)}
-            className="p-2 text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
+            ref={menuCloseRef}
+            onClick={closeMenu}
+            className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white transition-colors"
+            aria-label="Close menu"
           >
             <X className="w-7 h-7" />
           </button>
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center gap-8">
-          {["Committees", "Executive Board", "Schedule", "Venue"].map((item, i) => (
+          {NAV_SECTIONS.map((id, i) => (
             <a
-              key={item}
-              href={`#${item.toLowerCase().replace(" ", "-")}`}
-              onClick={() => setMenuOpen(false)}
-              className="font-podium text-4xl sm:text-5xl text-black dark:text-white uppercase transition-all duration-500 ease-out hover:text-black/70 dark:hover:text-white/70"
+              key={id}
+              href={`#${id}`}
+              onClick={closeMenu}
+              className="font-podium text-4xl sm:text-5xl text-black dark:text-white uppercase transition-all duration-500 ease-out hover:text-black/70 dark:hover:text-white/70 min-h-[44px] flex items-center"
               style={{
                 transitionDelay: `${i * 80 + 100}ms`,
                 transform: menuOpen ? "translateY(0)" : "translateY(20px)",
                 opacity: menuOpen ? 1 : 0,
               }}
             >
-              {item}
+              {NAV_LABELS[id]}
             </a>
           ))}
           <a
             href="/register"
-            onClick={() => setMenuOpen(false)}
-            className="mt-8 flex items-center gap-2 border border-black/30 dark:border-white/30 px-8 py-4 text-xs tracking-widest uppercase hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-500 ease-out text-black dark:text-white"
+            onClick={closeMenu}
+            className="mt-8 flex items-center gap-2 border border-black/30 dark:border-white/30 px-8 py-4 text-xs tracking-widest uppercase hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-500 ease-out text-black dark:text-white min-h-[44px]"
             style={{
               transitionDelay: `${4 * 80 + 100}ms`,
               transform: menuOpen ? "translateY(0)" : "translateY(20px)",
@@ -122,8 +222,8 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-30 min-h-[calc(100vh-80px)] flex flex-col justify-center px-6 sm:px-10 lg:px-16 pb-20 pt-8">
+      {/* Hero Content — §8 h1 wrapper */}
+      <main id="main-content" className="relative z-30 min-h-[calc(100vh-80px)] flex flex-col justify-center px-6 sm:px-10 lg:px-16 pb-20 pt-8">
         
         <div className="animate-fade-up mb-6 lg:mb-8 flex items-center gap-3">
           <Crown className="w-4 h-4 text-black/70 dark:text-white/70" />
@@ -132,10 +232,12 @@ export default function LandingPage() {
           </span>
         </div>
 
-        <TextGenerateEffect 
-          words="Model \n United \n Nations." 
-          className="animate-fade-up-delay-1 font-podium text-black dark:text-white uppercase leading-[0.92] tracking-tight text-[clamp(2.8rem,8vw,7rem)]"
-        />
+        <h1 className="animate-fade-up-delay-1">
+          <TextGenerateEffect 
+            words="Model \n United \n Nations." 
+            className="font-podium text-black dark:text-white uppercase leading-[0.92] tracking-tight text-[clamp(2.8rem,8vw,7rem)]"
+          />
+        </h1>
 
         <p className="animate-fade-up-delay-2 mt-6 lg:mt-8 text-black/70 dark:text-white/70 text-sm sm:text-base font-inter leading-relaxed max-w-md">
           A two-day conference where delegates debate, negotiate, and draft resolutions on the issues shaping the world — <strong className="text-black dark:text-white font-semibold">chaired by a trained Executive Board.</strong>
@@ -172,14 +274,14 @@ export default function LandingPage() {
               <span className="font-inter text-black dark:text-white text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
                 {stat.value}
               </span>
-              <span className="text-black/50 dark:text-white/50 text-[9px] sm:text-xs tracking-widest uppercase mt-1">
+              <span className="text-black/60 dark:text-white/60 text-[9px] sm:text-xs tracking-widest uppercase mt-1">
                 {stat.label}
               </span>
             </div>
           ))}
         </div>
 
-      </div>
+      </main>
 
       {/* OFF-HERO SECTIONS */}
       <div className="relative z-40 bg-white dark:bg-black/50 dark:backdrop-blur-md">
@@ -197,7 +299,7 @@ export default function LandingPage() {
         <section id="committees" className="px-6 sm:px-10 lg:px-16 py-16 sm:py-24 border-t border-black/10 dark:border-white/10">
           <div className="max-w-7xl mx-auto">
             <h2 className="font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">THE COMMITTEES</h2>
-            <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mb-16">Explore the diverse councils simulating global diplomacy. Each committee is designed to challenge delegates on pressing international issues.</p>
+            <p className="font-inter text-black/60 dark:text-white/60 max-w-[65ch] mb-16">Explore the diverse councils simulating global diplomacy. Each committee is designed to challenge delegates on pressing international issues.</p>
             
             <HoverEffect 
               items={[
@@ -216,27 +318,27 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
             <div className="lg:w-1/3">
               <h2 className="font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">ITINERARY</h2>
-              <p className="font-inter text-black/60 dark:text-white/60">A strict schedule will be followed to ensure maximum productivity across all sessions. Note: Timings are subject to minor adjustments.</p>
+              <p className="font-inter text-black/60 dark:text-white/60 max-w-[65ch]">A strict schedule will be followed to ensure maximum productivity across all sessions. Note: Timings are subject to minor adjustments.</p>
             </div>
             <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-12">
               <div>
                 <h3 className="font-podium text-2xl text-black dark:text-white mb-6 border-b border-black/10 dark:border-white/10 pb-4 tracking-widest uppercase">DAY ONE</h3>
                 <ul className="space-y-6 font-inter text-sm">
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">08:00 AM</span><span className="text-black dark:text-white">Registrations & Breakfast</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">09:30 AM</span><span className="text-black dark:text-white">Opening Ceremony</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">11:00 AM</span><span className="text-black dark:text-white">Committee Session I</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">02:00 PM</span><span className="text-black dark:text-white">Lunch Break</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">03:00 PM</span><span className="text-black dark:text-white">Committee Session II</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">06:00 PM</span><span className="text-black dark:text-white">High Tea & Dispersal</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">08:00 AM</span><span className="text-black dark:text-white">Registrations & Breakfast</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">09:30 AM</span><span className="text-black dark:text-white">Opening Ceremony</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">11:00 AM</span><span className="text-black dark:text-white">Committee Session I</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">02:00 PM</span><span className="text-black dark:text-white">Lunch Break</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">03:00 PM</span><span className="text-black dark:text-white">Committee Session II</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">06:00 PM</span><span className="text-black dark:text-white">High Tea & Dispersal</span></li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-podium text-2xl text-black dark:text-white mb-6 border-b border-black/10 dark:border-white/10 pb-4 tracking-widest uppercase">DAY TWO</h3>
                 <ul className="space-y-6 font-inter text-sm">
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">09:00 AM</span><span className="text-black dark:text-white">Committee Session III</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">01:00 PM</span><span className="text-black dark:text-white">Lunch Break</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">02:00 PM</span><span className="text-black dark:text-white">Committee Session IV</span></li>
-                  <li className="flex gap-4"><span className="text-black/50 dark:text-white/50 w-20 shrink-0 tracking-widest">04:30 PM</span><span className="text-black dark:text-white">Closing Ceremony & Awards</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">09:00 AM</span><span className="text-black dark:text-white">Committee Session III</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">01:00 PM</span><span className="text-black dark:text-white">Lunch Break</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">02:00 PM</span><span className="text-black dark:text-white">Committee Session IV</span></li>
+                  <li className="flex gap-4"><span className="text-black/60 dark:text-white/60 w-20 shrink-0 tracking-widest">04:30 PM</span><span className="text-black dark:text-white">Closing Ceremony & Awards</span></li>
                 </ul>
               </div>
             </div>
@@ -258,7 +360,7 @@ export default function LandingPage() {
                 />
               </div>
             </div>
-            <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mx-auto mb-16">Choose your registration type. Early registration is recommended as committees fill up quickly.</p>
+            <p className="font-inter text-black/60 dark:text-white/60 max-w-[65ch] mx-auto mb-16">Choose your registration type. Early registration is recommended as committees fill up quickly.</p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
               {[
@@ -269,11 +371,11 @@ export default function LandingPage() {
                 <div key={tier.title} className="border border-black/10 dark:border-white/10 p-8 hover:border-black/30 dark:hover:border-white/30 bg-black/5 dark:bg-white/5 flex flex-col">
                   <h3 className="font-podium text-3xl text-black dark:text-white mb-2 uppercase">{tier.title}</h3>
                   <div className="text-black/80 dark:text-white/80 font-inter text-2xl font-semibold mb-4 tracking-tight">{tier.price}</div>
-                  <p className="text-black/50 dark:text-white/50 text-sm mb-8 font-inter h-10">{tier.desc}</p>
+                  <p className="text-black/60 dark:text-white/60 text-sm mb-8 font-inter h-10">{tier.desc}</p>
                   <ul className="space-y-3 font-inter text-sm text-black/70 dark:text-white/70 mb-8 flex-1">
                     {tier.perks.map(p => (
                       <li key={p} className="flex items-start gap-3">
-                        <div className="w-1 h-1 mt-2 bg-black/50 dark:bg-white/50 shrink-0"/> 
+                        <div className="w-1 h-1 mt-2 bg-black/60 dark:bg-white/60 shrink-0"/> 
                         <span className="leading-relaxed">{p}</span>
                       </li>
                     ))}
@@ -296,20 +398,33 @@ export default function LandingPage() {
           
           <div className="relative z-10">
             <div className="font-podium text-black dark:text-white text-4xl mb-6 uppercase tracking-widest">MUN 2026</div>
-            <p className="font-inter text-black/50 dark:text-white/50 text-sm mb-12">Krishna Public School, Sarona, Raipur, Chhattisgarh 492099</p>
+            <p className="font-inter text-black/60 dark:text-white/60 text-sm mb-12">Krishna Public School, Sarona, Raipur, Chhattisgarh 492099</p>
             <div className="flex flex-wrap justify-center gap-6 sm:gap-12 mb-16">
               {["Instagram", "LinkedIn", "Email"].map(link => (
-                <a key={link} href="#" className="font-inter text-xs tracking-[0.2em] uppercase text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors">
+                <a key={link} href="#" className="font-inter text-xs tracking-[0.2em] uppercase text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center">
                   {link}
                 </a>
               ))}
             </div>
-            <div className="text-[10px] tracking-widest text-black/20 dark:text-white/20 uppercase font-inter">
+            <div className="text-[10px] tracking-widest text-black/60 dark:text-white/60 uppercase font-inter">
               © 2026 MUN. All rights reserved.
             </div>
           </div>
         </footer>
       </div>
+
+      {/* §6 — Sticky mobile register CTA */}
+      {showMobileCta && (
+        <div className="mobile-register-cta">
+          <a
+            href="/register"
+            className="flex items-center justify-center gap-2 w-full bg-white text-black py-3 font-inter text-xs tracking-widest uppercase font-semibold hover:bg-neutral-200 transition-colors min-h-[44px]"
+          >
+            REGISTER NOW
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
+      )}
     </div>
   );
 }

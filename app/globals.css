@@ -3,6 +3,8 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-podium: "FSP DEMO - PODIUM Sharp 4.11", sans-serif;
   --font-inter: "Inter", sans-serif;
@@ -46,4 +48,88 @@
 @keyframes scale-in {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
+}
+
+/* §2 — Global focus-visible ring for all interactive elements */
+*:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Remove default outline so only focus-visible fires */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* §2 — Active/pressed state for buttons and links */
+button:active:not(:disabled),
+a:active,
+[role="button"]:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+/* §3 — Skip to content link */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 1rem 1.5rem;
+  background: black;
+  color: white;
+  font-size: 0.875rem;
+  text-decoration: none;
+  font-family: var(--font-inter);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.skip-to-content:focus {
+  left: 1rem;
+  top: 1rem;
+}
+:root.dark .skip-to-content {
+  background: white;
+  color: black;
+}
+
+/* §3 — Scroll margin for sticky header offset */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* §7 — Reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Completely disable the hero background video */
+  video[autoplay] {
+    display: none !important;
+  }
+}
+
+/* §6 — Sticky mobile register CTA */
+.mobile-register-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  padding: 0.75rem 1.5rem;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: none;
+}
+@media (max-width: 767px) {
+  .mobile-register-cta {
+    display: block;
+  }
 }
