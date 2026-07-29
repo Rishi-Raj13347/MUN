@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 
 import { useState } from "react";
+import { ExpandableText } from "./expandable-text";
 
 export const HoverEffect = ({
   items,
@@ -111,13 +112,11 @@ export const CardDescription = ({
   children: React.ReactNode;
 }) => {
   return (
-    <p
-      className={cn(
-        "text-black/60 dark:text-white/60 font-inter text-sm leading-relaxed",
-        className
-      )}
-    >
-      {children}
-    </p>
+    <ExpandableText 
+      text={children as string} 
+      className={cn("text-black/60 dark:text-white/60", className)} 
+      buttonClassName="text-black/80 dark:text-white/80" 
+      limit={100}
+    />
   );
 };

@@ -89,21 +89,21 @@ export function TacticalGlobe() {
         />
       </Canvas>
       {/* Decorative Dossier Elements overlaying the globe */}
-      <div className="absolute top-4 left-4 font-mono text-[10px] text-dossier-ink/50 uppercase tracking-widest pointer-events-none">
+      <div className="absolute top-4 left-4 font-mono text-[10px] text-black dark:text-white/50 uppercase tracking-widest pointer-events-none">
         [SYS.NAV.ONLINE]
         <br />
         LAT: 21.2514° N
         <br />
         LNG: 81.6296° E
       </div>
-      <div className="absolute bottom-4 right-4 font-mono text-[10px] text-dossier-ink/50 uppercase tracking-widest text-right pointer-events-none flex flex-col items-end">
-        <div className="w-16 h-[1px] bg-dossier-ink/30 mb-2"></div>
+      <div className="absolute bottom-4 right-4 font-mono text-[10px] text-black dark:text-white/50 uppercase tracking-widest text-right pointer-events-none flex flex-col items-end">
+        <div className="w-16 h-[1px] bg-black dark:bg-white/30 mb-2"></div>
         ACTIVE_TRACKING_MODE
       </div>
       {/* Crosshair Center */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-20">
-        <div className="w-12 h-[1px] bg-dossier-ink"></div>
-        <div className="h-12 w-[1px] bg-dossier-ink absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+        <div className="w-12 h-[1px] bg-black dark:bg-white"></div>
+        <div className="h-12 w-[1px] bg-black dark:bg-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
       </div>
     </div>
   );
