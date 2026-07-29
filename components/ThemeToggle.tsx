@@ -1,29 +1,36 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
+import { useEffect, useState } from "react";
+import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle() {
-  const { setTheme, theme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
+  const [isDark, setIsDark] = useState(false);
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return <div className="w-10 h-10 border border-black/30 dark:border-white/30" />
-  }
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [isDark]);
 
   return (
     <button
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      className="p-3 border border-black/30 dark:border-white/30 hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center justify-center text-black dark:text-white"
-      aria-label="Toggle theme"
+      onClick={() => setIsDark(!isDark)}
+      className="relative w-10 h-10 border border-dossier-ink/20 flex items-center justify-center hover:border-dossier-ink/50 transition-all duration-300 bg-white/50 backdrop-blur-sm"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Sun className="h-4 w-4 hidden dark:block" />
-      <Moon className="h-4 w-4 block dark:hidden" />
+      <Sun
+        className={`w-4 h-4 text-dossier-ink absolute transition-all duration-300 ${
+          isDark ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100"
+        }`}
+      />
+      <Moon
+        className={`w-4 h-4 text-dossier-ink absolute transition-all duration-300 ${
+          isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50"
+        }`}
+      />
     </button>
-  )
+  );
 }
