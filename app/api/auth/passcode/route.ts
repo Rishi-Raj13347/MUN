@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { createGuidesSessionToken } from "@/lib/session";
 
 export async function POST(req: Request) {
   try {
@@ -11,8 +12,10 @@ export async function POST(req: Request) {
     }
 
     const cookieStore = await cookies();
-    // A simple soft-gate session token (not true auth, just a flag)
-    cookieStore.set("kpsmun_guides_session", "granted", {
+    const token = await createGuidesSessionToken();
+    
+    // A simple soft-gate session token
+    cookieStore.set("kpsmun_guides_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

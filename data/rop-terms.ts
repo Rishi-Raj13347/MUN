@@ -29,4 +29,9 @@ export const ropTerms = [
     explanation: "Requested by a delegate who feels their personal or national integrity has been insulted by another delegate's speech.",
     usage: "Used to defend oneself against a direct, offensive attack. Disagreements on policy do not warrant a Right of Reply.",
   },
+  {
+    term: "Motion to Extend / Close Debate",
+    explanation: "A motion to either prolong a current caucus or to end debate entirely and move directly to voting procedures.",
+    usage: "Used when the committee needs more time to discuss an issue (extend), or when all points have been made and the committee is ready to vote (close).",
+  },
 ];

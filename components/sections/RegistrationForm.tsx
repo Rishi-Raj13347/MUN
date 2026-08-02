@@ -34,6 +34,7 @@ export function RegistrationForm() {
     country_pref_2: "",
     committee_pref_3: "",
     country_pref_3: "",
+    consent: false,
   });
 
   useEffect(() => {
@@ -412,6 +413,20 @@ export function RegistrationForm() {
                 </div>
               </div>
 
+              <div className="pt-4 border-t border-slate-200 dark:border-white/10">
+                <label className="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    checked={formData.consent}
+                    onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                    className="mt-1 shrink-0 w-4 h-4 border-slate-300 dark:border-white/20 rounded bg-slate-50 dark:bg-black checked:bg-black dark:checked:bg-white checked:border-black dark:checked:border-white focus:ring-black dark:focus:ring-white transition-colors"
+                  />
+                  <span className="font-inter text-xs text-slate-500 dark:text-white/60 leading-relaxed group-hover:text-slate-700 dark:group-hover:text-white/80 transition-colors">
+                    [PLACEHOLDER CONSENT] I agree that KPSMUN may store my details for the purpose of conference registration and related communications.
+                  </span>
+                </label>
+              </div>
+
               {error && (
                 <div className="mt-6 p-4 border border-red-500/50 bg-red-500/10 text-red-500 font-inter text-sm text-center">
                   {error}
@@ -443,7 +458,7 @@ export function RegistrationForm() {
           ) : (
             <button 
               onClick={handleSubmit}
-              disabled={loading || dataLoading || !!dataError}
+              disabled={loading || dataLoading || !!dataError || !formData.consent}
               className="flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black px-8 py-3 font-inter text-xs tracking-widest uppercase font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors disabled:opacity-50 min-w-[200px]"
             >
               {loading && <div className="w-4 h-4 border-2 border-white/20 dark:border-slate-300 border-t-white dark:border-t-black rounded-full animate-spin" />}

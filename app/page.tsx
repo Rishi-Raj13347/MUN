@@ -1,6 +1,3 @@
-"use client";
-
-import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowUpRight, Crown, X } from "lucide-react";
 import { EBProfiles } from "@/components/sections/EBProfiles";
 import { RulesOfProcedure } from "@/components/sections/RulesOfProcedure";
@@ -12,8 +9,10 @@ import { Button } from "@/components/ui/moving-border";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { SparklesCore } from "@/components/ui/sparkles";
 import { Navbar } from "@/components/layout/Navbar";
-import dynamic from "next/dynamic";
-const TacticalGlobe = dynamic(() => import("@/components/sections/TacticalGlobe").then(mod => mod.TacticalGlobe), { ssr: false });
+import { FAQ } from "@/components/sections/FAQ";
+import { MobileCTA } from "@/components/MobileCTA";
+import { siteMetadata } from "@/data/site";
+import { TacticalGlobeWrapper } from "@/components/sections/TacticalGlobeWrapper";
 
 const NAV_SECTIONS = ["committees", "executive-board", "schedule", "venue"] as const;
 const NAV_LABELS: Record<string, string> = {
@@ -24,18 +23,6 @@ const NAV_LABELS: Record<string, string> = {
 };
 
 export default function LandingPage() {
-  const [showMobileCta, setShowMobileCta] = useState(false);
-
-  // §6 — Show sticky mobile CTA once user scrolls past hero
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowMobileCta(window.scrollY > window.innerHeight * 0.8);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-
   return (
     <div className="relative w-full min-h-screen overflow-y-auto overflow-x-hidden bg-slate-50 dark:bg-black selection:bg-slate-200 dark:selection:bg-white/30 selection:text-slate-900 dark:selection:text-white">
       {/* §3 — Skip to main content */}
@@ -43,7 +30,7 @@ export default function LandingPage() {
 
       {/* Persistent Globe Background */}
       <div className="fixed inset-0 -z-20 w-full h-full opacity-60 mix-blend-multiply dark:mix-blend-normal bg-slate-50 dark:bg-black">
-        <TacticalGlobe />
+        <TacticalGlobeWrapper />
       </div>
 
       <Navbar />
@@ -58,7 +45,8 @@ export default function LandingPage() {
             loop
             playsInline
             className="w-full h-full object-cover opacity-40 dark:opacity-60 pointer-events-none"
-            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260606_154941_df1a96e1-a06f-450c-bd02-d863414cc1a0.mp4"
+            src="/hero-video.mp4"
+            poster="/hero-poster.jpg"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-50/60 via-slate-50/20 to-slate-50 dark:from-black/80 dark:via-black/40 dark:to-black pointer-events-none" />
         </div>
@@ -264,6 +252,8 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <FAQ />
+
         {/* Footer */}
         <footer className="relative border-t border-slate-200 dark:border-white/10 px-6 sm:px-10 lg:px-16 py-32 text-center overflow-hidden">
           {/* Creative Background Watermark */}
@@ -275,9 +265,13 @@ export default function LandingPage() {
             <div className="font-podium text-slate-900 dark:text-white text-4xl mb-6 uppercase tracking-widest">MUN 2026</div>
             <p className="font-inter text-slate-500 dark:text-white/60 text-sm mb-12">Palais des Nations, 1211 Geneva, Switzerland</p>
             <div className="flex flex-wrap justify-center gap-6 sm:gap-12 mb-16">
-              {["Instagram", "LinkedIn", "Email"].map(link => (
-                <a key={link} href="#" className="font-inter text-xs tracking-[0.2em] uppercase text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center">
-                  {link}
+              {[
+                { name: "Instagram", href: siteMetadata.social.instagram }, 
+                { name: "LinkedIn", href: siteMetadata.social.linkedin }, 
+                { name: "Email", href: siteMetadata.social.email }
+              ].map(link => (
+                <a key={link.name} href={link.href} className="font-inter text-xs tracking-[0.2em] uppercase text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                  {link.name}
                 </a>
               ))}
             </div>
@@ -289,17 +283,7 @@ export default function LandingPage() {
       </div>
 
       {/* §6 — Sticky mobile register CTA */}
-      {showMobileCta && (
-        <div className="mobile-register-cta">
-          <a
-            href="/register"
-            className="flex items-center justify-center gap-2 w-full bg-slate-50 text-slate-900 py-3 font-inter text-xs tracking-widest uppercase font-semibold hover:bg-neutral-200 transition-colors min-h-[44px]"
-          >
-            REGISTER NOW
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </div>
-      )}
+      <MobileCTA />
     </div>
   );
 }

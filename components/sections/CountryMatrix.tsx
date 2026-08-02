@@ -151,7 +151,7 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
                   <td colSpan={3} className="px-6 py-12 text-center text-slate-500 dark:text-white/60 text-sm tracking-widest uppercase">
                     No portfolios match your filters.
                     <button
-                      onClick={() => { setSearch(""); setCommFilter(""); setStatusFilter("all"); }}
+                      onClick={() => { setSearch(""); setCommFilter("ALL"); setStatusFilter("ALL"); }}
                       className="block mx-auto mt-4 px-4 py-2 border border-slate-300 dark:border-white/20 text-xs tracking-widest uppercase hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-slate-900 dark:text-white"
                     >
                       Clear Filters

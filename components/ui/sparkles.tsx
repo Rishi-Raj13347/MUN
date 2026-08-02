@@ -31,6 +31,13 @@ export const SparklesCore = (props: ParticlesProps) => {
   } = props;
   const [init, setInit] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  
+  // Custom theme support for particle color
+  const { theme, resolvedTheme } = require("next-themes").useTheme();
+  const currentTheme = theme === "system" ? resolvedTheme : theme;
+  const actualParticleColor = particleColor === "#ffffff" 
+    ? (currentTheme === "dark" ? "#ffffff" : "#000000") 
+    : (particleColor || (currentTheme === "dark" ? "#ffffff" : "#000000"));
 
   useEffect(() => {
     const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -133,7 +140,7 @@ export const SparklesCore = (props: ParticlesProps) => {
                 },
               },
               color: {
-                value: particleColor || "#ffffff",
+                value: actualParticleColor,
                 animation: {
                   h: {
                     count: 0,

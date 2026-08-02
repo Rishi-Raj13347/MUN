@@ -4,13 +4,15 @@ import { PasscodeForm } from "./PasscodeForm";
 import { ArrowLeft, Download } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { verifyGuidesSessionToken } from "@/lib/session";
 
 export default async function GuidesPage() {
   const cookieStore = await cookies();
-  const session = cookieStore.get("kpsmun_guides_session");
+  const sessionCookie = cookieStore.get("kpsmun_guides_session");
+  const isAuthorized = await verifyGuidesSessionToken(sessionCookie?.value);
 
   // 1. Soft Gate
-  if (!session || session.value !== "granted") {
+  if (!isAuthorized) {
     return <PasscodeForm />;
   }
 

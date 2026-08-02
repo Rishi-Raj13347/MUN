@@ -6,6 +6,20 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import ThreeGlobe from "three-globe";
 import * as THREE from "three";
+import React, { Component, ReactNode } from "react";
+
+class ErrorBoundary extends Component<{children: ReactNode, fallback: ReactNode}, {hasError: boolean}> {
+  constructor(props: {children: ReactNode, fallback: ReactNode}) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() { return { hasError: true }; }
+  componentDidCatch(error: any) { console.error("WebGL Error:", error); }
+  render() {
+    if (this.state.hasError) return this.props.fallback;
+    return this.props.children;
+  }
+}
 
 // Generate random points for the globe to look like data nodes
 const N = 300;
@@ -75,19 +89,21 @@ function GlobeInstance() {
 export function TacticalGlobe() {
   return (
     <div className="w-full h-full relative cursor-crosshair">
-      <Canvas camera={{ position: [0, 0, 250], fov: 45 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 10, 10]} intensity={1} color="#ffffff" />
-        <directionalLight position={[-10, -10, -10]} intensity={0.5} color="#0055A4" />
-        <GlobeInstance />
-        <OrbitControls 
-          enablePan={false} 
-          enableZoom={false} 
-          minPolarAngle={Math.PI / 2.5} 
-          maxPolarAngle={Math.PI / 1.5} 
-          autoRotate={false}
-        />
-      </Canvas>
+      <ErrorBoundary fallback={<div className="w-full h-full flex items-center justify-center text-xs tracking-widest uppercase text-slate-500/50">Globe visual unavailable</div>}>
+        <Canvas camera={{ position: [0, 0, 250], fov: 45 }}>
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[10, 10, 10]} intensity={1} color="#ffffff" />
+          <directionalLight position={[-10, -10, -10]} intensity={0.5} color="#0055A4" />
+          <GlobeInstance />
+          <OrbitControls 
+            enablePan={false} 
+            enableZoom={false} 
+            minPolarAngle={Math.PI / 2.5} 
+            maxPolarAngle={Math.PI / 1.5} 
+            autoRotate={false}
+          />
+        </Canvas>
+      </ErrorBoundary>
       {/* Decorative Dossier Elements overlaying the globe */}
       <div className="absolute top-4 left-4 font-mono text-[10px] text-black dark:text-white/50 uppercase tracking-widest pointer-events-none">
         [SYS.NAV.ONLINE]
