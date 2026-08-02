@@ -45,8 +45,8 @@ export default function LandingPage() {
             loop
             playsInline
             className="w-full h-full object-cover opacity-40 dark:opacity-60 pointer-events-none"
-            src="/hero-video.mp4"
-            poster="/hero-poster.jpg"
+            src="/media/hero-video.mp4"
+            poster="/media/hero-poster.jpg"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-50/60 via-slate-50/20 to-slate-50 dark:from-black/80 dark:via-black/40 dark:to-black pointer-events-none" />
         </div>
