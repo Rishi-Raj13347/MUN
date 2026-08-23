@@ -277,7 +277,7 @@ The following skills are installed and registered in `C:\Users\Rishi Raj\Downloa
 | `ui-styling` | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS util... |
 | `ui-ux-pro-max` | UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color palettes, 74 font pair... |
 | `video` | When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use wh... |
-
+| `graft` | Contextual codebase intelligence engine and code graph (`graft ask`, `graft grep`, `graft skeleton`, `graft callers`, `graft map`, `graft blast`). |
 
 ---
 
