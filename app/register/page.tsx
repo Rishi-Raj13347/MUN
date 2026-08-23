@@ -2,7 +2,6 @@ import { RegistrationForm } from "@/components/sections/RegistrationForm";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { SparklesCore } from "@/components/ui/sparkles";
 
 export default function RegisterPage() {
   return (
@@ -20,16 +19,7 @@ export default function RegisterPage() {
         {/* Title Section */}
         <div className="text-center mb-16 relative">
           <h1 className="relative z-20 font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">Delegate Registration</h1>
-          <div className="w-full max-w-[40rem] h-32 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-difference dark:mix-blend-normal opacity-50 dark:opacity-100">
-            <SparklesCore
-              background="transparent"
-              minSize={0.4}
-              maxSize={1.2}
-              particleDensity={80}
-              className="w-full h-full"
-              particleColor="#ffffff"
-            />
-          </div>
+          <div className="w-full max-w-[40rem] h-24 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none bg-radial from-slate-200/50 to-transparent dark:from-white/5 dark:to-transparent blur-2xl" />
           <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mx-auto">
             Secure your seat at MUN 2026. Complete the multi-step form below to reserve your committee and portfolio preferences. 
           </p>

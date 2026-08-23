@@ -1,18 +1,14 @@
-import { ArrowUpRight, Crown, X } from "lucide-react";
+import { ArrowUpRight, Crown } from "lucide-react";
 import { EBProfiles } from "@/components/sections/EBProfiles";
 import { RulesOfProcedure } from "@/components/sections/RulesOfProcedure";
 import { VenueMap } from "@/components/sections/VenueMap";
 import { CountryMatrix } from "@/components/sections/CountryMatrix";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-import { Button } from "@/components/ui/moving-border";
 import { HoverEffect } from "@/components/ui/card-hover-effect";
-import { SparklesCore } from "@/components/ui/sparkles";
 import { Navbar } from "@/components/layout/Navbar";
 import { FAQ } from "@/components/sections/FAQ";
 import { MobileCTA } from "@/components/MobileCTA";
 import { siteMetadata } from "@/data/site";
-import { TacticalGlobeWrapper } from "@/components/sections/TacticalGlobeWrapper";
 
 const NAV_SECTIONS = ["committees", "executive-board", "schedule", "venue"] as const;
 const NAV_LABELS: Record<string, string> = {
@@ -28,11 +24,6 @@ export default function LandingPage() {
       {/* §3 — Skip to main content */}
       <a href="#main-content" className="skip-to-content">Skip to main content</a>
 
-      {/* Persistent Globe Background */}
-      <div className="fixed inset-0 -z-20 w-full h-full opacity-60 mix-blend-multiply dark:mix-blend-normal bg-slate-50 dark:bg-black">
-        <TacticalGlobeWrapper />
-      </div>
-
       <Navbar />
 
       {/* Hero Content — §8 h1 wrapper */}
@@ -44,11 +35,12 @@ export default function LandingPage() {
             muted
             loop
             playsInline
-            className="w-full h-full object-cover opacity-40 dark:opacity-60 pointer-events-none"
+            preload="metadata"
+            className="w-full h-full object-cover opacity-30 dark:opacity-50 pointer-events-none"
             src="/media/hero-video.mp4"
             poster="/media/hero-poster.jpg"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-50/60 via-slate-50/20 to-slate-50 dark:from-black/80 dark:via-black/40 dark:to-black pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-50/80 via-slate-50/40 to-slate-50 dark:from-black/85 dark:via-black/60 dark:to-black pointer-events-none" />
         </div>
 
         <div className="flex flex-col max-w-4xl w-full z-10 relative">
@@ -71,20 +63,17 @@ export default function LandingPage() {
             </p>
 
             <div className="animate-fade-up-delay-3 mt-8 lg:mt-10 flex flex-wrap items-center gap-4 sm:gap-6">
-              <Button
-                as="a"
+              <a
                 href="/register"
-                borderRadius="0"
-                containerClassName="w-auto h-auto"
-                className="flex items-center gap-2 bg-black dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 border border-black dark:border-white px-5 sm:px-7 py-3 sm:py-4 text-[11px] sm:text-xs tracking-widest uppercase text-white dark:text-black font-semibold transition-colors group"
+                className="flex items-center gap-2 bg-black dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 border border-black dark:border-white px-6 sm:px-8 py-3.5 sm:py-4 text-[11px] sm:text-xs tracking-widest uppercase text-white dark:text-black font-semibold transition-all group shadow-sm"
               >
                 REGISTER NOW
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Button>
+              </a>
 
               <a
                 href="#committees"
-                className="flex items-center gap-2 bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-300 dark:border-white/30 px-5 sm:px-7 py-3 sm:py-4 text-[11px] sm:text-xs tracking-widest uppercase text-slate-900 dark:text-white transition-colors group"
+                className="flex items-center gap-2 bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-300 dark:border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 text-[11px] sm:text-xs tracking-widest uppercase text-slate-900 dark:text-white transition-colors group"
               >
                 VIEW COMMITTEES
               </a>
@@ -111,7 +100,7 @@ export default function LandingPage() {
       </main>
 
       {/* OFF-HERO SECTIONS */}
-      <div className="relative z-40 bg-slate-50 dark:bg-black dark:backdrop-blur-md">
+      <div className="relative z-40 bg-slate-50 dark:bg-black">
         
         {/* Static Content Sections from Components */}
         <EBProfiles />
@@ -212,16 +201,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto text-center">
             <div className="relative">
               <h2 className="relative z-20 font-podium text-4xl sm:text-6xl text-slate-900 dark:text-white mb-4 uppercase">REGISTRATION TIERS</h2>
-              <div className="w-full max-w-[40rem] h-32 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-difference dark:mix-blend-normal opacity-50 dark:opacity-100">
-                <SparklesCore
-                  background="transparent"
-                  minSize={0.4}
-                  maxSize={1.2}
-                  particleDensity={80}
-                  className="w-full h-full"
-                  particleColor="#ffffff"
-                />
-              </div>
+              <div className="w-full max-w-[40rem] h-24 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none bg-radial from-slate-200/50 to-transparent dark:from-white/5 dark:to-transparent blur-2xl" />
             </div>
             <p className="font-inter text-slate-500 dark:text-white/60 max-w-[65ch] mx-auto mb-16">Choose your registration type. Early registration is recommended as committees fill up quickly.</p>
             

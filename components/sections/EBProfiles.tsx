@@ -19,7 +19,13 @@ export function EBProfiles() {
             <div key={member.id} className="group border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 overflow-hidden flex flex-col transition-colors">
               <div className="relative w-full aspect-square bg-slate-100 dark:bg-white/10">
                 {member.photo_url ? (
-                  <Image src={member.photo_url} alt={`${member.name} - ${member.role}`} fill className="object-cover transition-all duration-500" />
+                  <Image
+                    src={member.photo_url}
+                    alt={`${member.name} - ${member.role}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-all duration-500"
+                  />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center font-podium text-slate-200 dark:text-white/20 text-4xl">?</div>
                 )}
@@ -40,7 +46,13 @@ export function EBProfiles() {
             <div key={member.id} className="group border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 overflow-hidden flex flex-col transition-colors">
               <div className="relative w-full aspect-square bg-slate-100 dark:bg-white/10">
                 {member.photo_url ? (
-                  <Image src={member.photo_url} alt={`${member.name} - ${member.role}`} fill className="object-cover transition-all duration-500" />
+                  <Image
+                    src={member.photo_url}
+                    alt={`${member.name} - ${member.role}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-all duration-500"
+                  />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center font-podium text-slate-200 dark:text-white/20 text-4xl">?</div>
                 )}
