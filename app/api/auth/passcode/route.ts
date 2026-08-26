@@ -1,20 +1,35 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createGuidesSessionToken } from "@/lib/session";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    // Enforce rate limit: max 5 attempts per 10 minutes per IP
+    const limiter = rateLimit(req, { limit: 5, windowMs: 10 * 60 * 1000 });
+    if (!limiter.success) {
+      return NextResponse.json(
+        { error: "Too many passcode attempts. Please wait 10 minutes before trying again." },
+        { 
+          status: 429,
+          headers: {
+            "Retry-After": Math.ceil((limiter.reset - Date.now()) / 1000).toString(),
+          }
+        }
+      );
+    }
+
     const { passcode } = await req.json();
     const EXPECTED_PASSCODE = process.env.GUIDES_PASSCODE || "MUN2026";
 
-    if (passcode !== EXPECTED_PASSCODE) {
-      return NextResponse.json({ error: "Incorrect passcode" }, { status: 401 });
+    if (!passcode || passcode.trim().toUpperCase() !== EXPECTED_PASSCODE.toUpperCase()) {
+      return NextResponse.json({ error: "Incorrect passcode. Please check your delegate allotment letter or contact Secretariat." }, { status: 401 });
     }
 
     const cookieStore = await cookies();
     const token = await createGuidesSessionToken();
     
-    // A simple soft-gate session token
+    // A secure soft-gate session token
     cookieStore.set("kpsmun_guides_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

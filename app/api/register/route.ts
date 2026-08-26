@@ -2,9 +2,19 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getFeeAmountINR } from "@/lib/config/pricing";
 import { committees as defaultCommitteesSeed } from "@/data/matrix-seed";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    // Rate limit: max 10 submissions per 10 minutes per IP
+    const limiter = rateLimit(req, { limit: 10, windowMs: 10 * 60 * 1000 });
+    if (!limiter.success) {
+      return NextResponse.json(
+        { error: "Too many registration requests. Please wait a few minutes before trying again." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const { 
       type, delegate_name, email, phone, school_name, 

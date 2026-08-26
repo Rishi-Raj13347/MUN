@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { verifyPaymentSignature } from "@/lib/razorpay";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    const limiter = rateLimit(req, { limit: 20, windowMs: 10 * 60 * 1000 });
+    if (!limiter.success) {
+      return NextResponse.json({ error: "Too many verification requests. Please wait." }, { status: 429 });
+    }
+
     const body = await req.json();
     const { 
       registrationId, 

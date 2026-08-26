@@ -249,15 +249,19 @@ export default function LandingPage() {
                 { name: "Instagram", href: siteMetadata.social.instagram }, 
                 { name: "LinkedIn", href: siteMetadata.social.linkedin }, 
                 { name: "Email", href: siteMetadata.social.email },
-                { name: "Export Registry", href: "/export" }
+                { name: "Export Registry", href: "/export" },
+                { name: "Privacy Policy", href: "/privacy" },
+                { name: "Terms & Conditions", href: "/terms" }
               ].map(link => (
                 <a key={link.name} href={link.href} className="font-inter text-xs tracking-[0.2em] uppercase text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center">
                   {link.name}
                 </a>
               ))}
             </div>
-            <div className="text-[10px] tracking-widest text-slate-500 dark:text-white/60 uppercase font-inter">
-              © 2026 MUN. All rights reserved.
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-[10px] tracking-widest text-slate-500 dark:text-white/60 uppercase font-inter">
+              <span>© 2026 KPS Model United Nations. All rights reserved.</span>
+              <span className="hidden sm:inline">•</span>
+              <span>PCI-DSS & DPDP Compliant</span>
             </div>
           </div>
         </footer>

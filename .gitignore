@@ -44,3 +44,7 @@ next-env.d.ts
 graft/
 .graft/
 
+# local database backups
+backups/
+
+

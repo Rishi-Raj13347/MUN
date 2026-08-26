@@ -2,9 +2,15 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    const limiter = rateLimit(req, { limit: 10, windowMs: 10 * 60 * 1000 });
+    if (!limiter.success) {
+      return NextResponse.json({ error: "Too many upload attempts. Please wait a few minutes." }, { status: 429 });
+    }
+
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
     const registrationId = formData.get("registrationId") as string | null;

@@ -2,9 +2,15 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getRazorpayInstance } from "@/lib/razorpay";
 import { getFeeAmountINR, toPaise } from "@/lib/config/pricing";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    const limiter = rateLimit(req, { limit: 15, windowMs: 10 * 60 * 1000 });
+    if (!limiter.success) {
+      return NextResponse.json({ error: "Too many payment requests. Please wait a moment." }, { status: 429 });
+    }
+
     const body = await req.json();
     const { registrationId } = body;
 
