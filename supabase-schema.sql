@@ -90,7 +90,39 @@ create policy "public_read_background_guides" on background_guides for select us
 create policy "public_insert_registrations" on registrations for insert with check (true);
 
 -- ==============================================================================
+-- AUTOMATED SEAT EXPIRATION (pg_cron)
+-- Reverts unconfirmed 'pending' seat holds older than 48 hours back to 'available'
+-- every hour, and marks unconfirmed registrations as 'expired'.
+-- ==============================================================================
+
+-- Enable pg_cron extension
+create extension if not exists pg_cron;
+
+-- Schedule the cleanup job to run every hour at minute 0
+select cron.schedule(
+  'expire-pending-seat-holds',
+  '0 * * * *',
+  $$
+    -- Step 1: Mark registrations older than 48 hours as expired
+    UPDATE registrations
+    SET status = 'expired'
+    WHERE status = 'submitted'
+      AND payment_status = 'awaiting_manual_confirmation'
+      AND created_at < NOW() - INTERVAL '48 hours';
+
+    -- Step 2: Release pending seats back to available
+    UPDATE countries_portfolios
+    SET status = 'available',
+        pending_since = NULL,
+        registration_id = NULL
+    WHERE status = 'pending'
+      AND pending_since < NOW() - INTERVAL '48 hours';
+  $$
+);
+
+-- ==============================================================================
 -- END OF SCHEMA
 -- Note: Storage buckets for Background Guides must be created manually in the 
 -- Supabase Storage dashboard, named 'guides'. Make sure it's a PRIVATE bucket.
 -- ==============================================================================
+

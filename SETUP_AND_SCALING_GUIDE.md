@@ -65,7 +65,7 @@ Handling 9,000+ delegates requires decoupling read traffic (landing page, matrix
   ```
   If two delegates submit for the same seat at the exact same millisecond, only one transaction locks it. The second submission automatically rolls over to their 2nd preference or waitlists them without database corruption.
 - **Connection Pooling**: When deploying, connect using Supabase's Transaction Connection Pooler (Port 6543 / Supavisor) if using direct database connections, preventing connection exhaustion under heavy load.
-- **Pending Hold Expiration**: [`vercel.json`](./vercel.json) runs an hourly cron job to automatically release unconfirmed seats held for more than 48 hours back to `available`.
+- **Pending Hold Expiration**: Automated directly in PostgreSQL via Supabase `pg_cron` extension, running every hour to release unconfirmed seats held for more than 48 hours back to `available` with zero external dependencies.
 
 ---
 
@@ -117,8 +117,7 @@ Edit the conference timeline in [`app/page.tsx`](./app/page.tsx#L180) under the 
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `GUIDES_SESSION_SECRET`
-4. Click **Deploy**.
-5. Vercel Crons will automatically activate based on [`vercel.json`](./vercel.json).
+4. Click **Deploy**. Your site is now live with zero Vercel cron limitations!
 
 ---
 
