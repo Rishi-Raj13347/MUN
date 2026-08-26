@@ -32,8 +32,15 @@ create table if not exists registrations (
   country_pref_3 text,
   status text not null default 'submitted'
     check (status in ('submitted','confirmed','waitlisted','expired')),
-  payment_status text not null default 'awaiting_manual_confirmation'
-    check (payment_status in ('awaiting_manual_confirmation','confirmed_by_organizer')),
+  payment_status text not null default 'pending'
+    check (payment_status in ('pending','paid','failed','refunded','awaiting_manual_confirmation','confirmed_by_organizer')),
+  razorpay_order_id text,
+  razorpay_payment_id text,
+  razorpay_signature text,
+  amount_paid integer,
+  payment_screenshot_url text,
+  allotted_committee_id uuid references committees(id),
+  allotted_country text,
   created_at timestamptz not null default now()
 );
 
@@ -88,6 +95,24 @@ create policy "public_read_background_guides" on background_guides for select us
 -- Public INSERT access for registrations (delegates submitting forms)
 -- Note: There is NO select, update, or delete policy for registrations on the anon role.
 create policy "public_insert_registrations" on registrations for insert with check (true);
+
+-- ==============================================================================
+-- HIGH-CONCURRENCY INDEXES (Optimized for 9,000+ Delegate Traffic)
+-- ==============================================================================
+CREATE INDEX IF NOT EXISTS idx_countries_portfolios_lookup 
+  ON countries_portfolios (committee_id, status, country_name);
+
+CREATE INDEX IF NOT EXISTS idx_countries_portfolios_reg 
+  ON countries_portfolios (registration_id);
+
+CREATE INDEX IF NOT EXISTS idx_registrations_order_lookup 
+  ON registrations (razorpay_order_id);
+
+CREATE INDEX IF NOT EXISTS idx_registrations_payment_status 
+  ON registrations (payment_status, status);
+
+CREATE INDEX IF NOT EXISTS idx_registrations_created_at 
+  ON registrations (created_at DESC);
 
 -- ==============================================================================
 -- AUTOMATED SEAT EXPIRATION (pg_cron)

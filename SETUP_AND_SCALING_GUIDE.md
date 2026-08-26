@@ -1,15 +1,16 @@
 # KPSMUN 2026 — Setup, Scaling & Customization Guide
 
-This document contains step-by-step instructions for connecting the Supabase database, scaling the platform for **9,000+ delegates and high traffic spikes**, and easily swapping out images, text, and committee data when final conference details are ready.
+This document contains step-by-step instructions for connecting the Supabase database, setting up **Razorpay payment integration**, scaling the platform for **9,000+ delegates and high traffic spikes**, exporting database records to **Microsoft Excel**, and easily customizing images, text, and committee data.
 
 ---
 
 ## Table of Contents
 1. [Database Setup (Supabase)](#1-database-setup-supabase)
-2. [Scaling Architecture for 9,000+ Traffic](#2-scaling-architecture-for-9000-traffic)
-3. [Updating Content & Media Assets](#3-updating-content--media-assets)
-4. [Deployment to Vercel](#4-deployment-to-vercel)
-5. [Managing Registrations & Payments](#5-managing-registrations--payments)
+2. [Razorpay Payment Gateway Setup](#2-razorpay-payment-gateway-setup)
+3. [Scaling Architecture for 9,000+ Traffic](#3-scaling-architecture-for-9000-traffic)
+4. [Customizing Content, Pricing & Media](#4-customizing-content-pricing--media)
+5. [Excel Export & Database Management](#5-excel-export--database-management)
+6. [Deployment to Vercel](#6-deployment-to-vercel)
 
 ---
 
@@ -21,94 +22,119 @@ This document contains step-by-step instructions for connecting the Supabase dat
 
 ### Step 2: Initialize Database Schema
 1. Open your Supabase Dashboard and navigate to the **SQL Editor**.
-2. Copy and paste the entire contents of [`supabase-schema.sql`](./supabase-schema.sql).
-3. Click **Run**. This creates:
+2. If setting up a fresh database, run [`supabase-schema.sql`](./supabase-schema.sql).
+3. If updating an existing database, run [`supabase-razorpay-migration.sql`](./supabase-razorpay-migration.sql).
+4. Click **Run**. This provisions:
    - `committees` table
-   - `countries_portfolios` table (with atomic seat-holding status)
-   - `registrations` table
-   - `eb_members` table
-   - `background_guides` table
-   - Row Level Security (RLS) policies and performance indexes
+   - `countries_portfolios` table (atomic seat-holding status)
+   - `registrations` table (with Razorpay IDs, amounts, and screenshot URLs)
+   - `eb_members` and `background_guides` tables
+   - Row Level Security (RLS) policies and high-concurrency performance indexes
+   - `payment_proofs` storage bucket configuration
 
-### Step 3: Configure Storage Bucket for Guides
-1. In the Supabase Dashboard, go to **Storage**.
-2. Create a **Private Bucket** named `guides`.
-3. Upload background guide PDFs with the path structure: `<committee_code>/guide.pdf`.
+### Step 3: Storage Buckets Setup
+1. Go to **Storage** in the Supabase Dashboard.
+2. Ensure two buckets are created:
+   - `guides` (Private bucket for committee Background Guides)
+   - `payment_proofs` (Public bucket for delegate payment screenshot uploads)
 
 ### Step 4: Add Environment Variables
 Update your local `.env.local` and your Vercel Project Settings with:
 
 ```env
+# Supabase
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-secret-key
+
+# Guides Gating Secret
 GUIDES_SESSION_SECRET=kpsmun_secure_random_string_here_2026
+
+# Razorpay Payment Gateway
+RAZORPAY_KEY_ID=rzp_live_your_key_id
+NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_live_your_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_secret
+RAZORPAY_WEBHOOK_SECRET=your_optional_webhook_secret
+
+# Configurable Pricing (INR)
+NEXT_PUBLIC_INDIVIDUAL_FEE_INR=1500
+NEXT_PUBLIC_SCHOOL_FEE_INR=1200
 ```
 
 ---
 
-## 2. Scaling Architecture for 9,000+ Traffic
+## 2. Razorpay Payment Gateway Setup
+
+### How the Payment Flow Works:
+1. **Seat Hold**: When a delegate completes step 5 of the registration form, their 1st available committee preference is atomically locked in `countries_portfolios` as `status = 'pending'`.
+2. **Order Generation**: `/api/razorpay/create-order` creates a Razorpay Order linked to the registration ID.
+3. **Checkout Modal**: The Razorpay Checkout popup opens with delegate details (name, email, phone) and theme styling.
+4. **Signature Verification**: `/api/razorpay/verify` uses HMAC SHA-256 to verify payment authenticity.
+5. **Seat Confirmation**: The held seat in `countries_portfolios` is automatically updated to `status = 'allotted'`, and `registrations.payment_status` becomes `'paid'`.
+6. **Payment Screenshot Proof**: The delegate is prompted on the confirmation screen to attach/upload their payment receipt / UPI screenshot, saved directly to Supabase Storage and linked to the registration.
+
+---
+
+## 3. Scaling Architecture for 9,000+ Traffic
 
 Handling 9,000+ delegates requires decoupling read traffic (landing page, matrix browsing) from write traffic (registration submissions).
 
 ### A. Read Scaling (99.9% of Traffic)
 - **Static Asset Caching**: Next.js pre-renders all pages at build time. Vercel's global Edge CDN serves HTML, CSS, fonts, and images directly from edge cache locations with 0 database hits.
-- **Matrix Edge Caching**: The Country Matrix API (`/api/matrix`) is configured with `export const revalidate = 60;`. During traffic spikes, thousands of simultaneous users fetch the cached snapshot from Vercel Edge nodes rather than querying PostgreSQL directly.
-- **Image Optimization**: `next/image` automatically optimizes JPEG/PNGs to WebP/AVIF and caches resized variants at the edge using the responsive `sizes` prop.
+- **Matrix Edge Caching**: The Country Matrix API (`/api/matrix`) is configured with `revalidate = 60`. During traffic spikes, thousands of simultaneous users fetch the cached snapshot from Vercel Edge nodes rather than querying PostgreSQL directly.
+- **High-Concurrency PostgreSQL Indexes**:
+  - `idx_countries_portfolios_lookup` on `(committee_id, status, country_name)`
+  - `idx_registrations_order_lookup` on `(razorpay_order_id)`
+  - `idx_registrations_payment_status` on `(payment_status, status)`
+  - `idx_registrations_created_at` on `(created_at DESC)`
 
-### B. Write Scaling & Seat Locking (Registrations)
-- **Race Condition Prevention**: The registration API ([`app/api/register/route.ts`](./app/api/register/route.ts)) uses atomic SQL updates with optimistic locking:
-  ```sql
-  UPDATE countries_portfolios
-  SET status = 'pending', pending_since = NOW(), registration_id = $id
-  WHERE committee_id = $commId AND country_name = $country AND status = 'available';
-  ```
-  If two delegates submit for the same seat at the exact same millisecond, only one transaction locks it. The second submission automatically rolls over to their 2nd preference or waitlists them without database corruption.
-- **Connection Pooling**: When deploying, connect using Supabase's Transaction Connection Pooler (Port 6543 / Supavisor) if using direct database connections, preventing connection exhaustion under heavy load.
-- **Pending Hold Expiration**: Automated directly in PostgreSQL via Supabase `pg_cron` extension, running every hour to release unconfirmed seats held for more than 48 hours back to `available` with zero external dependencies.
+### B. Write Scaling & Seat Locking
+- **Atomic Optimistic Locking**: [`app/api/register/route.ts`](./app/api/register/route.ts) updates only if `status = 'available'`. If two delegates submit for the same seat at the exact same millisecond, only one transaction succeeds; the other automatically falls back to preference 2 or 3.
+- **Automated Hold Cleanup**: Automated via Supabase `pg_cron`, releasing unconfirmed seat holds older than 48 hours back to `available`.
 
 ---
 
-## 3. Updating Content & Media Assets
+## 4. Customizing Content, Pricing & Media
 
-### A. Updating Executive Board & Secretariat Profiles
-1. Place image files into [`public/media/`](./public/media/) (e.g. `public/media/john-doe.jpg`).
-2. Open [`data/eb-members.ts`](./data/eb-members.ts) and edit/add the members:
-   ```ts
-   {
-     id: "eb-1",
-     name: "Full Name",
-     role: "Secretary-General",
-     committee_code: null, // null for Secretariat, "UNSC" / "UNGA" for committee chairs
-     bio: "2-3 sentence biography here...",
-     photo_url: "/media/john-doe.jpg"
-   }
-   ```
+### A. Changing Pricing
+Edit [`lib/config/pricing.ts`](./lib/config/pricing.ts) or set the environment variables in `.env.local` / Vercel:
+- `NEXT_PUBLIC_INDIVIDUAL_FEE_INR=1500`
+- `NEXT_PUBLIC_SCHOOL_FEE_INR=1200`
 
-### B. Updating Committee Details & Agendas
-Edit committee descriptions and agendas in [`app/page.tsx`](./app/page.tsx#L130) inside the `HoverEffect` item array:
-- `title`: Full Committee Name
-- `code`: Committee Acronym (e.g. `UNSC`, `WHO`, `AIPPM`)
-- `description`: Detailed committee agenda and overview
-- `diff`: Difficulty level (`Beginner`, `Intermediate`, `Advanced`, `All Levels`)
+### B. Executive Board & Secretariat Profiles
+1. Place image files into [`public/media/`](./public/media/) (e.g. `public/media/chair-unsc.jpg`).
+2. Edit [`data/eb-members.ts`](./data/eb-members.ts).
 
-### C. Updating Registration Tiers & Pricing
-Edit pricing and perk bullet points in [`app/page.tsx`](./app/page.tsx#L228):
-- Tier Title (e.g. Individual Delegate, School Delegation, EB)
-- Price string (e.g. `₹1,500`)
-- Perks list
+### C. Committee Details & Agendas
+Edit committee descriptions and agendas in [`app/page.tsx`](./app/page.tsx) inside the committee array.
 
-### D. Updating Schedule / Itinerary
-Edit the conference timeline in [`app/page.tsx`](./app/page.tsx#L180) under the `DAY ONE` and `DAY TWO` lists.
-
-### E. Updating Venue Navigation & Map Location
-- Open [`components/sections/VenueMap.tsx`](./components/sections/VenueMap.tsx)
-- Replace the Google Maps `iframe` `src` with your school's Google Maps Embed link (from Google Maps → Share → Embed a map).
-- Update the room legends and directions in the left column.
+### D. Venue & Google Maps
+Edit [`components/sections/VenueMap.tsx`](./components/sections/VenueMap.tsx) to update the embedded campus map and room assignments.
 
 ---
 
-## 4. Deployment to Vercel
+## 5. Excel Export & Database Management
+
+### Live Excel Export Portal (`/export`)
+- Access `/export` on your live website to view real-time statistics:
+  - Total Submissions
+  - Paid & Confirmed Count
+  - Pending Payments
+  - Total Revenue Collected
+- Click **"Download Excel Report (.CSV)"** or navigate to `/api/export/registrations` to instantly download a clean, UTF-8 formatted `.csv` file containing:
+  - Registration ID & Delegate Name
+  - Registration Type & School Name
+  - Contact Details (Email & Phone)
+  - Prior Experience & Awards Summary
+  - Ranked Preferences (1, 2, 3)
+  - Allotted Committee & Country
+  - Payment Status, Amount Paid & Razorpay Payment ID
+  - Clickable URL to the uploaded Payment Screenshot Proof
+  - Registration Timestamp
+
+---
+
+## 6. Deployment to Vercel
 
 1. Push your repository to GitHub / GitLab.
 2. In Vercel, click **Add New Project** → Import repository.
@@ -117,14 +143,10 @@ Edit the conference timeline in [`app/page.tsx`](./app/page.tsx#L180) under the 
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `GUIDES_SESSION_SECRET`
-4. Click **Deploy**. Your site is now live with zero Vercel cron limitations!
-
----
-
-## 5. Managing Registrations & Payments
-
-Since manual payment confirmation is used:
-1. Open your **Supabase Dashboard → Table Editor → registrations**.
-2. When a delegate completes payment via UPI / Bank Transfer / School Office:
-   - Change `payment_status` from `awaiting_manual_confirmation` to `confirmed_by_organizer`.
-3. In **countries_portfolios**, change `status` from `pending` to `allotted` to permanently assign the portfolio.
+   - `RAZORPAY_KEY_ID`
+   - `NEXT_PUBLIC_RAZORPAY_KEY_ID`
+   - `RAZORPAY_KEY_SECRET`
+   - `RAZORPAY_WEBHOOK_SECRET`
+   - `NEXT_PUBLIC_INDIVIDUAL_FEE_INR`
+   - `NEXT_PUBLIC_SCHOOL_FEE_INR`
+4. Click **Deploy**. Your high-scale MUN platform is live!

@@ -248,7 +248,8 @@ export default function LandingPage() {
               {[
                 { name: "Instagram", href: siteMetadata.social.instagram }, 
                 { name: "LinkedIn", href: siteMetadata.social.linkedin }, 
-                { name: "Email", href: siteMetadata.social.email }
+                { name: "Email", href: siteMetadata.social.email },
+                { name: "Export Registry", href: "/export" }
               ].map(link => (
                 <a key={link.name} href={link.href} className="font-inter text-xs tracking-[0.2em] uppercase text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center">
                   {link.name}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { getFeeAmountINR } from "@/lib/config/pricing";
 
 export async function POST(req: Request) {
   try {
@@ -7,8 +8,16 @@ export async function POST(req: Request) {
     const { 
       type, delegate_name, email, phone, school_name, 
       prior_conferences_count, awards_summary, 
+      committee_pref_1, country_pref_1,
+      committee_pref_2, country_pref_2,
+      committee_pref_3, country_pref_3,
       pref1, pref2, pref3 
     } = body;
+
+    // Normalizing preferences
+    const p1 = pref1 || { committee: committee_pref_1, country: country_pref_1 };
+    const p2 = pref2 || { committee: committee_pref_2, country: country_pref_2 };
+    const p3 = pref3 || { committee: committee_pref_3, country: country_pref_3 };
 
     // Basic server-side validation
     if (!delegate_name || !email || !phone || !type) {
@@ -24,11 +33,20 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Database connection failed" }, { status: 503 });
     }
 
-    // Lookup Committee IDs from codes
-    const { data: committees, error: commError } = await supabase.from('committees').select('id, code');
+    // Lookup Committee IDs from DB
+    const { data: committees, error: commError } = await supabase.from('committees').select('id, code, name');
     if (commError || !committees) throw new Error("Failed to load committees");
 
-    const getCommId = (code: string) => committees.find(c => c.code === code)?.id || null;
+    const getCommId = (val?: string) => {
+      if (!val) return null;
+      // Match by ID or by Code
+      const found = committees.find(c => c.id === val || c.code.toLowerCase() === val.toLowerCase());
+      return found ? found.id : null;
+    };
+
+    const comm1 = getCommId(p1?.committee);
+    const comm2 = getCommId(p2?.committee);
+    const comm3 = getCommId(p3?.committee);
 
     // 1. Insert Registration Row
     const { data: reg, error: regError } = await supabase.from('registrations').insert({
@@ -36,36 +54,39 @@ export async function POST(req: Request) {
       delegate_name,
       email,
       phone,
-      school_name,
-      prior_conferences_count,
-      awards_summary,
-      committee_pref_1: getCommId(pref1?.committee),
-      country_pref_1: pref1?.country,
-      committee_pref_2: getCommId(pref2?.committee),
-      country_pref_2: pref2?.country,
-      committee_pref_3: getCommId(pref3?.committee),
-      country_pref_3: pref3?.country,
+      school_name: school_name || null,
+      prior_conferences_count: prior_conferences_count || 0,
+      awards_summary: awards_summary || null,
+      committee_pref_1: comm1,
+      country_pref_1: p1?.country || null,
+      committee_pref_2: comm2,
+      country_pref_2: p2?.country || null,
+      committee_pref_3: comm3,
+      country_pref_3: p3?.country || null,
       status: 'submitted',
-      payment_status: 'awaiting_manual_confirmation'
+      payment_status: 'pending'
     }).select('id').single();
 
     if (regError || !reg) {
-      console.error(regError);
+      console.error("Reg Insert Error:", regError);
       throw new Error("Failed to save registration");
     }
 
     const registrationId = reg.id;
 
     // 2. Try to lock one of the preferences (in order)
-    const prefs = [pref1, pref2, pref3].filter(p => p && p.committee && p.country);
+    const rawPrefs = [
+      { commId: comm1, country: p1?.country },
+      { commId: comm2, country: p2?.country },
+      { commId: comm3, country: p3?.country },
+    ].filter(p => p.commId && p.country);
+
     let locked = false;
+    let lockedCommId: string | null = null;
+    let lockedCountryName: string | null = null;
 
-    for (const p of prefs) {
-      const commId = getCommId(p.committee);
-      if (!commId) continue;
-
+    for (const p of rawPrefs) {
       // Optimistic lock: update only if status is 'available'.
-      // Using .single() forces an error (PGRST116) if 0 rows are updated, effectively treating it as already taken.
       const { data: lockResult, error: lockError } = await supabase
         .from('countries_portfolios')
         .update({
@@ -74,32 +95,51 @@ export async function POST(req: Request) {
           registration_id: registrationId
         })
         .match({
-          committee_id: commId,
+          committee_id: p.commId,
           country_name: p.country,
           status: 'available'
         })
         .select('id')
         .single();
 
-      // If lockResult has an id, we successfully locked it!
       if (!lockError && lockResult && lockResult.id) {
         locked = true;
+        lockedCommId = p.commId!;
+        lockedCountryName = p.country!;
         break; // Stop trying subsequent preferences
       } else if (lockError && lockError.code !== 'PGRST116') {
-        // PGRST116 means exactly 0 rows matched (seat already taken or doesn't exist).
-        // Any other error is a real database failure that shouldn't fall through.
         throw lockError;
       }
     }
 
-    // 3. If none were locked, update registration to waitlisted
+    // 3. Update registration with status & allotted preferences if locked
     if (!locked) {
-      await supabase.from('registrations').update({ status: 'waitlisted' }).match({ id: registrationId });
+      await supabase.from('registrations').update({ 
+        status: 'waitlisted' 
+      }).match({ id: registrationId });
     } else {
-      await supabase.from('registrations').update({ status: 'confirmed' }).match({ id: registrationId });
+      await supabase.from('registrations').update({ 
+        status: 'submitted',
+        allotted_committee_id: lockedCommId,
+        allotted_country: lockedCountryName
+      }).match({ id: registrationId });
     }
 
-    return NextResponse.json({ success: true, waitlisted: !locked, registrationId });
+    const feeAmountINR = getFeeAmountINR(type);
+    const lockedCommitteeObj = committees.find(c => c.id === lockedCommId);
+
+    return NextResponse.json({ 
+      success: true, 
+      waitlisted: !locked, 
+      registrationId,
+      feeAmountINR,
+      lockedSeat: locked ? {
+        committeeId: lockedCommId,
+        committeeCode: lockedCommitteeObj?.code || "",
+        committeeName: lockedCommitteeObj?.name || "",
+        countryName: lockedCountryName
+      } : null
+    });
   } catch (err: any) {
     console.error("Registration Error:", err);
     return NextResponse.json({ error: err.message || "Internal Server Error" }, { status: 500 });
