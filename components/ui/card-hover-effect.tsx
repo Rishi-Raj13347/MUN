@@ -2,9 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
-
 import { useState } from "react";
 import { ExpandableText } from "./expandable-text";
+import { Shield } from "lucide-react";
 
 export const HoverEffect = ({
   items,
@@ -42,7 +42,7 @@ export const HoverEffect = ({
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-black/5 dark:bg-white/10 block"
+                className="absolute inset-0 h-full w-full bg-[#d4af37]/10 block border border-[#d4af37]/40 shadow-[0_0_30px_rgba(212,175,55,0.15)]"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{
@@ -57,9 +57,14 @@ export const HoverEffect = ({
             )}
           </AnimatePresence>
           <Card>
-            <div className="flex justify-between items-start mb-6">
-              <span className="text-black/60 dark:text-white/60 font-podium text-xl tracking-widest uppercase">{item.code}</span>
-              <span className="text-[10px] uppercase tracking-widest text-black/60 dark:text-white/60 border border-black/10 dark:border-white/10 px-2 py-1">{item.diff}</span>
+            <div className="flex justify-between items-start mb-6 border-b border-[#d4af37]/20 pb-4">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-[#d4af37]" />
+                <span className="text-[#fef3c7] font-podium text-xl tracking-widest uppercase">{item.code}</span>
+              </div>
+              <span className="text-[10px] uppercase tracking-widest text-[#d4af37] border border-[#d4af37]/30 bg-[#020b18] px-2.5 py-1 font-semibold">
+                {item.diff}
+              </span>
             </div>
             <CardTitle>{item.title}</CardTitle>
             <CardDescription>{item.description}</CardDescription>
@@ -81,7 +86,7 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "h-full w-full p-8 overflow-hidden bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 group-hover:border-black/40 dark:group-hover:border-white/40 relative z-20 transition-colors",
+        "h-full w-full p-8 overflow-hidden bg-[#05142b] border border-[#d4af37]/30 group-hover:border-[#d4af37] relative z-20 transition-all duration-300 shadow-xl",
         className
       )}
     >
@@ -100,7 +105,7 @@ export const CardTitle = ({
   children: React.ReactNode;
 }) => {
   return (
-    <h3 className={cn("text-black dark:text-white font-podium text-3xl mb-3 uppercase transition-colors group-hover:text-black/80 dark:group-hover:text-white/80", className)}>
+    <h3 className={cn("text-white font-podium text-2xl mb-3 uppercase transition-colors group-hover:text-[#fef3c7]", className)}>
       {children}
     </h3>
   );
@@ -116,9 +121,9 @@ export const CardDescription = ({
   return (
     <ExpandableText 
       text={children as string} 
-      className={cn("text-black/60 dark:text-white/60", className)} 
-      buttonClassName="text-black/80 dark:text-white/80" 
-      limit={100}
+      className={cn("text-slate-300 text-sm leading-relaxed", className)} 
+      buttonClassName="text-[#d4af37] hover:text-white" 
+      limit={120}
     />
   );
 };

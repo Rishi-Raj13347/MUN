@@ -1,27 +1,35 @@
 import { FAQItem, FeeItem } from "@/lib/types";
 
 export const feesData: FeeItem[] = [
-  { type: "Individual Delegate", price: "₹500" },
-  { type: "School Delegation (5+)", price: "₹400 / delegate" },
-  { type: "Executive Board Application", price: "Free" },
-  { type: "Registration Deadline", price: "31 Aug 2026" },
+  { type: "Individual Delegate", price: "₹1,500" },
+  { type: "Institutional Delegation (10+ delegates)", price: "₹1,200 / delegate" },
+  { type: "Executive Board / Committee Chair", price: "By Application" },
+  { type: "Registration Phase", price: "Priority Allotment Active" },
 ];
 
 export const faqData: FAQItem[] = [
   {
-    question: "How are committee allotments decided?",
-    answer: "Allotments are based on your preference order at registration and committee seniority — earlier registrations get priority on their first-choice committee.",
+    question: "Who is eligible to participate in Bharat Diplomacy Conclave?",
+    answer: "Registration is open to high school students (Classes 9 to 12), undergraduate and postgraduate college students, and independent young professionals interested in foreign policy, governance, and multilateral diplomacy.",
   },
   {
-    question: "Is there a dress code?",
-    answer: "Western formals or Indian formal wear for all committee sessions. Details are shared in the delegate handbook after registration.",
+    question: "How does the conference format work?",
+    answer: "Delegates represent allocated countries, ministries, or official delegations across simulated committees. Sessions follow structured parliamentary rules of procedure, incorporating working papers, formal debates, crisis directives, and draft resolutions.",
   },
   {
-    question: "Do I need prior MUN experience?",
-    answer: "No — UNEP and International Press are beginner-friendly committees built for first-time delegates.",
+    question: "Which committees are being simulated this year?",
+    answer: "The conference features six primary committees: National Policy Assembly (NPA), Global Security Council (GSC), Strategic War Room (SWR), General Assembly DISEC (UNGA), All India Political Parties Meet (AIPPM), and the International Press Corps (IPC).",
   },
   {
-    question: "What should I bring on the day?",
-    answer: "Your delegate ID (emailed after registration), a notepad, and a laptop if you're drafting resolutions digitally.",
+    question: "How are country and portfolio allocations determined?",
+    answer: "Allocations depend on preference ranking, delegate experience, and registration timestamp. Once an application is submitted and payment is confirmed, the Secretariat assigns portfolios based on committee balance and preference availability.",
+  },
+  {
+    question: "What is included in the delegate registration fee?",
+    answer: "The registration fee covers official conference accreditation, delegate handbook, background study guides, luncheon and refreshments during conference days, participation certificates, and award eligibility.",
+  },
+  {
+    question: "What is the official dress code for committee sessions?",
+    answer: "Formal diplomatic business attire is required for all committee sessions. Western formal suits or formal Indian attire (such as Bandhgala, formal kurta jacket, or formal sarees) are standard.",
   },
 ];

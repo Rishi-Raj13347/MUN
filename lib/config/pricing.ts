@@ -1,7 +1,7 @@
 /**
- * KPSMUN 2026 - Registration Pricing Configuration
+ * Bharat Diplomacy Conclave 2026 - Registration Pricing Configuration
  * 
- * Fees can be easily modified here or overridden via environment variables:
+ * Fees can be modified here or overridden via environment variables:
  * - NEXT_PUBLIC_INDIVIDUAL_FEE_INR (default: 1500)
  * - NEXT_PUBLIC_SCHOOL_FEE_INR (default: 1200)
  */

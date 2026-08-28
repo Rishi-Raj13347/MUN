@@ -1,23 +1,45 @@
 import { ropTerms } from "@/data/rop-terms";
+import { BookOpen, Scale } from "lucide-react";
 
 export function RulesOfProcedure() {
   return (
-    <section id="rop" className="px-6 sm:px-10 lg:px-16 py-16 sm:py-24 border-t border-slate-200 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02]">
-      <div className="max-w-3xl mx-auto">
-        <h2 className="font-podium text-4xl sm:text-6xl text-slate-900 dark:text-white mb-12 text-center uppercase">RULES OF PROCEDURE</h2>
-        <dl className="space-y-8">
+    <section id="rop" className="px-6 sm:px-10 lg:px-16 py-20 border-t border-[#D4AF37]/20 bg-[#060D1E]/60 relative overflow-hidden">
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-4xl mx-auto relative z-10">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <Scale className="w-5 h-5 text-[#D4AF37]" />
+          <span className="font-inter text-xs tracking-[0.3em] uppercase text-[#D4AF37]">
+            Diplomatic Protocol & Parliamentary Order
+          </span>
+        </div>
+        <h2 className="font-podium text-3xl sm:text-5xl text-gold-gradient mb-4 text-center uppercase tracking-wide">
+          Rules of Procedure
+        </h2>
+        <p className="font-inter text-[#94A3B8] text-sm sm:text-base text-center max-w-2xl mx-auto mb-16 leading-relaxed">
+          Standardized parliamentary motions and procedures governing debate across all Conclave Chambers.
+        </p>
+
+        <dl className="space-y-6">
           {ropTerms.map((term, i) => (
-            <div key={term.term} className="group flex gap-6 sm:gap-10 border-b border-slate-200 dark:border-white/10 pb-8 last:border-0 hover:border-slate-300 dark:hover:border-white/30 transition-colors">
-              <dt className="w-1/3 shrink-0 font-podium text-lg sm:text-2xl text-slate-900 dark:text-white uppercase leading-tight pt-1 group-hover:text-slate-700 dark:group-hover:text-white/80 transition-colors">
-                {term.term}
-              </dt>
-              <dd className="w-2/3 flex flex-col gap-3 font-inter">
-                <p className="text-slate-600 dark:text-white/70 text-sm leading-relaxed">{term.explanation}</p>
-                <div className="flex gap-2 items-start mt-2">
-                  <span className="text-[9px] uppercase tracking-widest text-slate-500 dark:text-white/60 border border-slate-200 dark:border-white/10 px-2 py-1 shrink-0 mt-0.5">USAGE</span>
-                  <p className="text-slate-500 dark:text-white/60 text-xs italic leading-relaxed">{term.usage}</p>
-                </div>
-              </dd>
+            <div 
+              key={term.term} 
+              className="group p-6 sm:p-8 bg-[#071022] border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-all duration-300 shadow-lg relative"
+            >
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-between items-start">
+                <dt className="sm:w-1/3 shrink-0 font-podium text-lg sm:text-xl text-[#F6E5A6] uppercase tracking-wider group-hover:text-gold-gradient transition-colors flex items-center gap-2">
+                  <span className="text-xs text-[#D4AF37]/60 font-inter">0{i+1}.</span>
+                  {term.term}
+                </dt>
+                <dd className="sm:w-2/3 flex flex-col gap-3 font-inter">
+                  <p className="text-[#CBD5E1] text-sm leading-relaxed">{term.explanation}</p>
+                  <div className="flex gap-2 items-start mt-2 p-3 bg-[#040814]/70 border-l-2 border-[#D4AF37] rounded-r">
+                    <span className="text-[9px] uppercase tracking-widest text-[#D4AF37] font-semibold shrink-0 mt-0.5">
+                      APPLICATION
+                    </span>
+                    <p className="text-[#94A3B8] text-xs italic leading-relaxed">{term.usage}</p>
+                  </div>
+                </dd>
+              </div>
             </div>
           ))}
         </dl>

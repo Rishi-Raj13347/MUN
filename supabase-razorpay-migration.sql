@@ -1,5 +1,5 @@
 -- ==============================================================================
--- KPSMUN 2026 - Razorpay & Payment Proof Database Migration
+-- Bharat Diplomacy Conclave 2026 - Razorpay & Payment Proof Database Migration
 -- Execute this script in your Supabase SQL Editor to update an existing database.
 -- ==============================================================================
 

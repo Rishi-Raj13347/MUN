@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Lock } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ArrowRight, Lock, Shield } from "lucide-react";
+import Link from "next/link";
 
 export function PasscodeForm() {
   const [passcode, setPasscode] = useState("");
@@ -22,9 +22,9 @@ export function PasscodeForm() {
       });
 
       if (res.ok) {
-        window.location.reload(); // Reload to pass the server-side gate
+        window.location.reload();
       } else {
-        setError("Invalid passcode.");
+        setError("Invalid credentials or access passcode.");
       }
     } catch (err) {
       setError("An error occurred. Please try again.");
@@ -34,18 +34,19 @@ export function PasscodeForm() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black flex flex-col px-6 relative">
-      <div className="absolute top-6 right-6">
-        <ThemeToggle />
-      </div>
-      <div className="m-auto w-full max-w-md border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-8 sm:p-12 text-center">
-        <Lock className="w-8 h-8 text-black/50 dark:text-white/50 mx-auto mb-6" />
-        <h1 className="font-podium text-3xl sm:text-4xl text-black dark:text-white mb-2 uppercase">Delegate Portal</h1>
-        <p className="font-inter text-black/60 dark:text-white/60 text-sm mb-8">
-          Enter the passcode provided in your registration confirmation email to access background guides.
+    <div className="min-h-screen bg-[#040814] text-[#E2E8F0] flex flex-col justify-center px-6 relative overflow-hidden bg-conclave-radial">
+      <div className="m-auto w-full max-w-md border border-[#D4AF37]/30 bg-[#071022] p-8 sm:p-12 text-center shadow-2xl relative z-10">
+        <div className="w-12 h-12 rounded-full border border-[#D4AF37]/40 bg-[#040814] flex items-center justify-center text-[#D4AF37] mx-auto mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+          <Lock className="w-6 h-6" />
+        </div>
+        <h1 className="font-podium text-2xl sm:text-3xl text-gold-gradient mb-2 uppercase tracking-wide">
+          Background Guides Portal
+        </h1>
+        <p className="font-inter text-[#94A3B8] text-xs leading-relaxed mb-8">
+          Enter the delegate passcode sent to your registered email address to access committee study guides and research materials.
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label htmlFor="passcode" className="sr-only">Passcode</label>
             <input
@@ -54,22 +55,28 @@ export function PasscodeForm() {
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
               placeholder="ENTER PASSCODE"
-              className="w-full bg-white dark:bg-black border border-black/20 dark:border-white/20 p-4 text-black dark:text-white font-inter text-sm tracking-widest text-center focus:outline-none focus:border-black dark:focus:border-white uppercase placeholder:text-black/50 dark:placeholder:text-white/50"
+              className="w-full bg-[#040814] border border-[#D4AF37]/30 p-3.5 text-[#FFFDF5] font-inter text-xs tracking-widest text-center focus:outline-none focus:border-[#D4AF37] uppercase placeholder:text-[#94A3B8]/40"
               required
             />
           </div>
           
-          {error && <div className="text-red-500 font-inter text-xs tracking-widest uppercase">{error}</div>}
+          {error && <div className="text-red-400 font-inter text-xs tracking-widest uppercase">{error}</div>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black p-4 font-inter text-xs tracking-widest uppercase font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] p-3.5 font-inter text-xs tracking-widest uppercase font-bold hover:brightness-110 transition-all disabled:opacity-50 shadow-[0_0_20px_rgba(212,175,55,0.2)]"
           >
-            {loading ? "Verifying..." : "Access Portal"}
+            {loading ? "Verifying..." : "Access Study Guides"}
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
+
+        <div className="mt-8 pt-4 border-t border-[#D4AF37]/15">
+          <Link href="/" className="font-inter text-xs text-[#94A3B8] hover:text-[#D4AF37] uppercase tracking-widest transition-colors">
+            ← Return to Conclave Home
+          </Link>
+        </div>
       </div>
     </div>
   );

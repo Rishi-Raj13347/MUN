@@ -180,7 +180,7 @@ These two are built together because the registration form writes into the matri
 - Rate-limit the registration insert endpoint (basic IP-based throttling) to reduce spam/duplicate submissions.
 - All new forms need the same accessibility bar as Phase 1: labeled inputs, visible focus states, error messages tied to fields via `aria-describedby`, keyboard-navigable multi-step flow (don't trap focus, don't rely on hover-only interactions).
 - The Country Matrix and Registration Form must read from the same source of truth (`countries_portfolios`) — never let the matrix have a separately-maintained "available seats" number that can drift from what the registration form actually checks against.
-- Explicitly confirm with the organizer (you) what the pending-hold window should be (48 hours suggested above) before shipping — this is a policy decision, not a technical one, and the agent shouldn't silently pick a number that doesn't match how KPSMUN actually plans to review payments.
+- Explicitly confirm with the organizer (you) what the pending-hold window should be (48 hours suggested above) before shipping — this is a policy decision, not a technical one, and the agent shouldn't silently pick a number that doesn't match how Bharat Diplomacy Conclave actually plans to review payments.
 
 ## 7. Explicitly Out of Scope (this phase too)
 

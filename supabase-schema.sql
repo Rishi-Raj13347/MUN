@@ -1,5 +1,5 @@
 -- ==============================================================================
--- KPSMUN 2026 - Supabase Schema Initialization
+-- Bharat Diplomacy Conclave 2026 - Supabase Schema Initialization
 -- Execute this entirely in your Supabase SQL Editor to provision the tables.
 -- ==============================================================================
 
@@ -146,8 +146,19 @@ select cron.schedule(
 );
 
 -- ==============================================================================
+-- INITIAL REFERENCE SEED: 6 Flagship Chambers of Bharat Diplomacy Conclave
+-- ==============================================================================
+INSERT INTO committees (id, code, name, agenda, level, total_seats, sort_order)
+VALUES
+  ('a0000000-0000-0000-0000-000000000001', 'NPA', 'National Policy Assembly', 'Navigating Governance Crises, Federal Reforms, and Internal Political Conflict', 'Advanced', 40, 1),
+  ('a0000000-0000-0000-0000-000000000002', 'GSC', 'Global Security Council', 'Escalating Geopolitical Tensions, Deterrence Architecture, and Peace Treaties', 'Advanced', 35, 2),
+  ('a0000000-0000-0000-0000-000000000003', 'SWR', 'Strategic War Room', 'High-Velocity Crisis Response: Border Escalation and Asymmetric Defense Emergencies', 'Advanced', 25, 3),
+  ('a0000000-0000-0000-0000-000000000004', 'UNGA', 'General Assembly (DISEC)', 'Geopolitical Ramifications of Autonomous Weapons and Artificial Intelligence in Warfare', 'Intermediate', 60, 4),
+  ('a0000000-0000-0000-0000-000000000005', 'AIPPM', 'All India Political Parties Meet', 'Review of the Uniform Civil Code, Electoral Reforms, and Legislative Consensus', 'Advanced', 35, 5),
+  ('a0000000-0000-0000-0000-000000000006', 'IPC', 'International Press Corps', 'Real-time Diplomatic Reporting, Press Briefings, Exposés, and Editorial Scrutiny', 'All Levels', 20, 6)
+ON CONFLICT (id) DO NOTHING;
+
+-- ==============================================================================
 -- END OF SCHEMA
--- Note: Storage buckets for Background Guides must be created manually in the 
--- Supabase Storage dashboard, named 'guides'. Make sure it's a PRIVATE bucket.
 -- ==============================================================================
 

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap');
 @import url('https://db.onlinewebfonts.com/c/8b75d9dcff6a48c35a46656192adf019?family=FSP+DEMO+-+PODIUM+Sharp+4.11');
 
 @import "tailwindcss";
@@ -6,39 +6,108 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-podium: "FSP DEMO - PODIUM Sharp 4.11", sans-serif;
+  --font-podium: "Cinzel", "FSP DEMO - PODIUM Sharp 4.11", serif;
   --font-inter: "Inter", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
   
-  --animate-fade-up: fade-up 0.8s ease-out forwards;
+  --color-gold-50: #FFFDF5;
+  --color-gold-100: #FBF4D7;
+  --color-gold-200: #F6E5A6;
+  --color-gold-300: #F0D575;
+  --color-gold-400: #EABF43;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #B8860B;
+  --color-gold-700: #8C6508;
+  --color-gold-800: #5E4305;
+  --color-gold-900: #332402;
+
+  --color-navy-950: #040814;
+  --color-navy-900: #070F22;
+  --color-navy-850: #0A162F;
+  --color-navy-800: #0E1E3F;
+  --color-navy-700: #152952;
+  
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-fade-in: fade-in 0.8s ease-out forwards;
   --animate-scale-in: scale-in 0.8s ease-out forwards;
+  --animate-shimmer: shimmer 3s infinite linear;
 }
 
 @layer utilities {
   .animate-fade-up-delay-1 {
-    animation: fade-up 0.8s ease-out 0.2s forwards;
+    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
     opacity: 0;
   }
   .animate-fade-up-delay-2 {
-    animation: fade-up 0.8s ease-out 0.4s forwards;
+    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     opacity: 0;
   }
   .animate-fade-up-delay-3 {
-    animation: fade-up 0.8s ease-out 0.6s forwards;
+    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
     opacity: 0;
   }
   .animate-fade-up-delay-4 {
-    animation: fade-up 0.8s ease-out 0.8s forwards;
+    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
     opacity: 0;
   }
   .animate-fade-in-delay {
-    animation: fade-in 0.8s ease-out 0.4s forwards;
+    animation: fade-in 0.8s ease-out 0.3s forwards;
     opacity: 0;
+  }
+  
+  .bg-conclave-radial {
+    background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, rgba(7, 15, 34, 0.4) 40%, rgba(4, 8, 20, 0.95) 80%);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #FBF4D7 0%, #EABF43 45%, #D4AF37 70%, #F6E5A6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gold-subtle {
+    background: linear-gradient(135deg, #FFFDF5 0%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .border-gold-glow {
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+  }
+
+  .border-gold-glow:hover {
+    border-color: rgba(212, 175, 55, 0.65);
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.18);
+  }
+
+  .gold-corner-box {
+    position: relative;
+  }
+  .gold-corner-box::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #D4AF37;
+    border-left: 2px solid #D4AF37;
+  }
+  .gold-corner-box::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid #D4AF37;
+    border-right: 2px solid #D4AF37;
   }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
@@ -46,59 +115,59 @@
   to { opacity: 1; }
 }
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.9); }
+  from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
 }
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
 
-/* §2 — Global focus-visible ring for all interactive elements */
+/* Global focus-visible ring */
 *:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid #D4AF37;
   outline-offset: 2px;
 }
 
-/* Remove default outline so only focus-visible fires */
 *:focus:not(:focus-visible) {
   outline: none;
 }
 
-/* §2 — Active/pressed state for buttons and links */
+/* Active/pressed state for buttons and links */
 button:active:not(:disabled),
 a:active,
 [role="button"]:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
   transition: transform 0.1s ease;
 }
 
-/* §3 — Skip to content link */
+/* Skip to content link */
 .skip-to-content {
   position: absolute;
   left: -9999px;
   top: 0;
   z-index: 9999;
-  padding: 1rem 1.5rem;
-  background: black;
-  color: white;
+  padding: 0.75rem 1.5rem;
+  background: #070F22;
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
   font-size: 0.875rem;
   text-decoration: none;
   font-family: var(--font-inter);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 .skip-to-content:focus {
   left: 1rem;
   top: 1rem;
 }
-:root.dark .skip-to-content {
-  background: white;
-  color: black;
-}
 
-/* §3 — Scroll margin for sticky header offset */
+/* Scroll margin for sticky header offset */
 [id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
-/* §7 — Reduced-motion support */
+/* Reduced-motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -109,13 +178,12 @@ a:active,
     scroll-behavior: auto !important;
   }
 
-  /* Completely disable the hero background video */
   video[autoplay] {
     display: none !important;
   }
 }
 
-/* §6 — Sticky mobile register CTA */
+/* Sticky mobile register CTA */
 .mobile-register-cta {
   position: fixed;
   bottom: 0;
@@ -123,9 +191,9 @@ a:active,
   right: 0;
   z-index: 45;
   padding: 0.75rem 1.5rem;
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(4, 8, 20, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
   display: none;
 }
 @media (max-width: 767px) {

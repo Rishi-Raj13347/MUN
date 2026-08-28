@@ -95,7 +95,7 @@ export async function GET() {
     const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
 
     const dateStr = new Date().toISOString().split("T")[0];
-    const filename = `kpsmun_registrations_${dateStr}.csv`;
+    const filename = `bharat_diplomacy_conclave_registrations_${dateStr}.csv`;
 
     return new Response(csvContent, {
       status: 200,

@@ -1,5 +1,5 @@
 /**
- * KPSMUN 2026 - Automated Local Database Backup Utility
+ * Bharat Diplomacy Conclave 2026 - Automated Local Database Backup Utility
  * 
  * Usage: node scripts/backup-db.mjs
  * Generates timestamped JSON and CSV backups of all database records.
@@ -45,7 +45,7 @@ async function runBackup() {
   const backupDir = path.join(process.cwd(), "backups", `backup_${timestamp}`);
   await mkdir(backupDir, { recursive: true });
 
-  console.log(`\n📦 Starting KPSMUN Database Backup [${now.toLocaleString()}]...`);
+  console.log(`\n📦 Starting Bharat Diplomacy Conclave Database Backup [${now.toLocaleString()}]...`);
 
   const tables = ["committees", "countries_portfolios", "registrations", "eb_members"];
   const summary = {};

@@ -1,27 +1,39 @@
 import { RegistrationForm } from "@/components/sections/RegistrationForm";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Shield, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-black px-6 sm:px-10 lg:px-16 py-12 relative overflow-hidden">
+    <div className="min-h-screen bg-[#040814] text-[#E2E8F0] px-6 sm:px-10 lg:px-16 py-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Header */}
-        <div className="flex justify-between items-center mb-16">
-          <Link href="/" className="inline-flex items-center gap-2 text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors font-inter text-sm uppercase tracking-widest">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
+        <div className="flex justify-between items-center mb-12 border-b border-[#D4AF37]/20 pb-4">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#94A3B8] hover:text-[#D4AF37] transition-colors font-inter text-xs uppercase tracking-widest">
+            <ArrowLeft className="w-4 h-4 text-[#D4AF37]" /> Back to Conclave Home
           </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <Shield className="w-4 h-4 text-[#D4AF37]" />
+            <span className="font-podium text-gold-gradient text-sm tracking-wider uppercase font-semibold">
+              BHARAT DIPLOMACY CONCLAVE
+            </span>
+          </div>
         </div>
         
         {/* Title Section */}
-        <div className="text-center mb-16 relative">
-          <h1 className="relative z-20 font-podium text-4xl sm:text-6xl text-black dark:text-white mb-4 uppercase">Delegate Registration</h1>
-          <div className="w-full max-w-[40rem] h-24 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none bg-radial from-slate-200/50 to-transparent dark:from-white/5 dark:to-transparent blur-2xl" />
-          <p className="font-inter text-black/60 dark:text-white/60 max-w-2xl mx-auto">
-            Secure your seat at MUN 2026. Complete the multi-step form below to reserve your committee and portfolio preferences. 
+        <div className="text-center mb-14 relative max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-1 border border-[#D4AF37]/30 bg-[#071022] mb-3">
+            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+            <span className="font-inter text-xs tracking-[0.25em] text-[#D4AF37] uppercase font-semibold">
+              Delegate Application Portal
+            </span>
+          </div>
+          <h1 className="relative z-20 font-podium text-3xl sm:text-5xl md:text-6xl text-gold-gradient mb-4 uppercase tracking-wide">
+            Delegate Registration
+          </h1>
+          <p className="font-inter text-[#94A3B8] text-sm sm:text-base leading-relaxed">
+            Secure your portfolio at Bharat Diplomacy Conclave 2026. Complete the multi-step form to lock in your ranked chamber preferences.
           </p>
         </div>
 

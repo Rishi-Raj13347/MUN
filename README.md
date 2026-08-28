@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bharat Diplomacy Conclave 2026 (BDC)
 
-## Getting Started
+> **"Negotiate Today. Shape Tomorrow. Lead Bhaarat."**  
+> Official web platform and delegate registration engine for Bharat Diplomacy Conclave 2026.
 
-First, run the development server:
+---
 
+## 🏛️ Overview
+
+**Bharat Diplomacy Conclave** is an elite diplomatic simulation, high-intensity crisis management forum, and executive leadership engineering experience.
+
+### Flagship Chambers & Simulations
+- **National Policy Assembly (NPA)**: Governance crises, national reform, and internal political conflict.
+- **Global Security Council (GSC)**: International deterrence, peace negotiations, and geopolitical conflict.
+- **Strategic War Room (SWR)**: Continuous, unpredictable crisis simulation with real-time intelligence dispatches.
+- **General Assembly (UNGA - DISEC)**: Artificial Intelligence in Warfare & Autonomous Arms Regulation.
+- **All India Political Parties Meet (AIPPM)**: Uniform Civil Code & Legislative Consensus.
+- **International Press Corps (IPC)**: Investigative journalism, live dispatches, and press conferences.
+
+---
+
+## 🎨 Visual Identity & Color Palette
+
+The platform features a royal midnight navy and antique gold visual system:
+- **Base Background**: `#040814` / `#060E1E` (Deep Midnight Royal Navy)
+- **Primary & Accent Gold**: `#D4AF37`, `#F2C94C`, `#EABF43`, `#F6E5A6` (Regal Antique Gold)
+- **Surfaces & Cards**: `#071022`, `#0A162F` (Deep Navy Glassmorphic Cards)
+- **Typography**: Display serif (`Cinzel`, `Playfair Display`) and clean modern sans-serif (`Inter`).
+
+---
+
+## 🚀 Key Features
+
+1. **Real-time Portfolio Matrix**: Live seat availability tracking with atomic temporary holds.
+2. **5-Step Delegate Application**: Category selection (Individual vs. Institutional Delegation), preference ranking, and Razorpay gateway integration.
+3. **Verified Receipt Upload**: Screenshot / PDF proof upload for audit and Secretariat records.
+4. **Passcode-Gated Background Guides**: Soft-gated research portal for verified delegates.
+5. **Live Export Registry**: Server-rendered audit dashboard and `.csv` export for administrative review.
+6. **Built-in Rate Limiting & Resilience**: Sliding-window API rate limiting, custom 404/500 error boundaries, and health monitoring endpoint (`/api/health`).
+
+---
+
+## 🛠️ Getting Started
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment Variables
+Copy `.env.local.example` to `.env.local` and provide your Supabase & Razorpay credentials:
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+RAZORPAY_KEY_ID=rzp_live_xxx
+RAZORPAY_KEY_SECRET=your-secret
+NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_live_xxx
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GUIDES_SESSION_SECRET=your-secure-random-token
+```
 
-## Learn More
+### 3. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the portal.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. Production Build & Export
+```bash
+npm run build
+npm run start
+```

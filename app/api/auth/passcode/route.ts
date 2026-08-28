@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     }
 
     const { passcode } = await req.json();
-    const EXPECTED_PASSCODE = process.env.GUIDES_PASSCODE || "MUN2026";
+    const EXPECTED_PASSCODE = process.env.GUIDES_PASSCODE || "CONCLAVE2026";
 
     if (!passcode || passcode.trim().toUpperCase() !== EXPECTED_PASSCODE.toUpperCase()) {
       return NextResponse.json({ error: "Incorrect passcode. Please check your delegate allotment letter or contact Secretariat." }, { status: 401 });
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     const token = await createGuidesSessionToken();
     
     // A secure soft-gate session token
-    cookieStore.set("kpsmun_guides_session", token, {
+    cookieStore.set("bdc_guides_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

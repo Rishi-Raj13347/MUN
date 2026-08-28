@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/guides/'],
     },
-    sitemap: 'https://kpsmun.example.com/sitemap.xml',
+    sitemap: 'https://bharatdiplomacyconclave.com/sitemap.xml',
   };
 }

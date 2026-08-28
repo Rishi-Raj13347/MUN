@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ArrowRight, CheckCircle2, Upload, AlertCircle, RefreshCw, FileText, Download, ShieldCheck, CreditCard } from "lucide-react";
+import { ArrowRight, CheckCircle2, Upload, AlertCircle, RefreshCw, FileText, Download, ShieldCheck, CreditCard, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { formatINR, getFeeAmountINR } from "@/lib/config/pricing";
 
@@ -119,9 +119,9 @@ export function RegistrationForm() {
 
   const STEP_LABELS = [
     "", 
-    "Registration Type", 
-    "MUN Experience", 
-    "Portfolio Preferences", 
+    "Category Selection", 
+    "Diplomatic Experience", 
+    "Chamber & Portfolio Choices", 
     "Personal Details", 
     "Review & Payment"
   ];
@@ -129,8 +129,8 @@ export function RegistrationForm() {
   const validateStep = (s: number): boolean => {
     const errs: Record<string, string> = {};
     if (s === 3) {
-      if (!formData.committee_pref_1) errs.committee_pref_1 = "Select at least your first committee preference.";
-      if (!formData.country_pref_1 && formData.committee_pref_1) errs.country_pref_1 = "Select a country for your first preference.";
+      if (!formData.committee_pref_1) errs.committee_pref_1 = "Select at least your first chamber preference.";
+      if (!formData.country_pref_1 && formData.committee_pref_1) errs.country_pref_1 = "Select a portfolio for your first preference.";
     }
     if (s === 4) {
       if (!formData.delegate_name.trim()) errs.delegate_name = "Name is required.";
@@ -138,7 +138,7 @@ export function RegistrationForm() {
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) errs.email = "Enter a valid email address.";
       if (!formData.phone.trim()) errs.phone = "Phone number is required.";
       else if (!/^[\d\s+\-()]{7,15}$/.test(formData.phone)) errs.phone = "Enter a valid phone number.";
-      if (formData.type === 'school' && !formData.school_name.trim()) errs.school_name = "School name is required for school delegations.";
+      if (formData.type === 'school' && !formData.school_name.trim()) errs.school_name = "Institution name is required for delegations.";
     }
     setFieldErrors(errs);
     return Object.keys(errs).length === 0;
@@ -158,7 +158,6 @@ export function RegistrationForm() {
     if (typeof window === "undefined") return;
 
     if (orderData.isSimulated || !(window as any).Razorpay || !orderData.keyId) {
-      // If Razorpay keys are not yet configured in environment or SDK not present, allow test verification
       setPendingOrderData({ ...orderData, regId, requiresSimulatedTrigger: true });
       return;
     }
@@ -167,8 +166,8 @@ export function RegistrationForm() {
       key: orderData.keyId,
       amount: orderData.amount,
       currency: orderData.currency || "INR",
-      name: "KPSMUN 2026",
-      description: `Delegate Registration Fee (${formData.type === 'school' ? 'School Delegation' : 'Individual Delegate'})`,
+      name: "Bharat Diplomacy Conclave 2026",
+      description: `Delegate Registration Fee (${formData.type === 'school' ? 'Institutional Delegation' : 'Individual Delegate'})`,
       order_id: orderData.orderId,
       prefill: {
         name: formData.delegate_name,
@@ -176,7 +175,7 @@ export function RegistrationForm() {
         contact: formData.phone,
       },
       theme: {
-        color: "#000000",
+        color: "#D4AF37",
       },
       handler: async function (response: any) {
         setLoading(true);
@@ -219,7 +218,7 @@ export function RegistrationForm() {
     rzp.open();
   };
 
-  // Complete simulated test payment (for dev/demo when keys are not configured)
+  // Simulated test payment
   const handleSimulatedPayment = async () => {
     if (!createdRegistrationId || !pendingOrderData) return;
     setLoading(true);
@@ -249,12 +248,11 @@ export function RegistrationForm() {
     }
   };
 
-  // Main Submit Handler: Creates Registration & Initializes Razorpay Order
+  // Main Submit Handler
   const handleSubmit = async () => {
     setLoading(true);
     setError(null);
     try {
-      // 1. Submit Registration Details to hold the seat
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -267,7 +265,6 @@ export function RegistrationForm() {
       const regId = json.registrationId;
       setCreatedRegistrationId(regId);
 
-      // 2. Create Razorpay Payment Order
       const orderRes = await fetch("/api/razorpay/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -278,8 +275,6 @@ export function RegistrationForm() {
       if (!orderRes.ok) throw new Error(orderJson.error || "Failed to initialize payment gateway");
 
       setPendingOrderData(orderJson);
-
-      // 3. Launch Checkout Modal
       launchRazorpay(orderJson, regId);
 
     } catch (err: any) {
@@ -289,7 +284,7 @@ export function RegistrationForm() {
     }
   };
 
-  // Upload Payment Screenshot Handler
+  // Upload Screenshot Handler
   const handleUploadScreenshot = async () => {
     if (!selectedFile || !confirmedPayment?.registrationId) return;
 
@@ -317,7 +312,6 @@ export function RegistrationForm() {
     }
   };
 
-  // Country status helpers
   const getCountriesForComm = (commId: string) => countries.filter(c => (c.committee_id || c.committee?.id || c.committees?.id) === commId);
   const getCountryStatus = (cName: string, commId: string) => {
     const c = countries.find(c => c.country_name === cName && (c.committee_id || c.committee?.id || c.committees?.id) === commId);
@@ -327,76 +321,76 @@ export function RegistrationForm() {
   const calculatedFeeINR = getFeeAmountINR(formData.type);
 
   // =========================================================================
-  // VIEW: PAYMENT CONFIRMED & SCREENSHOT ATTACHMENT
+  // VIEW: PAYMENT CONFIRMED
   // =========================================================================
   if (confirmedPayment) {
     return (
-      <div className="border border-slate-200 dark:border-white/10 p-6 sm:p-12 max-w-3xl mx-auto bg-slate-100 dark:bg-white/5 animate-fade-in">
+      <div className="border border-[#D4AF37]/40 p-6 sm:p-12 max-w-3xl mx-auto bg-[#071022] shadow-2xl animate-fade-in text-[#E2E8F0]">
         
         {/* Success Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex p-3 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 mb-4">
+          <div className="inline-flex p-3 rounded-full bg-emerald-950 border border-emerald-500 text-emerald-400 mb-4 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
             <CheckCircle2 className="w-12 h-12" />
           </div>
-          <h3 className="font-podium text-3xl sm:text-4xl text-slate-900 dark:text-white uppercase mb-2">
+          <h3 className="font-podium text-2xl sm:text-4xl text-gold-gradient uppercase mb-2">
             Payment & Allotment Confirmed
           </h3>
-          <p className="font-inter text-sm text-slate-600 dark:text-white/70 max-w-md mx-auto">
-            Your payment was successfully processed. Your committee and country portfolio are now officially allotted!
+          <p className="font-inter text-sm text-[#CBD5E1] max-w-md mx-auto">
+            Your application was successfully verified. Your chamber seat is now officially confirmed for Bharat Diplomacy Conclave 2026!
           </p>
         </div>
 
         {/* Allotment & Receipt Card */}
-        <div className="bg-white dark:bg-black border border-slate-300 dark:border-white/20 p-6 sm:p-8 mb-8 space-y-4 shadow-sm">
-          <div className="flex justify-between items-center border-b border-slate-200 dark:border-white/10 pb-4">
+        <div className="bg-[#040814] border border-[#D4AF37]/30 p-6 sm:p-8 mb-8 space-y-4 shadow-xl">
+          <div className="flex justify-between items-center border-b border-[#D4AF37]/20 pb-4">
             <div>
-              <span className="font-inter text-[10px] uppercase tracking-widest text-slate-500 dark:text-white/50 block">Official Allotment</span>
-              <span className="font-podium text-xl sm:text-2xl text-slate-900 dark:text-white">
-                {confirmedPayment.allotted?.committeeCode || "MUN"}: {confirmedPayment.allotted?.country || "Delegate Seat"}
+              <span className="font-inter text-[10px] uppercase tracking-widest text-[#D4AF37] block">Official Portfolio Allotment</span>
+              <span className="font-podium text-xl sm:text-2xl text-[#FFFDF5] mt-0.5 block">
+                {confirmedPayment.allotted?.committeeCode || "CONCLAVE"}: {confirmedPayment.allotted?.country || "Delegate Seat"}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 text-xs font-semibold uppercase tracking-wider font-inter">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950 text-emerald-300 border border-emerald-500 text-xs font-semibold uppercase tracking-wider font-inter">
               <ShieldCheck className="w-3.5 h-3.5" /> Allotted
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 font-inter text-xs pt-2">
             <div>
-              <span className="text-slate-500 dark:text-white/50 uppercase tracking-wider block mb-1">Delegate</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{confirmedPayment.delegateName || formData.delegate_name}</span>
+              <span className="text-[#94A3B8] uppercase tracking-wider block mb-1">Delegate</span>
+              <span className="font-semibold text-[#FFFDF5]">{confirmedPayment.delegateName || formData.delegate_name}</span>
             </div>
             <div>
-              <span className="text-slate-500 dark:text-white/50 uppercase tracking-wider block mb-1">Payment ID</span>
-              <span className="font-mono text-slate-900 dark:text-white truncate block">{confirmedPayment.paymentId}</span>
+              <span className="text-[#94A3B8] uppercase tracking-wider block mb-1">Payment Reference</span>
+              <span className="font-mono text-[#F6E5A6] truncate block">{confirmedPayment.paymentId}</span>
             </div>
             <div>
-              <span className="text-slate-500 dark:text-white/50 uppercase tracking-wider block mb-1">Amount Paid</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{formatINR(confirmedPayment.amount || calculatedFeeINR)}</span>
+              <span className="text-[#94A3B8] uppercase tracking-wider block mb-1">Amount Paid</span>
+              <span className="font-semibold text-emerald-400">{formatINR(confirmedPayment.amount || calculatedFeeINR)}</span>
             </div>
           </div>
         </div>
 
-        {/* SCREENSHOT ATTACHMENT SECTION */}
-        <div className="bg-slate-50 dark:bg-neutral-950 border-2 border-dashed border-slate-300 dark:border-white/20 p-6 sm:p-8 mb-8 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2 text-slate-900 dark:text-white">
-            <Upload className="w-5 h-5 text-slate-700 dark:text-white/80" />
-            <h4 className="font-podium text-lg uppercase">Attach Payment Screenshot / Receipt</h4>
+        {/* Screenshot Upload */}
+        <div className="bg-[#0A162F] border-2 border-dashed border-[#D4AF37]/30 p-6 sm:p-8 mb-8 text-center">
+          <div className="flex items-center justify-center gap-2 mb-2 text-[#FFFDF5]">
+            <Upload className="w-5 h-5 text-[#D4AF37]" />
+            <h4 className="font-podium text-lg uppercase text-[#F6E5A6]">Attach Payment Screenshot / Receipt</h4>
           </div>
-          <p className="font-inter text-xs text-slate-600 dark:text-white/60 mb-6 max-w-lg mx-auto">
-            Please attach a screenshot of your UPI / NetBanking / Razorpay transaction confirmation for organizer verification and audit records.
+          <p className="font-inter text-xs text-[#94A3B8] mb-6 max-w-lg mx-auto">
+            Attach a copy of your transaction receipt for Secretariat audit records and instant WhatsApp dispatch.
           </p>
 
           {uploadedProofUrl ? (
-            <div className="p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-inter text-xs flex flex-col items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              <span>Payment proof screenshot successfully attached and saved with your registration!</span>
+            <div className="p-4 bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 font-inter text-xs flex flex-col items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <span>Payment proof attached and linked with your registration record!</span>
               <a 
                 href={uploadedProofUrl} 
                 target="_blank" 
                 rel="noreferrer" 
-                className="underline font-semibold hover:opacity-80 mt-1"
+                className="underline text-[#D4AF37] font-semibold hover:opacity-80 mt-1"
               >
-                View Uploaded Screenshot ↗
+                View Uploaded Receipt ↗
               </a>
             </div>
           ) : (
@@ -414,9 +408,9 @@ export function RegistrationForm() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-5 py-2.5 border border-slate-300 dark:border-white/30 bg-white dark:bg-black font-inter text-xs uppercase tracking-wider font-semibold hover:bg-slate-50 dark:hover:bg-white/10 transition-colors"
+                  className="px-5 py-2.5 border border-[#D4AF37]/40 bg-[#071022] font-inter text-xs uppercase tracking-wider font-semibold text-[#FFFDF5] hover:bg-[#D4AF37]/10 transition-colors"
                 >
-                  {selectedFile ? `Selected: ${selectedFile.name}` : "Choose Image / File"}
+                  {selectedFile ? `Selected: ${selectedFile.name}` : "Choose Image / PDF"}
                 </button>
 
                 {selectedFile && (
@@ -424,16 +418,16 @@ export function RegistrationForm() {
                     type="button"
                     onClick={handleUploadScreenshot}
                     disabled={uploadingProof}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-black dark:bg-white text-white dark:text-black font-inter text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] font-inter text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50"
                   >
-                    {uploadingProof && <div className="w-3.5 h-3.5 border-2 border-white/20 border-t-white dark:border-t-black rounded-full animate-spin" />}
-                    {uploadingProof ? "Uploading..." : "Upload & Save Proof"}
+                    {uploadingProof && <div className="w-3.5 h-3.5 border-2 border-black/20 border-t-black rounded-full animate-spin" />}
+                    {uploadingProof ? "Uploading..." : "Save Proof"}
                   </button>
                 )}
               </div>
 
               {uploadError && (
-                <div className="p-3 border border-red-500/50 bg-red-500/10 text-red-500 font-inter text-xs max-w-md mx-auto">
+                <div className="p-3 border border-red-500/50 bg-red-950/40 text-red-400 font-inter text-xs max-w-md mx-auto">
                   {uploadError}
                 </div>
               )}
@@ -445,16 +439,16 @@ export function RegistrationForm() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={() => window.print()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-slate-300 dark:border-white/20 px-6 py-3 font-inter text-xs uppercase tracking-widest font-semibold hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#D4AF37]/40 px-6 py-3 font-inter text-xs uppercase tracking-widest font-semibold text-[#FFFDF5] hover:bg-[#D4AF37]/10 transition-colors"
           >
-            <Download className="w-4 h-4" /> Print / Save Receipt
+            <Download className="w-4 h-4 text-[#D4AF37]" /> Print Receipt
           </button>
           
           <Link
             href="/guides"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 font-inter text-xs uppercase tracking-widest font-bold hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-6 py-3 font-inter text-xs uppercase tracking-widest font-bold hover:brightness-110 transition-all"
           >
-            <FileText className="w-4 h-4" /> Access Background Guides
+            <FileText className="w-4 h-4 text-[#040814]" /> Access Background Guides
           </Link>
         </div>
 
@@ -463,31 +457,31 @@ export function RegistrationForm() {
   }
 
   // =========================================================================
-  // VIEW: PENDING PAYMENT / RETRY SCREEN
+  // VIEW: PENDING PAYMENT RETRY
   // =========================================================================
   if (pendingOrderData && !confirmedPayment) {
     return (
-      <div className="border border-slate-200 dark:border-white/10 p-8 sm:p-12 max-w-2xl mx-auto bg-slate-100 dark:bg-white/5 animate-fade-in text-center">
-        <CreditCard className="w-12 h-12 text-slate-800 dark:text-white mx-auto mb-4" />
-        <h3 className="font-podium text-2xl sm:text-3xl text-slate-900 dark:text-white uppercase mb-2">
-          Complete Your Registration Payment
+      <div className="border border-[#D4AF37]/40 p-8 sm:p-12 max-w-2xl mx-auto bg-[#071022] shadow-2xl animate-fade-in text-center text-[#E2E8F0]">
+        <CreditCard className="w-12 h-12 text-[#D4AF37] mx-auto mb-4" />
+        <h3 className="font-podium text-2xl sm:text-3xl text-gold-gradient uppercase mb-2">
+          Complete Registration Payment
         </h3>
-        <p className="font-inter text-xs text-slate-600 dark:text-white/70 mb-6 max-w-md mx-auto">
-          Your seat preferences are temporarily locked. Complete the payment of <strong className="text-slate-900 dark:text-white">{formatINR(pendingOrderData.amountINR || calculatedFeeINR)}</strong> via Razorpay to confirm your allotment.
+        <p className="font-inter text-xs text-[#CBD5E1] mb-6 max-w-md mx-auto">
+          Your seat preferences are temporarily locked. Complete payment of <strong className="text-[#F6E5A6]">{formatINR(pendingOrderData.amountINR || calculatedFeeINR)}</strong> to confirm your allotment.
         </p>
 
         {pendingOrderData.requiresSimulatedTrigger ? (
-          <div className="p-6 bg-slate-50 dark:bg-black border border-slate-300 dark:border-white/20 mb-6">
-            <span className="font-inter text-[11px] uppercase tracking-wider text-slate-500 dark:text-white/60 block mb-3">
-              [Development Test Mode Active]
+          <div className="p-6 bg-[#040814] border border-[#D4AF37]/30 mb-6">
+            <span className="font-inter text-[11px] uppercase tracking-wider text-[#D4AF37] block mb-3">
+              [Test / Sandbox Mode]
             </span>
             <button
               onClick={handleSimulatedPayment}
               disabled={loading}
-              className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 font-inter text-xs font-bold uppercase tracking-widest hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-6 py-3 font-inter text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all"
             >
-              {loading && <div className="w-3.5 h-3.5 border-2 border-white/20 border-t-white dark:border-t-black rounded-full animate-spin" />}
-              Complete Test Payment & Confirm Allotment
+              {loading && <div className="w-3.5 h-3.5 border-2 border-black/20 border-t-black rounded-full animate-spin" />}
+              Complete Verification & Confirm Allotment
             </button>
           </div>
         ) : (
@@ -495,16 +489,16 @@ export function RegistrationForm() {
             <button
               onClick={() => launchRazorpay(pendingOrderData, createdRegistrationId || "")}
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black px-8 py-3.5 font-inter text-xs font-bold uppercase tracking-widest hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors min-w-[220px]"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-8 py-3.5 font-inter text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all min-w-[220px]"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-              Pay with Razorpay
+              Pay via Razorpay
             </button>
           </div>
         )}
 
         {error && (
-          <div className="p-4 border border-red-500/50 bg-red-500/10 text-red-500 font-inter text-xs text-center mb-4">
+          <div className="p-4 border border-red-500/50 bg-red-950/40 text-red-400 font-inter text-xs text-center mb-4">
             {error}
           </div>
         )}
@@ -513,35 +507,38 @@ export function RegistrationForm() {
   }
 
   // =========================================================================
-  // VIEW: MULTI-STEP REGISTRATION FORM
+  // VIEW: 5-STEP FORM
   // =========================================================================
   return (
-    <div className="max-w-3xl mx-auto border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 p-6 sm:p-10 lg:p-16">
+    <div className="max-w-3xl mx-auto border border-[#D4AF37]/30 bg-[#071022] p-6 sm:p-10 lg:p-12 shadow-2xl">
       
-      {/* Progress */}
+      {/* Progress Bar */}
       <div className="flex justify-between items-center mb-4 relative" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={5} aria-label={`Step ${step} of 5: ${STEP_LABELS[step]}`}>
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-px bg-slate-200 dark:bg-white/10 -z-10" />
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-[#0E1E3F] -z-10" />
         {[1, 2, 3, 4, 5].map(num => (
           <div 
             key={num} 
-            className={`w-8 h-8 flex items-center justify-center font-podium text-sm transition-colors
-              ${step >= num ? 'bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white' : 'bg-slate-50 dark:bg-black text-slate-900/30 dark:text-white/30 border border-slate-200 dark:border-white/10'}`}
+            className={`w-8 h-8 flex items-center justify-center font-podium text-sm transition-all duration-300 rounded-full
+              ${step >= num 
+                ? 'bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] font-bold shadow-[0_0_12px_rgba(212,175,55,0.4)]' 
+                : 'bg-[#040814] text-[#94A3B8] border border-[#D4AF37]/30'}`}
             aria-current={step === num ? 'step' : undefined}
           >
             {num}
           </div>
         ))}
       </div>
-      <div className="text-center mb-12 font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60">
-        Step {step} of 5 — {STEP_LABELS[step]}
+      <div className="text-center mb-10 font-inter text-xs tracking-widest uppercase text-[#D4AF37]">
+        Step {step} of 5: {STEP_LABELS[step]}
       </div>
 
-      <div className="min-h-[400px] flex flex-col">
+      <div className="min-h-[380px] flex flex-col">
+        
         {/* STEP 1: Registration Type */}
         {step === 1 && (
           <div className="flex-1 animate-fade-in">
-            <h3 className="font-podium text-2xl text-slate-900 dark:text-white mb-2 uppercase">Registration Type</h3>
-            <p className="font-inter text-xs text-slate-500 dark:text-white/60 mb-8">Select your category to determine registration fee and delegation status.</p>
+            <h3 className="font-podium text-2xl text-gold-gradient mb-2 uppercase">Select Registration Category</h3>
+            <p className="font-inter text-xs text-[#94A3B8] mb-8">Choose individual delegate or institutional delegation pricing.</p>
             
             <div className="grid sm:grid-cols-2 gap-6">
               {(["individual", "school"] as const).map(type => (
@@ -550,20 +547,22 @@ export function RegistrationForm() {
                   onClick={() => setFormData({ ...formData, type })}
                   className={`p-6 border text-left transition-all relative ${
                     formData.type === type 
-                      ? 'border-black dark:border-white bg-slate-200/50 dark:bg-white/10' 
-                      : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/30 hover:bg-slate-100 dark:hover:bg-white/5'
+                      ? 'border-[#D4AF37] bg-[#0A162F] shadow-[0_0_20px_rgba(212,175,55,0.15)]' 
+                      : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50 bg-[#040814]'
                   }`}
                 >
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="font-podium text-xl text-slate-900 dark:text-white uppercase">{type} Delegate</div>
-                    <span className="font-inter font-bold text-xs bg-black/10 dark:bg-white/20 px-2 py-0.5 rounded text-slate-900 dark:text-white">
+                  <div className="flex justify-between items-start mb-3">
+                    <div className="font-podium text-lg text-[#FFFDF5] uppercase">
+                      {type === "individual" ? "Individual Delegate" : "Institutional Delegation"}
+                    </div>
+                    <span className="font-podium font-bold text-xs bg-[#D4AF37]/20 text-[#F6E5A6] border border-[#D4AF37]/40 px-2 py-0.5 rounded">
                       {formatINR(getFeeAmountINR(type))}
                     </span>
                   </div>
-                  <div className="font-inter text-xs text-slate-500 dark:text-white/60 leading-relaxed">
+                  <div className="font-inter text-xs text-[#94A3B8] leading-relaxed">
                     {type === "individual" 
-                      ? "Applying independently, not through a school or faculty advisor." 
-                      : "Applying as part of a recognized school or institutional delegation."}
+                      ? "For independent students, scholars, and young professionals." 
+                      : "For recognized school or college cohorts (10+ delegates)."}
                   </div>
                 </button>
               ))}
@@ -574,28 +573,33 @@ export function RegistrationForm() {
         {/* STEP 2: Experience */}
         {step === 2 && (
           <div className="flex-1 animate-fade-in">
-            <h3 className="font-podium text-2xl text-slate-900 dark:text-white mb-8 uppercase">MUN Experience</h3>
+            <h3 className="font-podium text-2xl text-gold-gradient mb-2 uppercase">Diplomatic Experience</h3>
+            <p className="font-inter text-xs text-[#94A3B8] mb-8">Helps our Executive Board calibrate committee rosters and crisis depth.</p>
             <div className="space-y-6">
               <div>
-                <label htmlFor="prior_conferences" className="block font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 mb-3">Prior Conferences Attended</label>
+                <label htmlFor="prior_conferences" className="block font-inter text-xs tracking-widest uppercase text-[#D4AF37] mb-2 font-semibold">
+                  Prior Conferences Attended
+                </label>
                 <input 
                   id="prior_conferences"
                   type="number"
                   min="0"
                   value={formData.prior_conferences_count}
                   onChange={(e) => setFormData({...formData, prior_conferences_count: parseInt(e.target.value) || 0})}
-                  className="w-full bg-slate-50 dark:bg-black border border-slate-300 dark:border-white/20 p-4 text-slate-900 dark:text-white font-inter focus:outline-none focus:border-black dark:focus:border-white"
+                  className="w-full bg-[#040814] border border-[#D4AF37]/30 p-3.5 text-[#FFFDF5] font-inter text-sm focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
               <div>
-                <label htmlFor="awards" className="block font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 mb-3">Awards & Recognitions (Optional)</label>
+                <label htmlFor="awards" className="block font-inter text-xs tracking-widest uppercase text-[#D4AF37] mb-2 font-semibold">
+                  Awards & Recognitions (Optional)
+                </label>
                 <textarea 
                   id="awards"
                   rows={4}
                   value={formData.awards_summary}
                   onChange={(e) => setFormData({...formData, awards_summary: e.target.value})}
-                  placeholder="E.g., Best Delegate at XYZ MUN 2024..."
-                  className="w-full bg-slate-50 dark:bg-black border border-slate-300 dark:border-white/20 p-4 text-slate-900 dark:text-white font-inter placeholder:text-slate-900/50 dark:placeholder:text-white/50 focus:outline-none focus:border-black dark:focus:border-white resize-none"
+                  placeholder="E.g., Best Delegate at National Conclave 2025, High Commendation..."
+                  className="w-full bg-[#040814] border border-[#D4AF37]/30 p-3.5 text-[#FFFDF5] font-inter text-sm placeholder:text-[#94A3B8]/50 focus:outline-none focus:border-[#D4AF37] resize-none"
                 />
               </div>
             </div>
@@ -605,22 +609,22 @@ export function RegistrationForm() {
         {/* STEP 3: Preferences */}
         {step === 3 && (
           <div className="flex-1 animate-fade-in">
-            <h3 className="font-podium text-2xl text-slate-900 dark:text-white mb-2 uppercase">Portfolio Preferences</h3>
-            <p className="font-inter text-xs text-slate-500 dark:text-white/60 mb-8 leading-relaxed">
-              Select 3 ranked preferences. Yellow dots indicate countries that are currently pending or allotted.
+            <h3 className="font-podium text-2xl text-gold-gradient mb-2 uppercase">Chamber & Portfolio Choices</h3>
+            <p className="font-inter text-xs text-[#94A3B8] mb-8 leading-relaxed">
+              Select 3 ranked preferences across NPA, GSC, SWR, UNGA, AIPPM, or IPC.
             </p>
             
             {dataLoading ? (
-              <div className="flex flex-col items-center justify-center py-12 text-slate-500 dark:text-white/60 space-y-4">
-                <div className="w-8 h-8 border-2 border-slate-300 dark:border-white/20 border-t-black dark:border-t-white rounded-full animate-spin" />
-                <span className="font-inter text-xs tracking-widest uppercase">Loading options...</span>
+              <div className="flex flex-col items-center justify-center py-12 text-[#94A3B8] space-y-4">
+                <div className="w-8 h-8 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin" />
+                <span className="font-inter text-xs tracking-widest uppercase">Loading chambers and portfolios...</span>
               </div>
             ) : dataError ? (
-              <div className="p-6 border border-red-500/50 bg-red-500/10 text-red-500 font-inter text-sm text-center">
+              <div className="p-6 border border-red-500/50 bg-red-950/40 text-red-400 font-inter text-sm text-center">
                 {dataError}
               </div>
             ) : (
-              <div className="space-y-8">
+              <div className="space-y-6">
                 {[1, 2, 3].map((prefNum) => {
                   const commKey = `committee_pref_${prefNum}` as keyof typeof formData;
                   const countryKey = `country_pref_${prefNum}` as keyof typeof formData;
@@ -630,45 +634,47 @@ export function RegistrationForm() {
                   const status = selectedCountryName && selectedCommId ? getCountryStatus(selectedCountryName, selectedCommId) : null;
 
                   return (
-                    <div key={prefNum} className="p-6 border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-black">
-                      <div className="font-podium text-sm text-slate-500 dark:text-white/60 mb-4 tracking-widest uppercase">Preference {prefNum}</div>
+                    <div key={prefNum} className="p-5 border border-[#D4AF37]/25 bg-[#040814]">
+                      <div className="font-podium text-xs text-[#D4AF37] mb-3 tracking-widest uppercase font-semibold">
+                        Preference #{prefNum}
+                      </div>
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor={`committee_pref_${prefNum}`} className="sr-only">Committee Preference {prefNum}</label>
+                          <label htmlFor={`committee_pref_${prefNum}`} className="sr-only">Chamber Preference {prefNum}</label>
                           <select 
                             id={`committee_pref_${prefNum}`}
                             value={selectedCommId}
                             onChange={(e) => setFormData({...formData, [commKey]: e.target.value, [countryKey]: ""})}
-                            className={`w-full bg-slate-100 dark:bg-white/5 border p-3 text-slate-900 dark:text-white font-inter text-sm appearance-none focus:outline-none focus:border-black dark:focus:border-white ${
-                              fieldErrors[commKey] ? 'border-red-500' : 'border-slate-300 dark:border-white/20'
+                            className={`w-full bg-[#071022] border p-3 text-[#FFFDF5] font-inter text-xs appearance-none focus:outline-none focus:border-[#D4AF37] ${
+                              fieldErrors[commKey] ? 'border-red-500' : 'border-[#D4AF37]/30'
                             }`}
                           >
-                            <option value="" className="bg-slate-50 dark:bg-neutral-900 text-slate-900 dark:text-white">Select Committee</option>
-                            {committees.map(c => <option key={c.id} value={c.id} className="bg-slate-50 dark:bg-neutral-900 text-slate-900 dark:text-white">{c.code} - {c.name}</option>)}
+                            <option value="" className="bg-[#071022] text-[#FFFDF5]">Select Chamber</option>
+                            {committees.map(c => <option key={c.id} value={c.id} className="bg-[#071022] text-[#FFFDF5]">{c.code} - {c.name}</option>)}
                           </select>
-                          {fieldErrors[commKey] && <p className="text-red-500 text-xs mt-1 font-inter">{fieldErrors[commKey]}</p>}
+                          {fieldErrors[commKey] && <p className="text-red-400 text-xs mt-1 font-inter">{fieldErrors[commKey]}</p>}
                         </div>
                         
                         <div className="relative">
-                          <label htmlFor={`country_pref_${prefNum}`} className="sr-only">Country Preference {prefNum}</label>
+                          <label htmlFor={`country_pref_${prefNum}`} className="sr-only">Portfolio Preference {prefNum}</label>
                           <select 
                             id={`country_pref_${prefNum}`}
                             value={selectedCountryName}
                             onChange={(e) => setFormData({...formData, [countryKey]: e.target.value})}
                             disabled={!selectedCommId}
-                            className={`w-full bg-slate-100 dark:bg-white/5 border p-3 text-slate-900 dark:text-white font-inter text-sm appearance-none focus:outline-none focus:border-black dark:focus:border-white disabled:opacity-50 ${
-                              fieldErrors[countryKey] ? 'border-red-500' : 'border-slate-300 dark:border-white/20'
+                            className={`w-full bg-[#071022] border p-3 text-[#FFFDF5] font-inter text-xs appearance-none focus:outline-none focus:border-[#D4AF37] disabled:opacity-50 ${
+                              fieldErrors[countryKey] ? 'border-red-500' : 'border-[#D4AF37]/30'
                             }`}
                           >
-                            <option value="" className="bg-slate-50 dark:bg-neutral-900 text-slate-900 dark:text-white">Select Country/Portfolio</option>
+                            <option value="" className="bg-[#071022] text-[#FFFDF5]">Select Country / Portfolio</option>
                             {availableCountries.map(c => (
-                              <option key={c.id} value={c.country_name} className="bg-slate-50 dark:bg-neutral-900 text-slate-900 dark:text-white">{c.country_name}</option>
+                              <option key={c.id} value={c.country_name} className="bg-[#071022] text-[#FFFDF5]">{c.country_name}</option>
                             ))}
                           </select>
                           {status && status !== 'available' && (
-                            <div className="absolute right-12 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-500" title={`Currently ${status}`} />
+                            <div className="absolute right-12 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-400" title={`Currently ${status}`} />
                           )}
-                          {fieldErrors[countryKey] && <p className="text-red-500 text-xs mt-1 font-inter">{fieldErrors[countryKey]}</p>}
+                          {fieldErrors[countryKey] && <p className="text-red-400 text-xs mt-1 font-inter">{fieldErrors[countryKey]}</p>}
                         </div>
                       </div>
                     </div>
@@ -682,70 +688,78 @@ export function RegistrationForm() {
         {/* STEP 4: Personal Details */}
         {step === 4 && (
           <div className="flex-1 animate-fade-in">
-            <h3 className="font-podium text-2xl text-slate-900 dark:text-white mb-8 uppercase">Personal Details</h3>
+            <h3 className="font-podium text-2xl text-gold-gradient mb-8 uppercase">Personal & Contact Details</h3>
             <div className="space-y-6">
               <div>
-                <label htmlFor="delegate_name" className="block font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 mb-3">Full Name</label>
+                <label htmlFor="delegate_name" className="block font-inter text-xs tracking-widest uppercase text-[#D4AF37] mb-2 font-semibold">
+                  Full Legal Name
+                </label>
                 <input 
                   id="delegate_name"
                   type="text"
                   value={formData.delegate_name}
                   onChange={(e) => setFormData({...formData, delegate_name: e.target.value})}
                   onBlur={() => validateStep(4)}
-                  className={`w-full bg-slate-50 dark:bg-black border p-4 text-slate-900 dark:text-white font-inter focus:outline-none focus:border-black dark:focus:border-white ${
-                    fieldErrors.delegate_name ? 'border-red-500' : 'border-slate-300 dark:border-white/20'
+                  className={`w-full bg-[#040814] border p-3.5 text-[#FFFDF5] font-inter text-sm focus:outline-none focus:border-[#D4AF37] ${
+                    fieldErrors.delegate_name ? 'border-red-500' : 'border-[#D4AF37]/30'
                   }`}
                   required
                 />
-                {fieldErrors.delegate_name && <p className="text-red-500 text-xs mt-1 font-inter">{fieldErrors.delegate_name}</p>}
+                {fieldErrors.delegate_name && <p className="text-red-400 text-xs mt-1 font-inter">{fieldErrors.delegate_name}</p>}
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="email" className="block font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 mb-3">Email Address</label>
+                  <label htmlFor="email" className="block font-inter text-xs tracking-widest uppercase text-[#D4AF37] mb-2 font-semibold">
+                    Email Address
+                  </label>
                   <input 
                     id="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
                     onBlur={() => validateStep(4)}
-                    className={`w-full bg-slate-50 dark:bg-black border p-4 text-slate-900 dark:text-white font-inter focus:outline-none focus:border-black dark:focus:border-white ${
-                      fieldErrors.email ? 'border-red-500' : 'border-slate-300 dark:border-white/20'
+                    className={`w-full bg-[#040814] border p-3.5 text-[#FFFDF5] font-inter text-sm focus:outline-none focus:border-[#D4AF37] ${
+                      fieldErrors.email ? 'border-red-500' : 'border-[#D4AF37]/30'
                     }`}
                     required
                   />
-                  {fieldErrors.email && <p className="text-red-500 text-xs mt-1 font-inter">{fieldErrors.email}</p>}
+                  {fieldErrors.email && <p className="text-red-400 text-xs mt-1 font-inter">{fieldErrors.email}</p>}
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 mb-3">Phone Number</label>
+                  <label htmlFor="phone" className="block font-inter text-xs tracking-widest uppercase text-[#D4AF37] mb-2 font-semibold">
+                    WhatsApp Phone Number
+                  </label>
                   <input 
                     id="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
                     onBlur={() => validateStep(4)}
-                    className={`w-full bg-slate-50 dark:bg-black border p-4 text-slate-900 dark:text-white font-inter focus:outline-none focus:border-black dark:focus:border-white ${
-                      fieldErrors.phone ? 'border-red-500' : 'border-slate-300 dark:border-white/20'
+                    className={`w-full bg-[#040814] border p-3.5 text-[#FFFDF5] font-inter text-sm focus:outline-none focus:border-[#D4AF37] ${
+                      fieldErrors.phone ? 'border-red-500' : 'border-[#D4AF37]/30'
                     }`}
                     required
                   />
-                  {fieldErrors.phone && <p className="text-red-500 text-xs mt-1 font-inter">{fieldErrors.phone}</p>}
+                  {fieldErrors.phone && <p className="text-red-400 text-xs mt-1 font-inter">{fieldErrors.phone}</p>}
                 </div>
               </div>
               {formData.type === 'school' && (
                 <div className="animate-fade-in">
-                  <label htmlFor="school_name" className="block font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 mb-3">School Name</label>
+                  <label htmlFor="school_name" className="block font-inter text-xs tracking-widest uppercase text-[#D4AF37] mb-2 font-semibold">
+                    School / University Institution Name
+                  </label>
                   <input 
                     id="school_name"
                     type="text"
                     value={formData.school_name}
                     onChange={(e) => setFormData({...formData, school_name: e.target.value})}
                     onBlur={() => validateStep(4)}
-                    className={`w-full bg-slate-50 dark:bg-black border p-4 text-slate-900 dark:text-white font-inter focus:outline-none focus:border-black dark:focus:border-white ${
-                      fieldErrors.school_name ? 'border-red-500' : 'border-slate-300 dark:border-white/20'
+                    className={`w-full bg-[#040814] border p-3.5 text-[#FFFDF5] font-inter text-sm focus:outline-none focus:border-[#D4AF37] ${
+                      fieldErrors.school_name ? 'border-red-500' : 'border-[#D4AF37]/30'
                     }`}
                     required
                   />
-                  {fieldErrors.school_name && <p className="text-red-500 text-xs mt-1 font-inter">{fieldErrors.school_name}</p>}
+                  {fieldErrors.school_name && <p className="text-red-400 text-xs mt-1 font-inter">{fieldErrors.school_name}</p>}
                 </div>
               )}
             </div>
@@ -755,67 +769,67 @@ export function RegistrationForm() {
         {/* STEP 5: Review & Payment */}
         {step === 5 && (
           <div className="flex-1 animate-fade-in">
-            <h3 className="font-podium text-2xl text-slate-900 dark:text-white mb-2 uppercase">Review & Checkout</h3>
-            <p className="font-inter text-xs text-slate-500 dark:text-white/60 mb-6">Review your registration details and proceed to secure Razorpay checkout.</p>
+            <h3 className="font-podium text-2xl text-gold-gradient mb-2 uppercase">Review & Checkout</h3>
+            <p className="font-inter text-xs text-[#94A3B8] mb-6">Review your registration details and proceed to secure checkout.</p>
             
-            <div className="bg-slate-50/50 dark:bg-black border border-slate-200 dark:border-white/10 p-6 sm:p-8 space-y-6">
+            <div className="bg-[#040814] border border-[#D4AF37]/30 p-6 sm:p-8 space-y-6">
               
-              <div className="grid grid-cols-2 gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
+              <div className="grid grid-cols-2 gap-4 border-b border-[#D4AF37]/20 pb-6">
                 <div>
-                  <div className="text-[10px] tracking-widest text-slate-500 dark:text-white/60 uppercase mb-1">Delegate</div>
-                  <div className="font-inter text-slate-900 dark:text-white font-medium">{formData.delegate_name || "—"}</div>
+                  <div className="text-[10px] tracking-widest text-[#D4AF37] uppercase mb-1">Delegate</div>
+                  <div className="font-inter text-[#FFFDF5] font-semibold">{formData.delegate_name || "—"}</div>
                 </div>
                 <div>
-                  <div className="text-[10px] tracking-widest text-slate-500 dark:text-white/60 uppercase mb-1">Contact</div>
-                  <div className="font-inter text-slate-900 dark:text-white text-sm">{formData.email || "—"}<br/>{formData.phone}</div>
+                  <div className="text-[10px] tracking-widest text-[#D4AF37] uppercase mb-1">Contact</div>
+                  <div className="font-inter text-[#CBD5E1] text-xs leading-relaxed">{formData.email || "—"}<br/>{formData.phone}</div>
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] tracking-widest text-slate-500 dark:text-white/60 uppercase mb-4">Ranked Preferences</div>
-                <div className="space-y-3 font-inter text-sm">
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 dark:text-white/60">#1 {formData.country_pref_1 || "—"}</span>
-                    <span className="text-slate-900 dark:text-white font-medium">{committees.find(c => c.id === formData.committee_pref_1)?.code || "—"}</span>
+                <div className="text-[10px] tracking-widest text-[#D4AF37] uppercase mb-4 font-semibold">Ranked Chamber Choices</div>
+                <div className="space-y-3 font-inter text-xs">
+                  <div className="flex justify-between items-center p-2 bg-[#071022] border border-[#D4AF37]/15">
+                    <span className="text-[#CBD5E1]">#1 {formData.country_pref_1 || "—"}</span>
+                    <span className="text-[#F6E5A6] font-semibold">{committees.find(c => c.id === formData.committee_pref_1)?.code || "—"}</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 dark:text-white/60">#2 {formData.country_pref_2 || "—"}</span>
-                    <span className="text-slate-900 dark:text-white font-medium">{committees.find(c => c.id === formData.committee_pref_2)?.code || "—"}</span>
+                  <div className="flex justify-between items-center p-2 bg-[#071022] border border-[#D4AF37]/15">
+                    <span className="text-[#CBD5E1]">#2 {formData.country_pref_2 || "—"}</span>
+                    <span className="text-[#F6E5A6] font-semibold">{committees.find(c => c.id === formData.committee_pref_2)?.code || "—"}</span>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500 dark:text-white/60">#3 {formData.country_pref_3 || "—"}</span>
-                    <span className="text-slate-900 dark:text-white font-medium">{committees.find(c => c.id === formData.committee_pref_3)?.code || "—"}</span>
+                  <div className="flex justify-between items-center p-2 bg-[#071022] border border-[#D4AF37]/15">
+                    <span className="text-[#CBD5E1]">#3 {formData.country_pref_3 || "—"}</span>
+                    <span className="text-[#F6E5A6] font-semibold">{committees.find(c => c.id === formData.committee_pref_3)?.code || "—"}</span>
                   </div>
                 </div>
               </div>
 
               {/* Fee Breakdown */}
-              <div className="p-4 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex justify-between items-center">
+              <div className="p-4 bg-[#0A162F] border border-[#D4AF37]/40 flex justify-between items-center">
                 <div>
-                  <span className="font-podium text-sm uppercase text-slate-900 dark:text-white block">Registration Fee</span>
-                  <span className="font-inter text-[11px] text-slate-500 dark:text-white/50">{formData.type === 'school' ? 'School Delegation Rate' : 'Individual Delegate Rate'}</span>
+                  <span className="font-podium text-sm uppercase text-[#FFFDF5] block">Registration Fee</span>
+                  <span className="font-inter text-[11px] text-[#D4AF37]">{formData.type === 'school' ? 'Institutional Cohort Rate' : 'Individual Delegate Rate'}</span>
                 </div>
-                <div className="font-podium text-2xl text-slate-900 dark:text-white">
+                <div className="font-podium text-2xl text-gold-gradient font-bold">
                   {formatINR(calculatedFeeINR)}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-200 dark:border-white/10">
+              <div className="pt-2 border-t border-[#D4AF37]/20">
                 <label className="flex items-start gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
                     checked={formData.consent}
                     onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                    className="mt-1 shrink-0 w-4 h-4 border-slate-300 dark:border-white/20 rounded bg-slate-50 dark:bg-black checked:bg-black dark:checked:bg-white checked:border-black dark:checked:border-white focus:ring-black dark:focus:ring-white transition-colors"
+                    className="mt-1 shrink-0 w-4 h-4 border-[#D4AF37]/40 rounded bg-[#071022] checked:bg-[#D4AF37] checked:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors"
                   />
-                  <span className="font-inter text-xs text-slate-500 dark:text-white/60 leading-relaxed group-hover:text-slate-700 dark:group-hover:text-white/80 transition-colors">
-                    I agree to the conference delegate code of conduct and confirm that all details provided are accurate.
+                  <span className="font-inter text-xs text-[#94A3B8] leading-relaxed group-hover:text-[#CBD5E1] transition-colors">
+                    I agree to the Conclave Code of Conduct and confirm that all details provided are accurate.
                   </span>
                 </label>
               </div>
 
               {error && (
-                <div className="mt-4 p-4 border border-red-500/50 bg-red-500/10 text-red-500 font-inter text-xs text-center flex items-center justify-center gap-2">
+                <div className="mt-4 p-4 border border-red-500/50 bg-red-950/40 text-red-400 font-inter text-xs text-center flex items-center justify-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -824,13 +838,13 @@ export function RegistrationForm() {
           </div>
         )}
 
-        {/* Navigation */}
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-white/10 flex justify-between items-center">
+        {/* Form Navigation Controls */}
+        <div className="mt-10 pt-6 border-t border-[#D4AF37]/20 flex justify-between items-center">
           {step > 1 ? (
             <button 
               onClick={handlePrev}
               disabled={loading}
-              className="px-6 py-3 font-inter text-xs tracking-widest uppercase text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors disabled:opacity-50"
+              className="px-6 py-3 font-inter text-xs tracking-widest uppercase text-[#94A3B8] hover:text-[#FFFDF5] transition-colors disabled:opacity-50"
             >
               Back
             </button>
@@ -839,7 +853,7 @@ export function RegistrationForm() {
           {step < 5 ? (
             <button 
               onClick={handleNext}
-              className="flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 font-inter text-xs tracking-widest uppercase font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
+              className="flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-7 py-3.5 font-inter text-xs tracking-widest uppercase font-bold hover:brightness-110 transition-all shadow-md rounded-sm"
             >
               Next Step <ArrowRight className="w-4 h-4" />
             </button>
@@ -847,9 +861,9 @@ export function RegistrationForm() {
             <button 
               onClick={handleSubmit}
               disabled={loading || dataLoading || !!dataError || !formData.consent}
-              className="flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black px-8 py-3.5 font-inter text-xs tracking-widest uppercase font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors disabled:opacity-50 min-w-[220px]"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-8 py-3.5 font-inter text-xs tracking-widest uppercase font-bold hover:brightness-110 transition-all disabled:opacity-50 min-w-[220px] shadow-[0_0_20px_rgba(212,175,55,0.3)] rounded-sm"
             >
-              {loading && <div className="w-4 h-4 border-2 border-white/20 dark:border-slate-300 border-t-white dark:border-t-black rounded-full animate-spin" />}
+              {loading && <div className="w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin" />}
               {loading ? "Processing..." : `Proceed to Pay ${formatINR(calculatedFeeINR)}`}
             </button>
           )}
