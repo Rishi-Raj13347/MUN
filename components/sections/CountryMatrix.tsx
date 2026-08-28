@@ -116,21 +116,33 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
 
         {/* Live Matrix Metrics Overview */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="p-4 bg-[#071022] border border-[#D4AF37]/30 shadow-lg">
-            <span className="font-inter text-[10px] uppercase tracking-widest text-[#94A3B8] block mb-1">Total Portfolios</span>
-            <span className="font-podium text-2xl text-[#FFFDF5] font-bold">{totalSeats}</span>
+          <div className="p-4 bg-[#071022] border border-[#D4AF37]/30 shadow-lg flex items-center justify-between">
+            <div>
+              <span className="font-inter text-[10px] uppercase tracking-widest text-[#94A3B8] block mb-1">Total Portfolios</span>
+              <span className="font-podium text-2xl text-[#FFFDF5] font-bold">{totalSeats}</span>
+            </div>
+            <Sparkles className="w-5 h-5 text-[#D4AF37]/60" />
           </div>
-          <div className="p-4 bg-[#071022] border border-emerald-500/40 shadow-lg">
-            <span className="font-inter text-[10px] uppercase tracking-widest text-emerald-400 block mb-1">Available Seats</span>
-            <span className="font-podium text-2xl text-emerald-400 font-bold">{availableSeats}</span>
+          <div className="p-4 bg-[#071022] border border-emerald-500/40 shadow-lg flex items-center justify-between">
+            <div>
+              <span className="font-inter text-[10px] uppercase tracking-widest text-emerald-400 block mb-1">Available Seats</span>
+              <span className="font-podium text-2xl text-emerald-400 font-bold">{availableSeats}</span>
+            </div>
+            <CheckCircle2 className="w-5 h-5 text-emerald-400/70" />
           </div>
-          <div className="p-4 bg-[#071022] border border-amber-500/40 shadow-lg">
-            <span className="font-inter text-[10px] uppercase tracking-widest text-amber-400 block mb-1">Pending Holds</span>
-            <span className="font-podium text-2xl text-amber-400 font-bold">{pendingSeats}</span>
+          <div className="p-4 bg-[#071022] border border-amber-500/40 shadow-lg flex items-center justify-between">
+            <div>
+              <span className="font-inter text-[10px] uppercase tracking-widest text-amber-400 block mb-1">Pending Holds</span>
+              <span className="font-podium text-2xl text-amber-400 font-bold">{pendingSeats}</span>
+            </div>
+            <Clock className="w-5 h-5 text-amber-400/70" />
           </div>
-          <div className="p-4 bg-[#071022] border border-blue-500/40 shadow-lg">
-            <span className="font-inter text-[10px] uppercase tracking-widest text-blue-400 block mb-1">Confirmed Allotted</span>
-            <span className="font-podium text-2xl text-blue-400 font-bold">{allottedSeats}</span>
+          <div className="p-4 bg-[#071022] border border-blue-500/40 shadow-lg flex items-center justify-between">
+            <div>
+              <span className="font-inter text-[10px] uppercase tracking-widest text-blue-400 block mb-1">Confirmed Allotted</span>
+              <span className="font-podium text-2xl text-blue-400 font-bold">{allottedSeats}</span>
+            </div>
+            <UserCheck className="w-5 h-5 text-blue-400/70" />
           </div>
         </div>
 

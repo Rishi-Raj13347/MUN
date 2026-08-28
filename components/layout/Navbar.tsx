@@ -5,6 +5,8 @@ import { ArrowUpRight, X, Shield, Sparkles } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { usePathname } from "next/navigation";
 
+import Image from "next/image";
+
 const NAV_SECTIONS = ["principles", "chambers", "journey", "matrix", "fees", "faq"];
 const NAV_LABELS: Record<string, string> = {
   principles: "Pillars",
@@ -66,15 +68,21 @@ export function Navbar() {
   return (
     <>
       <nav className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-4 lg:py-5 bg-[#040814]/90 backdrop-blur-md border-b border-[#D4AF37]/20 shadow-2xl">
-        <a href="/" className="flex items-center gap-3 group">
-          <div className="w-8 h-8 rounded-full border border-[#D4AF37]/50 bg-[#071022] flex items-center justify-center text-[#D4AF37] group-hover:border-[#D4AF37] transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-            <Shield className="w-4 h-4" />
+        <a href="/" className="flex items-center gap-3.5 group">
+          <div className="relative w-10 h-10 rounded-full border border-[#D4AF37]/60 overflow-hidden shrink-0 shadow-[0_0_15px_rgba(212,175,55,0.3)] group-hover:border-[#D4AF37] group-hover:scale-105 transition-all">
+            <Image
+              src="/media/logo.png"
+              alt="Bharat Diplomacy Conclave Logo"
+              fill
+              className="object-cover"
+              priority
+            />
           </div>
           <div className="flex flex-col">
-            <span className="font-podium text-gold-gradient font-bold uppercase text-lg sm:text-xl tracking-wider select-none">
+            <span className="font-podium text-gold-gradient font-bold uppercase text-lg sm:text-xl tracking-wider select-none leading-tight">
               BHARAT DIPLOMACY CONCLAVE
             </span>
-            <span className="font-inter text-[9px] tracking-[0.25em] text-[#D4AF37]/80 uppercase -mt-0.5">
+            <span className="font-inter text-[9px] tracking-[0.25em] text-[#D4AF37]/90 uppercase mt-0.5 font-semibold">
               National Model UN & Strategic Policy Forum
             </span>
           </div>
@@ -136,8 +144,18 @@ export function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between px-6 py-5 border-b border-[#D4AF37]/20">
-          <div className="font-podium text-gold-gradient uppercase text-lg tracking-wider select-none">
-            BHARAT DIPLOMACY CONCLAVE
+          <div className="flex items-center gap-3">
+            <div className="relative w-8 h-8 rounded-full border border-[#D4AF37]/60 overflow-hidden shrink-0 shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+              <Image
+                src="/media/logo.png"
+                alt="Bharat Diplomacy Conclave Logo"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="font-podium text-gold-gradient uppercase text-base tracking-wider select-none font-bold">
+              BHARAT DIPLOMACY CONCLAVE
+            </div>
           </div>
           <button
             ref={menuCloseRef}

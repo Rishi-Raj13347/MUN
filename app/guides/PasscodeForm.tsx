@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, Lock, Shield } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import Link from "next/link";
 
 export function PasscodeForm() {
@@ -36,8 +37,14 @@ export function PasscodeForm() {
   return (
     <div className="min-h-screen bg-[#040814] text-[#E2E8F0] flex flex-col justify-center px-6 relative overflow-hidden bg-conclave-radial">
       <div className="m-auto w-full max-w-md border border-[#D4AF37]/30 bg-[#071022] p-8 sm:p-12 text-center shadow-2xl relative z-10">
-        <div className="w-12 h-12 rounded-full border border-[#D4AF37]/40 bg-[#040814] flex items-center justify-center text-[#D4AF37] mx-auto mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-          <Lock className="w-6 h-6" />
+        <div className="relative w-20 h-20 rounded-full border-2 border-[#D4AF37] p-0.5 bg-[#040814] shadow-[0_0_25px_rgba(212,175,55,0.35)] overflow-hidden mx-auto mb-6">
+          <Image
+            src="/media/logo.png"
+            alt="Official Conclave Seal"
+            fill
+            className="object-cover rounded-full"
+            priority
+          />
         </div>
         <h1 className="font-podium text-2xl sm:text-3xl text-gold-gradient mb-2 uppercase tracking-wide">
           Background Guides Portal

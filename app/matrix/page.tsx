@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { CountryMatrix } from "@/components/sections/CountryMatrix";
-import { ArrowLeft, Shield } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -13,8 +14,15 @@ export default function MatrixPage() {
           <Link href="/" className="inline-flex items-center gap-2 text-[#94A3B8] hover:text-[#D4AF37] transition-colors font-inter text-xs uppercase tracking-widest">
             <ArrowLeft className="w-4 h-4 text-[#D4AF37]" /> Back to Conclave Home
           </Link>
-          <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#D4AF37]" />
+          <div className="flex items-center gap-2.5">
+            <div className="relative w-7 h-7 rounded-full border border-[#D4AF37]/60 overflow-hidden shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+              <Image
+                src="/media/logo.png"
+                alt="Bharat Diplomacy Conclave Logo"
+                fill
+                className="object-cover"
+              />
+            </div>
             <span className="font-podium text-gold-gradient text-sm tracking-wider uppercase font-semibold">
               BHARAT DIPLOMACY CONCLAVE
             </span>

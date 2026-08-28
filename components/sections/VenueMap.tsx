@@ -1,4 +1,4 @@
-import { MapPin, Navigation } from "lucide-react";
+import { MapPin, Navigation, Landmark, Layers, Radio } from "lucide-react";
 
 export function VenueMap() {
   return (
@@ -20,16 +20,16 @@ export function VenueMap() {
             The conference is hosted at Krishna Public School, Raipur, featuring dedicated committee chambers, crisis simulation rooms, a central plenary auditorium, and delegate hospitality lounges.
           </p>
           <div className="space-y-3 font-inter text-xs sm:text-sm text-[#E2E8F0]">
-            <div className="flex gap-4 items-center p-3.5 border border-[#D4AF37]/30 bg-[#071022]">
-              <div className="w-2.5 h-2.5 bg-[#D4AF37] rounded-full shadow-[0_0_8px_#D4AF37]" /> 
+            <div className="flex gap-3.5 items-center p-3.5 border border-[#D4AF37]/30 bg-[#071022]">
+              <Landmark className="w-4 h-4 text-[#D4AF37] shrink-0" />
               <span>Central Auditorium (Opening & Closing Plenary)</span>
             </div>
-            <div className="flex gap-4 items-center p-3.5 border border-[#D4AF37]/30 bg-[#071022]">
-              <div className="w-2.5 h-2.5 bg-[#EABF43] rounded-full shadow-[0_0_8px_#EABF43]" /> 
+            <div className="flex gap-3.5 items-center p-3.5 border border-[#D4AF37]/30 bg-[#071022]">
+              <Layers className="w-4 h-4 text-[#EABF43] shrink-0" />
               <span>Committee Block (NPA, GSC, UNGA, AIPPM, IPC)</span>
             </div>
-            <div className="flex gap-4 items-center p-3.5 border border-[#D4AF37]/30 bg-[#071022]">
-              <div className="w-2.5 h-2.5 bg-red-500 rounded-full shadow-[0_0_8px_rgba(239,68,68,0.8)]" /> 
+            <div className="flex gap-3.5 items-center p-3.5 border border-[#D4AF37]/30 bg-[#071022]">
+              <Radio className="w-4 h-4 text-red-400 shrink-0" />
               <span>Crisis Room (Strategic War Room)</span>
             </div>
           </div>

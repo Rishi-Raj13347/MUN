@@ -7,7 +7,6 @@ import {
   Handshake, 
   Trophy, 
   Flame, 
-  CheckCircle2, 
   Award, 
   Users, 
   Building2, 
@@ -21,8 +20,31 @@ import {
   Megaphone, 
   PenTool, 
   Star,
-  ChevronRight
+  ChevronRight,
+  Mic2,
+  Hourglass,
+  ScrollText,
+  Globe2,
+  Zap,
+  ShieldCheck,
+  FileCheck2,
+  GraduationCap,
+  UserCheck2,
+  Landmark,
+  IdCard,
+  UtensilsCrossed,
+  BookOpenCheck,
+  FolderArchive,
+  Headset,
+  Coins,
+  Medal,
+  Gavel,
+  MessagesSquare,
+  Radio,
+  FileSignature,
+  UserPlus
 } from "lucide-react";
+import Image from "next/image";
 import { RulesOfProcedure } from "@/components/sections/RulesOfProcedure";
 import { VenueMap } from "@/components/sections/VenueMap";
 import { CountryMatrix } from "@/components/sections/CountryMatrix";
@@ -60,7 +82,7 @@ export default function LandingPage() {
         <Navbar />
 
         {/* Hero Section */}
-        <main id="main-content" className="relative min-h-[92vh] flex flex-col justify-center px-6 sm:px-10 lg:px-16 pb-20 pt-12 overflow-hidden">
+        <main id="main-content" className="relative min-h-[92vh] flex flex-col justify-center px-6 sm:px-10 lg:px-16 pb-20 pt-8 sm:pt-12 overflow-hidden">
           
           {/* Subtle Ambient Radial Glows */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[900px] h-[400px] bg-[#D4AF37]/15 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -68,6 +90,20 @@ export default function LandingPage() {
 
           <div className="flex flex-col max-w-5xl w-full z-10 mx-auto text-center items-center">
             
+            {/* Floating Official Conclave Emblem */}
+            <div className="animate-fade-up mb-6 relative group">
+              <div className="absolute inset-0 rounded-full bg-[#D4AF37]/30 blur-xl group-hover:bg-[#D4AF37]/50 transition-all duration-500" />
+              <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[#D4AF37] p-1 bg-[#040814]/90 shadow-[0_0_35px_rgba(212,175,55,0.45)] backdrop-blur-md overflow-hidden">
+                <Image
+                  src="/media/logo.png"
+                  alt="Official Bharat Diplomacy Conclave Seal"
+                  fill
+                  className="object-cover rounded-full"
+                  priority
+                />
+              </div>
+            </div>
+
             {/* Top Diplomatic Badge */}
             <div className="animate-fade-up mb-6 inline-flex items-center gap-3 px-5 py-2 rounded-full border border-[#D4AF37]/40 bg-[#071022]/85 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.15)]">
               <Shield className="w-4 h-4 text-[#D4AF37]" />
@@ -184,17 +220,21 @@ export default function LandingPage() {
                 <div className="space-y-4 font-inter text-xs sm:text-sm text-[#94A3B8] leading-relaxed mb-8">
                   <p>Every committee session is organized around established parliamentary rules of procedure:</p>
                   <div className="grid grid-cols-2 gap-3 pt-2">
-                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-[#D4AF37] rounded-full" /> Policy Working Papers
+                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2.5">
+                      <FileText className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span className="text-xs">Policy Working Papers</span>
                     </div>
-                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-[#D4AF37] rounded-full" /> Multilateral Caucuses
+                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2.5">
+                      <MessagesSquare className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span className="text-xs">Multilateral Caucuses</span>
                     </div>
-                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-[#D4AF37] rounded-full" /> Crisis Directives
+                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2.5">
+                      <Radio className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span className="text-xs">Crisis Directives</span>
                     </div>
-                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-[#D4AF37] rounded-full" /> Draft Resolutions
+                    <div className="p-3 bg-[#040814]/90 border border-[#D4AF37]/20 text-[#FFFDF5] flex items-center gap-2.5">
+                      <FileSignature className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span className="text-xs">Draft Resolutions</span>
                     </div>
                   </div>
                 </div>
@@ -388,17 +428,17 @@ export default function LandingPage() {
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-inter text-xs sm:text-sm text-[#E2E8F0]">
                     {[
-                      "Structured public speaking and debate",
-                      "Negotiating under tight time constraints",
-                      "Drafting policy papers and formal resolutions",
-                      "Synthesizing complex geopolitical research",
-                      "Coalition building and consensus formation",
-                      "Crisis management and rapid adaptation",
-                      "Defending state positions with factual rigor",
+                      { title: "Structured public speaking & debate", icon: Mic2 },
+                      { title: "Negotiating under tight time constraints", icon: Hourglass },
+                      { title: "Drafting policy papers & resolutions", icon: ScrollText },
+                      { title: "Synthesizing complex geopolitical research", icon: Globe2 },
+                      { title: "Coalition building & consensus formation", icon: Handshake },
+                      { title: "Crisis management & rapid adaptation", icon: Zap },
+                      { title: "Defending state positions with rigor", icon: ShieldCheck },
                     ].map((skill) => (
-                      <div key={skill} className="flex items-start gap-2.5 p-2.5 bg-[#071022]/90 border border-[#D4AF37]/20 backdrop-blur-sm">
-                        <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-                        <span>{skill}</span>
+                      <div key={skill.title} className="flex items-start gap-2.5 p-2.5 bg-[#071022]/90 border border-[#D4AF37]/20 backdrop-blur-sm">
+                        <skill.icon className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                        <span>{skill.title}</span>
                       </div>
                     ))}
                   </div>
@@ -418,10 +458,19 @@ export default function LandingPage() {
                     &ldquo;A structured platform for students to test their analytical and diplomatic skills in realistic environments.&rdquo;
                   </p>
                 </div>
-                <ul className="space-y-2.5 font-inter text-xs text-[#CBD5E1]">
-                  <li className="flex items-center gap-2">• Verified delegate performance records</li>
-                  <li className="flex items-center gap-2">• Experienced Executive Board mentorship</li>
-                  <li className="flex items-center gap-2">• Delegation coordinator support throughout</li>
+                <ul className="space-y-3 font-inter text-xs text-[#CBD5E1]">
+                  <li className="flex items-center gap-2.5">
+                    <FileCheck2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <span>Verified delegate performance records</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <GraduationCap className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <span>Experienced Executive Board mentorship</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <UserCheck2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <span>Delegation coordinator support throughout</span>
+                  </li>
                 </ul>
               </div>
 
@@ -585,11 +634,11 @@ export default function LandingPage() {
                     price: "₹1,500", 
                     desc: "For independent scholars, high schoolers, and college students.", 
                     perks: [
-                      "Guaranteed chamber placement (NPA, GSC, SWR, UNGA, AIPPM)",
-                      "Official delegate kit, placard, and conference credentials",
-                      "Luncheon, high tea, and refreshments during conference days",
-                      "Official certificate of participation",
-                      "Access to background guides and delegate portals"
+                      { text: "Guaranteed chamber placement (NPA, GSC, SWR, UNGA, AIPPM)", icon: Landmark },
+                      { text: "Official delegate kit, placard, and conference credentials", icon: IdCard },
+                      { text: "Luncheon, high tea, and refreshments during conference days", icon: UtensilsCrossed },
+                      { text: "Official certificate of participation", icon: Award },
+                      { text: "Access to background guides and delegate portals", icon: BookOpenCheck }
                     ] 
                   },
                   { 
@@ -597,11 +646,11 @@ export default function LandingPage() {
                     price: "₹1,200", 
                     desc: "Per delegate. For school and college cohorts of 10 or more delegates.", 
                     perks: [
-                      "Priority ranked portfolio allotment across chambers",
-                      "Complimentary Faculty Advisor pass and hospitality",
-                      "Full delegate kits and institutional participation certificates",
-                      "Eligibility for Best Delegation Championship Trophy",
-                      "Dedicated delegation coordinator support"
+                      { text: "Priority ranked portfolio allotment across chambers", icon: Flame },
+                      { text: "Complimentary Faculty Advisor pass and hospitality", icon: UserPlus },
+                      { text: "Full delegate kits and institutional participation certificates", icon: FolderArchive },
+                      { text: "Eligibility for Best Delegation Championship Trophy", icon: Trophy },
+                      { text: "Dedicated delegation coordinator support", icon: Headset }
                     ] 
                   },
                   { 
@@ -609,10 +658,10 @@ export default function LandingPage() {
                     price: "By Application", 
                     desc: "For experienced committee chairs, vice-chairs, and directors.", 
                     perks: [
-                      "Executive honorarium and accommodation for outstation chairs",
-                      "Official Executive Board certificate and credentials",
-                      "Direct leadership over committee chambers",
-                      "Networking reception with keynote guests and advisors"
+                      { text: "Executive honorarium and accommodation for outstation chairs", icon: Coins },
+                      { text: "Official Executive Board certificate and credentials", icon: Medal },
+                      { text: "Direct leadership over committee chambers", icon: Gavel },
+                      { text: "Networking reception with keynote guests and advisors", icon: Users }
                     ] 
                   },
                 ].map(tier => (
@@ -626,9 +675,9 @@ export default function LandingPage() {
                       <p className="text-[#94A3B8] text-xs font-inter mb-6 min-h-[32px]">{tier.desc}</p>
                       <ul className="space-y-3 font-inter text-xs text-[#CBD5E1] mb-8 border-t border-[#D4AF37]/15 pt-4">
                         {tier.perks.map(p => (
-                          <li key={p} className="flex items-start gap-2.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" /> 
-                            <span className="leading-relaxed">{p}</span>
+                          <li key={p.text} className="flex items-start gap-2.5">
+                            <p.icon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" /> 
+                            <span className="leading-relaxed">{p.text}</span>
                           </li>
                         ))}
                       </ul>
@@ -675,8 +724,15 @@ export default function LandingPage() {
           <footer className="relative border-t border-[#D4AF37]/20 bg-[#03060F]/90 backdrop-blur-md px-6 sm:px-10 lg:px-16 py-20 text-center overflow-hidden">
             
             <div className="relative z-10 max-w-5xl mx-auto">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <Shield className="w-6 h-6 text-[#D4AF37]" />
+              <div className="flex flex-col items-center justify-center gap-3 mb-4">
+                <div className="relative w-16 h-16 rounded-full border border-[#D4AF37]/60 overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                  <Image
+                    src="/media/logo.png"
+                    alt="Official Bharat Diplomacy Conclave Seal"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
                 <div className="font-podium text-gold-gradient text-2xl sm:text-3xl uppercase tracking-widest font-bold">
                   BHARAT DIPLOMACY CONCLAVE
                 </div>

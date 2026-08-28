@@ -3,8 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bharatdiplomacyconclave.com"),
   title: "Bharat Diplomacy Conclave 2026 | Negotiate Today. Shape Tomorrow. Lead Bhaarat.",
-  description: "Official portal for Bharat Diplomacy Conclave 2026 — an elite diplomatic simulation, crisis war rooms, and executive leadership engineering.",
+  description: "Official portal for Bharat Diplomacy Conclave 2026: a premier national diplomatic simulation, crisis war rooms, and executive leadership forum.",
   keywords: [
     "Bharat Diplomacy Conclave",
     "BDC 2026",
@@ -15,17 +16,21 @@ export const metadata: Metadata = {
     "Diplomacy Conclave",
     "Executive Leadership Simulation"
   ],
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
   openGraph: {
     title: "Bharat Diplomacy Conclave 2026",
-    description: "Not everyone is meant to lead nations. Some are chosen to shape them. Join the premier diplomatic simulation.",
+    description: "Where rigorous policy research meets high-stakes multilateral diplomacy. Join the premier national diplomatic simulation.",
     url: "https://bharatdiplomacyconclave.com",
     siteName: "Bharat Diplomacy Conclave",
     images: [
       {
-        url: "https://bharatdiplomacyconclave.com/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Bharat Diplomacy Conclave 2026",
+        url: "/media/logo.png",
+        width: 600,
+        height: 600,
+        alt: "Bharat Diplomacy Conclave 2026 Official Seal",
       },
     ],
     locale: "en_US",
@@ -34,8 +39,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Bharat Diplomacy Conclave 2026",
-    description: "The future is never inherited. It is negotiated. Join the Bharat Diplomacy Conclave.",
-    images: ["https://bharatdiplomacyconclave.com/og-image.jpg"],
+    description: "Where rigorous policy research meets high-stakes multilateral diplomacy. Join the Bharat Diplomacy Conclave.",
+    images: ["/media/logo.png"],
   },
 };
 

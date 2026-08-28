@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { createAdminClient } from "@/lib/supabase/server";
-import { ArrowLeft, Download, FileSpreadsheet, CheckCircle2, Clock, Users, IndianRupee, Shield } from "lucide-react";
+import { ArrowLeft, Download, FileSpreadsheet, CheckCircle2, Clock, Users, IndianRupee } from "lucide-react";
 import Link from "next/link";
 import { formatINR } from "@/lib/config/pricing";
 
@@ -52,8 +53,15 @@ export default async function ExportPage() {
 
         {/* Header */}
         <div className="mb-12 border-b border-[#D4AF37]/20 pb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Shield className="w-5 h-5 text-[#D4AF37]" />
+          <div className="flex items-center gap-3 mb-3">
+            <div className="relative w-8 h-8 rounded-full border border-[#D4AF37]/60 overflow-hidden shadow-[0_0_10px_rgba(212,175,55,0.3)]">
+              <Image
+                src="/media/logo.png"
+                alt="Bharat Diplomacy Conclave Logo"
+                fill
+                className="object-cover"
+              />
+            </div>
             <span className="font-inter text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">Live Secretariat Registry & Audit</span>
           </div>
           <h1 className="font-podium text-3xl sm:text-5xl text-gold-gradient uppercase tracking-wide mb-3">

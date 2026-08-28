@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, CheckCircle2, Upload, AlertCircle, RefreshCw, FileText, Download, ShieldCheck, CreditCard, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -328,15 +329,23 @@ export function RegistrationForm() {
       <div className="border border-[#D4AF37]/40 p-6 sm:p-12 max-w-3xl mx-auto bg-[#071022] shadow-2xl animate-fade-in text-[#E2E8F0]">
         
         {/* Success Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex p-3 rounded-full bg-emerald-950 border border-emerald-500 text-emerald-400 mb-4 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-            <CheckCircle2 className="w-12 h-12" />
+        <div className="text-center mb-8 flex flex-col items-center">
+          <div className="relative w-20 h-20 rounded-full border-2 border-[#D4AF37] p-0.5 bg-[#040814] shadow-[0_0_25px_rgba(212,175,55,0.4)] overflow-hidden mb-4">
+            <Image
+              src="/media/logo.png"
+              alt="Official Conclave Seal"
+              fill
+              className="object-cover rounded-full"
+            />
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950 border border-emerald-500 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+            <CheckCircle2 className="w-4 h-4" /> Official Allotment Confirmed
           </div>
           <h3 className="font-podium text-2xl sm:text-4xl text-gold-gradient uppercase mb-2">
             Payment & Allotment Confirmed
           </h3>
           <p className="font-inter text-sm text-[#CBD5E1] max-w-md mx-auto">
-            Your application was successfully verified. Your chamber seat is now officially confirmed for Bharat Diplomacy Conclave 2026!
+            Your application was successfully verified. Your chamber seat is now officially confirmed for Bharat Diplomacy Conclave 2026.
           </p>
         </div>
 
@@ -461,8 +470,15 @@ export function RegistrationForm() {
   // =========================================================================
   if (pendingOrderData && !confirmedPayment) {
     return (
-      <div className="border border-[#D4AF37]/40 p-8 sm:p-12 max-w-2xl mx-auto bg-[#071022] shadow-2xl animate-fade-in text-center text-[#E2E8F0]">
-        <CreditCard className="w-12 h-12 text-[#D4AF37] mx-auto mb-4" />
+      <div className="border border-[#D4AF37]/40 p-8 sm:p-12 max-w-2xl mx-auto bg-[#071022] shadow-2xl animate-fade-in text-center text-[#E2E8F0] flex flex-col items-center">
+        <div className="relative w-16 h-16 rounded-full border border-[#D4AF37]/60 overflow-hidden shadow-[0_0_15px_rgba(212,175,55,0.3)] mb-4">
+          <Image
+            src="/media/logo.png"
+            alt="Official Conclave Seal"
+            fill
+            className="object-cover"
+          />
+        </div>
         <h3 className="font-podium text-2xl sm:text-3xl text-gold-gradient uppercase mb-2">
           Complete Registration Payment
         </h3>
