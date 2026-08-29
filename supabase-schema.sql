@@ -87,13 +87,21 @@ alter table background_guides enable row level security;
 alter table registrations enable row level security;
 
 -- Public READ access for static content and matrix data
+DROP POLICY IF EXISTS "public_read_committees" ON committees;
 create policy "public_read_committees" on committees for select using (true);
+
+DROP POLICY IF EXISTS "public_read_countries_portfolios" ON countries_portfolios;
 create policy "public_read_countries_portfolios" on countries_portfolios for select using (true);
+
+DROP POLICY IF EXISTS "public_read_eb_members" ON eb_members;
 create policy "public_read_eb_members" on eb_members for select using (true);
+
+DROP POLICY IF EXISTS "public_read_background_guides" ON background_guides;
 create policy "public_read_background_guides" on background_guides for select using (true);
 
 -- Public INSERT access for registrations (delegates submitting forms)
 -- Note: There is NO select, update, or delete policy for registrations on the anon role.
+DROP POLICY IF EXISTS "public_insert_registrations" ON registrations;
 create policy "public_insert_registrations" on registrations for insert with check (true);
 
 -- ==============================================================================

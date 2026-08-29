@@ -82,7 +82,7 @@ export default function NotFound() {
         </p>
 
         {/* Navigation Quadrant */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10 text-left">
           
           <Link
             href="/"

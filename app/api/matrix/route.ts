@@ -1,17 +1,21 @@
 import { NextResponse } from "next/server";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
-import { formattedMatrix } from "@/data/matrix-seed";
+import { createAdminClient } from "@/lib/supabase/server";
+import { formattedMatrix, rawPortfolios } from "@/data/matrix-seed";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabase = await createAdminClient();
 
-    if (url && key) {
-      const supabase = createSupabaseClient(url, key);
-      const { data, error } = await supabase
+    if (supabase) {
+      // 1. Fetch live committees from DB
+      const { data: dbCommittees } = await supabase
+        .from("committees")
+        .select("id, code, name");
+
+      // 2. Fetch live portfolios from DB
+      const { data: dbPortfolios, error: portError } = await supabase
         .from("countries_portfolios")
         .select(`
           id,
@@ -22,12 +26,54 @@ export async function GET() {
         `)
         .order("country_name", { ascending: true });
 
-      if (!error && data && data.length > 0) {
-        return NextResponse.json({ data });
+      // 3. If DB is empty, auto-seed portfolios from real reference list
+      if (!portError && (!dbPortfolios || dbPortfolios.length === 0) && dbCommittees && dbCommittees.length > 0) {
+        const commMap = new Map(dbCommittees.map(c => [c.code, c.id]));
+        
+        const seedRows: { committee_id: string; country_name: string; status: string }[] = [];
+        for (const p of rawPortfolios) {
+          const commId = commMap.get(p.committeeCode);
+          if (commId) {
+            seedRows.push({
+              committee_id: commId,
+              country_name: p.name,
+              status: "available"
+            });
+          }
+        }
+
+        if (seedRows.length > 0) {
+          const { error: seedError } = await supabase
+            .from("countries_portfolios")
+            .insert(seedRows);
+
+          if (!seedError) {
+            // Re-fetch seeded records
+            const { data: freshPortfolios } = await supabase
+              .from("countries_portfolios")
+              .select(`
+                id,
+                country_name,
+                status,
+                committee_id,
+                committee:committees!committee_id(id, code, name)
+              `)
+              .order("country_name", { ascending: true });
+
+            if (freshPortfolios && freshPortfolios.length > 0) {
+              return NextResponse.json({ data: freshPortfolios });
+            }
+          }
+        }
+      }
+
+      // If live records exist in DB, return them
+      if (!portError && dbPortfolios && dbPortfolios.length > 0) {
+        return NextResponse.json({ data: dbPortfolios });
       }
     }
 
-    // Fallback to rich curated Conclave matrix seed (NPA, GSC, SWR, UNGA, AIPPM, IPC)
+    // Fallback: Real Conclave matrix where all portfolios default to available
     return NextResponse.json({ data: formattedMatrix });
   } catch (err: any) {
     console.error("Matrix API Error:", err);

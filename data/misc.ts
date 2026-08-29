@@ -1,9 +1,9 @@
 import { FAQItem, FeeItem } from "@/lib/types";
 
 export const feesData: FeeItem[] = [
-  { type: "Individual Delegate", price: "₹1,500" },
-  { type: "Institutional Delegation (10+ delegates)", price: "₹1,200 / delegate" },
-  { type: "Executive Board / Committee Chair", price: "By Application" },
+  { type: "All-Inclusive Delegate Access Pass", price: "₹1,299" },
+  { type: "Chamber Placements Included", price: "NPA, GSC, SWR, UNGA, AIPPM, IPC" },
+  { type: "Hospitality & Credentials", price: "Full Luncheon, Delegate Kit & Certificates" },
   { type: "Registration Phase", price: "Priority Allotment Active" },
 ];
 
@@ -22,11 +22,11 @@ export const faqData: FAQItem[] = [
   },
   {
     question: "How are country and portfolio allocations determined?",
-    answer: "Allocations depend on preference ranking, delegate experience, and registration timestamp. Once an application is submitted and payment is confirmed, the Secretariat assigns portfolios based on committee balance and preference availability.",
+    answer: "Allocations depend on preference ranking, delegate experience, and registration timestamp. Once an application is submitted, our atomic database system places a temporary seat hold on your preferred portfolio until confirmation.",
   },
   {
-    question: "What is included in the delegate registration fee?",
-    answer: "The registration fee covers official conference accreditation, delegate handbook, background study guides, luncheon and refreshments during conference days, participation certificates, and award eligibility.",
+    question: "What is included in the delegate registration fee (₹1,299)?",
+    answer: "The unified registration fee of ₹1,299 covers official conference accreditation, delegate handbook, background study guides, luncheon and high tea during conference days, verified participation certificates, and award eligibility.",
   },
   {
     question: "What is the official dress code for committee sessions?",

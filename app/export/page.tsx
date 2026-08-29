@@ -29,7 +29,7 @@ export default async function ExportPage() {
     pendingCount = registrations.filter(r => r.payment_status === 'pending' || r.payment_status === 'awaiting_manual_confirmation').length;
     totalRevenue = registrations
       .filter(r => r.payment_status === 'paid')
-      .reduce((sum, r) => sum + (r.amount_paid || (r.type === 'school' ? 1200 : 1500)), 0);
+      .reduce((sum, r) => sum + (r.amount_paid || 1299), 0);
   }
 
   return (
@@ -37,14 +37,14 @@ export default async function ExportPage() {
       <div className="max-w-7xl mx-auto">
         
         {/* Top Nav */}
-        <div className="flex justify-between items-center mb-12 border-b border-[#D4AF37]/20 pb-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-12 border-b border-[#D4AF37]/20 pb-4">
           <Link href="/" className="inline-flex items-center gap-2 text-[#94A3B8] hover:text-[#D4AF37] transition-colors font-inter text-xs uppercase tracking-widest">
             <ArrowLeft className="w-4 h-4 text-[#D4AF37]" /> Back to Conclave Home
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 w-full sm:w-auto">
             <Link 
               href="/api/export/registrations" 
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-5 py-2.5 font-inter text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-md rounded-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-5 py-2.5 font-inter text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-md rounded-sm text-center"
             >
               <Download className="w-4 h-4" /> Download Excel (.CSV)
             </Link>

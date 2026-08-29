@@ -34,10 +34,12 @@ VALUES ('payment_proofs', 'payment_proofs', true)
 ON CONFLICT (id) DO NOTHING;
 
 -- 4. Enable public upload & read access for payment proof receipts
+DROP POLICY IF EXISTS "Public Upload Payment Proofs" ON storage.objects;
 CREATE POLICY "Public Upload Payment Proofs"
 ON storage.objects FOR INSERT
 WITH CHECK (bucket_id = 'payment_proofs');
 
+DROP POLICY IF EXISTS "Public Read Payment Proofs" ON storage.objects;
 CREATE POLICY "Public Read Payment Proofs"
 ON storage.objects FOR SELECT
 USING (bucket_id = 'payment_proofs');

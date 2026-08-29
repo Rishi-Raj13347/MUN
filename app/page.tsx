@@ -52,6 +52,7 @@ import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { Navbar } from "@/components/layout/Navbar";
 import { FAQ } from "@/components/sections/FAQ";
 import { MobileCTA } from "@/components/MobileCTA";
+import { BackgroundVideo } from "@/components/ui/BackgroundVideo";
 import { siteMetadata } from "@/data/site";
 
 export default function LandingPage() {
@@ -60,23 +61,8 @@ export default function LandingPage() {
       {/* Skip to main content for accessibility */}
       <a href="#main-content" className="skip-to-content">Skip to main content</a>
 
-      {/* Global Fixed Background Flags Video (Plays continuously across the whole page) */}
-      <div className="fixed inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/media/hero-poster.jpg"
-          className="w-full h-full object-cover opacity-50 sm:opacity-65 filter brightness-[0.9] contrast-[1.15] saturate-[1.2]"
-          preload="auto"
-        >
-          <source src="/media/hero-video.mp4" type="video/mp4" />
-        </video>
-        {/* Subtle Ambient Navy Tint & Vignettes */}
-        <div className="absolute inset-0 bg-[#040814]/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#040814_95%)] opacity-70" />
-      </div>
+      {/* Global Fixed Background Video (Immediate Autoplay, No Poster Image) */}
+      <BackgroundVideo />
 
       <div className="relative z-10">
         <Navbar />
@@ -129,10 +115,10 @@ export default function LandingPage() {
             </div>
 
             {/* Action CTAs */}
-            <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <div className="animate-fade-up-delay-3 mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto">
               <a
                 href="/register"
-                className="flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] rounded-sm group"
+                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] rounded-sm group text-center"
               >
                 <Sparkles className="w-4 h-4 text-[#040814]" />
                 APPLY FOR DELEGATION
@@ -141,7 +127,7 @@ export default function LandingPage() {
 
               <a
                 href="#chambers"
-                className="flex items-center gap-2 bg-[#071022]/90 hover:bg-[#0A162F] border border-[#D4AF37]/50 hover:border-[#D4AF37] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase text-[#F6E5A6] transition-all rounded-sm shadow-lg backdrop-blur-sm"
+                className="inline-flex items-center justify-center gap-2 bg-[#071022]/90 hover:bg-[#0A162F] border border-[#D4AF37]/50 hover:border-[#D4AF37] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase text-[#F6E5A6] transition-all rounded-sm shadow-lg backdrop-blur-sm text-center"
               >
                 EXPLORE CHAMBERS
               </a>
@@ -153,7 +139,7 @@ export default function LandingPage() {
                 { value: "06", label: "Specialized Chambers", sub: "National & Global Simulations" },
                 { value: "500+", label: "Delegates & Scholars", sub: "Pan-India Participation" },
                 { value: "100%", label: "Real-time Matrix Hold", sub: "Live Seat Allocation" },
-                { value: "₹1,500", label: "Delegate Access", sub: "All-Inclusive Conference Pass" },
+                { value: "₹1,299", label: "Delegate Access", sub: "All-Inclusive Conference Pass" },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col items-center text-center p-2">
                   <span className="font-podium text-gold-gradient text-3xl sm:text-4xl font-bold tracking-tight">
@@ -613,83 +599,73 @@ export default function LandingPage() {
 
           {/* 11. Registration & Allocation Tiers */}
           <section id="fees" className="px-6 sm:px-10 lg:px-16 py-20 sm:py-28 border-t border-[#D4AF37]/20 bg-[#060E1E]/80 backdrop-blur-[2px] relative">
-            <div className="max-w-7xl mx-auto text-center">
+            <div className="max-w-5xl mx-auto text-center">
               <div className="inline-flex items-center gap-2 px-4 py-1 border border-[#D4AF37]/30 bg-[#071022]/90 mb-4 backdrop-blur-sm">
                 <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                 <span className="font-inter text-xs tracking-[0.25em] text-[#D4AF37] uppercase font-semibold">
-                  Fee Structure
+                  Delegate Access Pass
                 </span>
               </div>
               <h2 className="font-podium text-3xl sm:text-5xl text-gold-gradient uppercase tracking-wide mb-4">
-                Registration & Allocation Tiers
+                Registration & Allotment
               </h2>
-              <p className="font-inter text-[#94A3B8] text-sm sm:text-base max-w-[65ch] mx-auto mb-16">
-                Early submission secures preferred ranking in the portfolio allotment queue.
+              <p className="font-inter text-[#94A3B8] text-sm sm:text-base max-w-[65ch] mx-auto mb-14">
+                Early submission secures preferred ranking in the atomic portfolio allotment queue across all six chambers.
               </p>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-                {[
-                  { 
-                    title: "Individual Delegate", 
-                    price: "₹1,500", 
-                    desc: "For independent scholars, high schoolers, and college students.", 
-                    perks: [
-                      { text: "Guaranteed chamber placement (NPA, GSC, SWR, UNGA, AIPPM)", icon: Landmark },
-                      { text: "Official delegate kit, placard, and conference credentials", icon: IdCard },
-                      { text: "Luncheon, high tea, and refreshments during conference days", icon: UtensilsCrossed },
-                      { text: "Official certificate of participation", icon: Award },
-                      { text: "Access to background guides and delegate portals", icon: BookOpenCheck }
-                    ] 
-                  },
-                  { 
-                    title: "Institutional Delegation", 
-                    price: "₹1,200", 
-                    desc: "Per delegate. For school and college cohorts of 10 or more delegates.", 
-                    perks: [
-                      { text: "Priority ranked portfolio allotment across chambers", icon: Flame },
-                      { text: "Complimentary Faculty Advisor pass and hospitality", icon: UserPlus },
-                      { text: "Full delegate kits and institutional participation certificates", icon: FolderArchive },
-                      { text: "Eligibility for Best Delegation Championship Trophy", icon: Trophy },
-                      { text: "Dedicated delegation coordinator support", icon: Headset }
-                    ] 
-                  },
-                  { 
-                    title: "Executive Board / Chair", 
-                    price: "By Application", 
-                    desc: "For experienced committee chairs, vice-chairs, and directors.", 
-                    perks: [
-                      { text: "Executive honorarium and accommodation for outstation chairs", icon: Coins },
-                      { text: "Official Executive Board certificate and credentials", icon: Medal },
-                      { text: "Direct leadership over committee chambers", icon: Gavel },
-                      { text: "Networking reception with keynote guests and advisors", icon: Users }
-                    ] 
-                  },
-                ].map(tier => (
-                  <div 
-                    key={tier.title} 
-                    className="border border-[#D4AF37]/30 p-8 hover:border-[#D4AF37] bg-[#071022]/90 flex flex-col justify-between transition-all duration-300 shadow-xl relative group backdrop-blur-sm"
-                  >
-                    <div>
-                      <h3 className="font-podium text-2xl text-[#FFFDF5] group-hover:text-[#F6E5A6] uppercase mb-2">{tier.title}</h3>
-                      <div className="font-podium text-3xl text-gold-gradient font-bold mb-3 tracking-tight">{tier.price}</div>
-                      <p className="text-[#94A3B8] text-xs font-inter mb-6 min-h-[32px]">{tier.desc}</p>
-                      <ul className="space-y-3 font-inter text-xs text-[#CBD5E1] mb-8 border-t border-[#D4AF37]/15 pt-4">
-                        {tier.perks.map(p => (
-                          <li key={p.text} className="flex items-start gap-2.5">
-                            <p.icon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" /> 
-                            <span className="leading-relaxed">{p.text}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <a 
-                      href="/register" 
-                      className="block text-center w-full py-3.5 border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37] hover:text-[#040814] transition-all text-[#FFFDF5] font-semibold text-xs tracking-widest uppercase rounded-sm shadow-md"
-                    >
-                      Apply for Allotment
-                    </a>
+              {/* Single Prestigious Tier Card */}
+              <div className="max-w-2xl mx-auto border-2 border-[#D4AF37]/40 p-8 sm:p-12 hover:border-[#D4AF37] bg-gradient-to-b from-[#071022]/95 to-[#040814]/95 shadow-2xl relative group backdrop-blur-md text-left">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4AF37]/20 pb-6 mb-8">
+                  <div>
+                    <span className="inline-flex px-3 py-1 text-[10px] tracking-widest uppercase font-bold border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#F6E5A6] mb-2">
+                      Priority Allotment Active
+                    </span>
+                    <h3 className="font-podium text-2xl sm:text-3xl text-[#FFFDF5] group-hover:text-[#F6E5A6] uppercase tracking-wide">
+                      All-Inclusive Delegate Pass
+                    </h3>
+                    <p className="text-[#94A3B8] text-xs font-inter mt-1">
+                      For high school, undergraduate, and independent delegates pan-India.
+                    </p>
                   </div>
-                ))}
+                  <div className="text-left sm:text-right">
+                    <div className="font-podium text-4xl sm:text-5xl text-gold-gradient font-bold tracking-tight">
+                      ₹1,299
+                    </div>
+                    <span className="text-[#D4AF37] text-[10px] font-inter uppercase tracking-widest block mt-0.5">
+                      All Taxes & Accreditation Incl.
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-4 mb-10">
+                  <span className="font-inter text-xs uppercase tracking-widest text-[#D4AF37] font-semibold block mb-3">
+                    Delegate Privileges & Inclusions:
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-inter text-xs text-[#CBD5E1]">
+                    {[
+                      { text: "Guaranteed chamber placement (NPA, GSC, SWR, UNGA, AIPPM, IPC)", icon: Landmark },
+                      { text: "Official delegate kit, placard, folder, and conference credentials", icon: IdCard },
+                      { text: "Full luncheon, high tea, and refreshments during conference days", icon: UtensilsCrossed },
+                      { text: "Official certified accreditation certificate with verified credentials", icon: Award },
+                      { text: "Direct access to background guides, research dossiers, and study manuals", icon: BookOpenCheck },
+                      { text: "Eligibility for Best Delegate, High Commendation, and Special Mention awards", icon: Trophy }
+                    ].map((p) => (
+                      <div key={p.text} className="flex items-start gap-3 p-3 bg-[#040814]/80 border border-[#D4AF37]/15">
+                        <p.icon className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" /> 
+                        <span className="leading-relaxed">{p.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <a 
+                  href="/register" 
+                  className="flex items-center justify-center gap-2.5 w-full py-4 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] font-bold text-xs sm:text-sm tracking-widest uppercase rounded-sm shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-all"
+                >
+                  <Sparkles className="w-4 h-4 text-[#040814]" />
+                  Apply for Portfolio Allotment (₹1,299)
+                  <ArrowUpRight className="w-4 h-4 text-[#040814]" />
+                </a>
               </div>
 
               {/* Closing Banner */}
@@ -707,7 +683,7 @@ export default function LandingPage() {
                 </div>
                 <a
                   href="/register"
-                  className="inline-flex items-center gap-3 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] rounded-sm mt-4"
+                  className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] rounded-sm mt-4 w-full sm:w-auto"
                 >
                   PROCEED TO DELEGATE REGISTRATION
                   <ArrowUpRight className="w-4 h-4" />
@@ -741,7 +717,7 @@ export default function LandingPage() {
                 Where Perspectives Meet • Solutions Emerge • 2026 Edition
               </p>
               
-              <div className="flex flex-wrap justify-center gap-6 sm:gap-10 mb-12 border-t border-b border-[#D4AF37]/15 py-6">
+              <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-10 mb-12 border-t border-b border-[#D4AF37]/15 py-6">
                 {[
                   { name: "Portfolio Matrix", href: "/matrix" },
                   { name: "Registration", href: "/register" },

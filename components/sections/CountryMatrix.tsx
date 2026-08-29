@@ -147,12 +147,12 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
         </div>
 
         {/* Chamber Selection Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none">
+        <div className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-4 mb-6 scrollbar-none">
           {CHAMBER_LIST.map((c) => (
             <button
               key={c.code}
               onClick={() => setCommFilter(c.code)}
-              className={`px-4 py-2.5 whitespace-nowrap text-xs font-inter uppercase tracking-wider font-semibold transition-all border ${
+              className={`shrink-0 px-4 py-2.5 whitespace-nowrap text-xs font-inter uppercase tracking-wider font-semibold transition-all border ${
                 commFilter === c.code
                   ? 'bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.3)]'
                   : 'bg-[#071022] text-[#94A3B8] border-[#D4AF37]/30 hover:text-[#FFFDF5] hover:border-[#D4AF37]/60'
@@ -249,7 +249,17 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-[#FFFDF5] text-sm font-medium">
-                        {row.country_name}
+                        <div className="flex items-center justify-between gap-2">
+                          <span>{row.country_name}</span>
+                          {row.status === 'available' && (
+                            <Link
+                              href={`/register?committee=${comm?.id || row.committee_id || commCode}&country=${encodeURIComponent(row.country_name)}`}
+                              className="hidden sm:inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-semibold text-[#D4AF37] hover:text-[#FFFDF5] transition-colors"
+                            >
+                              Apply <ArrowUpRight className="w-3 h-3" />
+                            </Link>
+                          )}
+                        </div>
                       </td>
                       <td className="px-6 py-4 text-right">
                         <span className={`inline-flex px-3 py-1 text-[10px] tracking-widest uppercase font-bold border ${
@@ -269,16 +279,16 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
         </div>
         
         {/* Footer Actions */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-inter text-[11px] text-[#94A3B8] uppercase tracking-wider">
+        <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+          <p className="font-inter text-[11px] text-[#94A3B8] uppercase tracking-wider text-center md:text-left">
             Showing {visibleData.length} of {filteredData.length} portfolios across chambers
           </p>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full md:w-auto">
             {preview ? (
               <a
                 href="/matrix"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-[#D4AF37] text-xs tracking-widest uppercase bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#FFFDF5] transition-all font-semibold shadow-[0_0_20px_rgba(212,175,55,0.15)] rounded-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#D4AF37] text-xs tracking-widest uppercase bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#FFFDF5] transition-all font-semibold shadow-[0_0_20px_rgba(212,175,55,0.15)] rounded-sm text-center"
               >
                 Open Full Matrix ({data.length} Portfolios)
                 <ArrowUpRight className="w-4 h-4 text-[#D4AF37]" />
@@ -287,7 +297,7 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
               visibleCount < filteredData.length && (
                 <button
                   onClick={() => setVisibleCount(prev => prev + 25)}
-                  className="px-6 py-3 border border-[#D4AF37]/40 text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors text-[#FFFDF5] rounded-sm font-semibold"
+                  className="w-full sm:w-auto px-6 py-3 border border-[#D4AF37]/40 text-xs tracking-widest uppercase hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors text-[#FFFDF5] rounded-sm font-semibold text-center"
                 >
                   Load More Portfolios ({filteredData.length - visibleCount} Remaining)
                 </button>
@@ -296,7 +306,7 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
 
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-6 py-3 text-xs tracking-widest uppercase font-bold hover:brightness-110 transition-all rounded-sm shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] text-[#040814] px-6 py-3 text-xs tracking-widest uppercase font-bold hover:brightness-110 transition-all rounded-sm shadow-md text-center"
             >
               <Sparkles className="w-4 h-4 text-[#040814]" />
               Apply for Seat

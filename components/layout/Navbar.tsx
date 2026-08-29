@@ -107,29 +107,32 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href="/register"
-            className="flex items-center gap-2 border border-[#D4AF37]/60 hover:border-[#D4AF37] px-6 py-2.5 text-[11px] tracking-widest uppercase bg-gradient-to-r from-[#D4AF37]/10 to-[#EABF43]/20 hover:from-[#D4AF37]/20 hover:to-[#EABF43]/30 text-[#FFFDF5] transition-all group font-semibold shadow-[0_0_15px_rgba(212,175,55,0.15)] rounded-sm"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            APPLY NOW
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
+        {/* Right Controls Container (Grouped for Tablet & Mobile) */}
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="hidden md:flex items-center">
+            <a
+              href="/register"
+              className="flex items-center gap-2 border border-[#D4AF37]/60 hover:border-[#D4AF37] px-5 sm:px-6 py-2.5 text-[11px] tracking-widest uppercase bg-gradient-to-r from-[#D4AF37]/10 to-[#EABF43]/20 hover:from-[#D4AF37]/20 hover:to-[#EABF43]/30 text-[#FFFDF5] transition-all group font-semibold shadow-[0_0_15px_rgba(212,175,55,0.15)] rounded-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+              APPLY NOW
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
 
-        <div className="lg:hidden flex items-center gap-3">
-          <button
-            ref={menuOpenBtnRef}
-            onClick={() => setMenuOpen(true)}
-            className="flex flex-col justify-center items-end space-y-1.5 p-2.5 min-w-[44px] min-h-[44px] text-[#D4AF37] group border border-[#D4AF37]/30 bg-[#071022]"
-            aria-label="Open navigation menu"
-            aria-expanded={menuOpen}
-          >
-            <div className="w-6 h-0.5 bg-[#D4AF37] transition-all group-hover:w-5" />
-            <div className="w-6 h-0.5 bg-[#D4AF37]" />
-            <div className="w-4 h-0.5 bg-[#D4AF37] transition-all group-hover:w-6" />
-          </button>
+          <div className="lg:hidden flex items-center">
+            <button
+              ref={menuOpenBtnRef}
+              onClick={() => setMenuOpen(true)}
+              className="flex flex-col justify-center items-end space-y-1.5 p-2.5 min-w-[44px] min-h-[44px] text-[#D4AF37] group border border-[#D4AF37]/30 bg-[#071022]"
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
+            >
+              <div className="w-6 h-0.5 bg-[#D4AF37] transition-all group-hover:w-5" />
+              <div className="w-6 h-0.5 bg-[#D4AF37]" />
+              <div className="w-4 h-0.5 bg-[#D4AF37] transition-all group-hover:w-6" />
+            </button>
+          </div>
         </div>
       </nav>
 

@@ -31,8 +31,8 @@ export async function POST(req: Request) {
     const p3 = pref3 || { committee: committee_pref_3, country: country_pref_3 };
 
     // Server-side validation
-    if (!delegate_name || !email || !phone || !type) {
-      return NextResponse.json({ error: "Missing required fields (Name, Email, Phone, or Type)" }, { status: 400 });
+    if (!delegate_name || !email || !phone) {
+      return NextResponse.json({ error: "Missing required fields (Name, Email, or Phone)" }, { status: 400 });
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
 
     // 2. Insert Registration Row with safe fallback
     const registrationPayload: any = {
-      type,
+      type: type || 'individual',
       delegate_name,
       email,
       phone,
@@ -167,7 +167,7 @@ export async function POST(req: Request) {
       }).match({ id: registrationId });
     }
 
-    const feeAmountINR = getFeeAmountINR(type);
+    const feeAmountINR = getFeeAmountINR();
     const lockedCommitteeObj = (committees || []).find(c => c.id === lockedCommId);
 
     return NextResponse.json({ 

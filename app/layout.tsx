@@ -51,6 +51,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        <link rel="preload" href="/media/hero-video.mp4" as="video" type="video/mp4" />
+      </head>
       <body className="antialiased font-inter overflow-x-hidden bg-[#040814] text-[#E2E8F0] selection:bg-[#D4AF37]/30 selection:text-[#FFFDF5] min-h-screen">
         <ThemeProvider
           attribute="class"

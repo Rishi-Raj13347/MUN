@@ -1,24 +1,20 @@
 /**
  * Bharat Diplomacy Conclave 2026 - Registration Pricing Configuration
  * 
- * Fees can be modified here or overridden via environment variables:
- * - NEXT_PUBLIC_INDIVIDUAL_FEE_INR (default: 1500)
- * - NEXT_PUBLIC_SCHOOL_FEE_INR (default: 1200)
+ * Single uniform Delegate Access Fee: ₹1,299
+ * Can be overridden via NEXT_PUBLIC_DELEGATE_FEE_INR
  */
 
 export const PRICING_CONFIG = {
   currency: "INR",
-  individualDelegateFeeINR: parseInt(process.env.NEXT_PUBLIC_INDIVIDUAL_FEE_INR || "1500", 10),
-  schoolDelegateFeeINR: parseInt(process.env.NEXT_PUBLIC_SCHOOL_FEE_INR || "1200", 10),
+  delegateFeeINR: parseInt(process.env.NEXT_PUBLIC_DELEGATE_FEE_INR || "1299", 10),
 };
 
 /**
- * Get registration fee in INR based on registration type
+ * Get standard delegate registration fee in INR
  */
-export function getFeeAmountINR(type: "individual" | "school"): number {
-  return type === "school" 
-    ? PRICING_CONFIG.schoolDelegateFeeINR 
-    : PRICING_CONFIG.individualDelegateFeeINR;
+export function getFeeAmountINR(_type?: string): number {
+  return PRICING_CONFIG.delegateFeeINR;
 }
 
 /**
