@@ -35,10 +35,18 @@ export async function POST(req: Request) {
     }
 
     if (reg.payment_status === 'paid') {
-      return NextResponse.json({ 
+      return NextResponse.json({
         error: "This registration has already been paid and confirmed.",
-        alreadyPaid: true 
+        alreadyPaid: true
       }, { status: 400 });
+    }
+
+    // Only live ('submitted') registrations may pay — never waitlisted/expired ones,
+    // otherwise money is taken with no seat to confirm.
+    if (reg.status !== 'submitted') {
+      return NextResponse.json({
+        error: "This registration is not currently payable. Please contact the organizers."
+      }, { status: 409 });
     }
 
     // 2. Calculate fee amount
@@ -74,18 +82,25 @@ export async function POST(req: Request) {
         }, { status: 500 });
       }
     } else {
-      // Mock / Simulated dev mode for environments where Razorpay keys haven't been pasted yet
+      // Simulated orders exist ONLY in non-production — in prod, missing keys must
+      // hard-fail instead of minting fake orders that the verify route would accept.
+      if (process.env.NODE_ENV === "production") {
+        console.error("Razorpay keys are not configured in production — order creation disabled.");
+        return NextResponse.json({ error: "Payments are temporarily unavailable. Please try again later." }, { status: 503 });
+      }
       orderId = `order_sim_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       isSimulated = true;
       console.warn("Using simulated Razorpay order because API keys are not configured in environment variables.");
     }
 
-    // 4. Update registration row with order ID
+    // 4. Update registration row with order ID.
+    // NOTE: amount_paid is deliberately NOT set here — it is written only by the
+    // verify/webhook handlers after a genuine payment, so unpaid registrations never
+    // appear as paid amounts in exports.
     await supabase
       .from('registrations')
       .update({
-        razorpay_order_id: orderId,
-        amount_paid: feeINR
+        razorpay_order_id: orderId
       })
       .eq('id', registrationId);
 

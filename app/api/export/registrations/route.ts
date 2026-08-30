@@ -7,7 +7,20 @@ function escapeCSV(val: any): string {
   return `"${str}"`;
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  // Organizer-only endpoint: this CSV contains full delegate PII + payment data.
+  // Auth is a shared organizer token (EXPORT_ADMIN_TOKEN env) passed either as
+  // `Authorization: Bearer <token>` or `?token=` (for browser downloads).
+  // Fails closed: if the token isn't configured, the export is unavailable.
+  const expectedToken = process.env.EXPORT_ADMIN_TOKEN;
+  const authHeader = req.headers.get("authorization") || "";
+  const urlToken = new URL(req.url).searchParams.get("token") || "";
+  const providedToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : urlToken;
+
+  if (!expectedToken || providedToken !== expectedToken) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const supabase = await createAdminClient();
     if (!supabase) {
@@ -107,6 +120,6 @@ export async function GET() {
     });
   } catch (err: any) {
     console.error("CSV Export error:", err);
-    return NextResponse.json({ error: err.message || "Failed to generate CSV export" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to generate CSV export" }, { status: 500 });
   }
 }

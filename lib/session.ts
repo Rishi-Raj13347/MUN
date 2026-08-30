@@ -1,7 +1,11 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-// Secret key for JWT signing. Using a randomly generated string from env, or fallback for dev.
-const secretKey = process.env.GUIDES_SESSION_SECRET || "fallback-secret-for-development-only-do-not-use-in-prod";
+// Secret key for JWT signing. In production this MUST come from the environment —
+// a hardcoded fallback would let anyone who has read the repo forge session tokens.
+const secretKey = process.env.GUIDES_SESSION_SECRET ||
+  (process.env.NODE_ENV === "production"
+    ? (() => { throw new Error("GUIDES_SESSION_SECRET must be set in production"); })()
+    : "dev-only-insecure-secret");
 const encodedKey = new TextEncoder().encode(secretKey);
 
 export async function createGuidesSessionToken(): Promise<string> {

@@ -38,6 +38,16 @@ export async function POST(req: Request) {
     if (!emailRegex.test(email)) {
       return NextResponse.json({ error: "Invalid email format" }, { status: 400 });
     }
+    // Indian mobile numbers with optional country code / separators
+    const phoneRegex = /^\+?[0-9\s\-()]{8,16}$/;
+    if (typeof phone !== "string" || !phoneRegex.test(phone)) {
+      return NextResponse.json({ error: "Invalid phone number format" }, { status: 400 });
+    }
+    // `type` drives pricing and DB constraints — validate before insert
+    const normalizedType = type === "school" ? "school" : type === "individual" ? "individual" : null;
+    if (!normalizedType) {
+      return NextResponse.json({ error: "Invalid registration type" }, { status: 400 });
+    }
 
     const supabase = await createAdminClient();
     if (!supabase) {
@@ -58,13 +68,19 @@ export async function POST(req: Request) {
         sort_order: i + 1,
       }));
 
-      const { data: seeded, error: seedError } = await supabase
+      // upsert (ignore duplicates) so two concurrent cold-start requests can't
+      // double-seed; relies on UNIQUE(code) in the schema (see supabase-schema.sql).
+      const { error: seedError } = await supabase
         .from('committees')
-        .insert(seedRows)
-        .select('id, code, name');
+        .upsert(seedRows, { onConflict: "code", ignoreDuplicates: true });
 
-      if (!seedError && seeded && seeded.length > 0) {
-        committees = seeded;
+      // Re-select regardless of upsert outcome: if a concurrent request won the
+      // seed race, ignoreDuplicates returns no rows for us — fetch the winners' rows.
+      if (!seedError) {
+        const { data: reloaded } = await supabase.from('committees').select('id, code, name');
+        if (reloaded && reloaded.length > 0) {
+          committees = reloaded;
+        }
       }
     }
 
@@ -82,7 +98,7 @@ export async function POST(req: Request) {
 
     // 2. Insert Registration Row with safe fallback
     const registrationPayload: any = {
-      type: type || 'individual',
+      type: normalizedType,
       delegate_name,
       email,
       phone,
@@ -107,9 +123,10 @@ export async function POST(req: Request) {
       .single();
 
     if (regError || !reg) {
+      // Log the raw DB error server-side only — never echo internal details to clients
       console.error("Registration Insert Error:", regError);
-      return NextResponse.json({ 
-        error: `Failed to save registration: ${regError?.message || "Database insert failed"}` 
+      return NextResponse.json({
+        error: "Failed to save registration. Please try again or contact the organizers."
       }, { status: 500 });
     }
 
@@ -185,8 +202,8 @@ export async function POST(req: Request) {
 
   } catch (err: any) {
     console.error("Registration Route Exception:", err);
-    return NextResponse.json({ 
-      error: err.message || "An unexpected error occurred during registration. Please try again." 
+    return NextResponse.json({
+      error: "An unexpected error occurred during registration. Please try again."
     }, { status: 500 });
   }
 }

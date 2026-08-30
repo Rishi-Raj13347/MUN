@@ -2,7 +2,6 @@ import Image from "next/image";
 import { RegistrationForm } from "@/components/sections/RegistrationForm";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function RegisterPage() {
   return (

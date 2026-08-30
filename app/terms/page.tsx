@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Scale, CheckSquare, Award, AlertCircle, Shield } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function TermsPage() {
   return (

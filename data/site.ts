@@ -11,6 +11,6 @@ export const siteMetadata = {
   social: {
     instagram: "https://instagram.com/bharatdiplomacyconclave",
     linkedin: "https://linkedin.com/company/bharat-diplomacy-conclave",
-    email: "mailto:secretariat@bharatdiplomacyconclave.com"
+    email: "secretariat@bharatdiplomacyconclave.com"
   }
 };

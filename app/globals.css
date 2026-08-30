@@ -7,7 +7,7 @@
 
 @theme {
   --font-podium: "Cinzel", "FSP DEMO - PODIUM Sharp 4.11", serif;
-  --font-inter: "Inter", sans-serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   
   --color-gold-50: #FFFDF5;
@@ -27,32 +27,67 @@
   --color-navy-800: #0E1E3F;
   --color-navy-700: #152952;
   
-  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-fade-in: fade-in 0.8s ease-out forwards;
-  --animate-scale-in: scale-in 0.8s ease-out forwards;
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-scale-in: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-shimmer: shimmer 3s infinite linear;
+}
+
+/* Apple Design Typography & Anti-Aliasing Foundations */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
 }
 
 @layer utilities {
   .animate-fade-up-delay-1 {
-    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
     opacity: 0;
   }
   .animate-fade-up-delay-2 {
-    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
     opacity: 0;
   }
   .animate-fade-up-delay-3 {
-    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     opacity: 0;
   }
   .animate-fade-up-delay-4 {
-    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
     opacity: 0;
   }
   .animate-fade-in-delay {
-    animation: fade-in 0.8s ease-out 0.3s forwards;
+    animation: fade-in 0.5s ease-out 0.2s forwards;
     opacity: 0;
+  }
+
+  /* Optical Display Typography */
+  .display-heading {
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    font-optical-sizing: auto;
+  }
+
+  /* Translucent Apple-Style Materials */
+  .glass-panel {
+    background: rgba(7, 16, 34, 0.82);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-panel-subtle {
+    background: rgba(4, 8, 20, 0.75);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   
   .bg-conclave-radial {
@@ -74,6 +109,7 @@
   .border-gold-glow {
     border-color: rgba(212, 175, 55, 0.3);
     box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .border-gold-glow:hover {
@@ -107,7 +143,7 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
@@ -115,7 +151,7 @@
   to { opacity: 1; }
 }
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes shimmer {
@@ -133,12 +169,12 @@
   outline: none;
 }
 
-/* Active/pressed state for buttons and links */
+/* Immediate pointer-down tactile feedback on buttons/links */
 button:active:not(:disabled),
 a:active,
 [role="button"]:active {
   transform: scale(0.98);
-  transition: transform 0.1s ease;
+  transition: transform 0.08s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Skip to content link */

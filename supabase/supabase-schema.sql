@@ -116,6 +116,14 @@ CREATE INDEX IF NOT EXISTS idx_countries_portfolios_reg
 CREATE INDEX IF NOT EXISTS idx_registrations_order_lookup 
   ON registrations (razorpay_order_id);
 
+-- Uniqueness guards: prevent double-seeding on concurrent cold starts and
+-- prevent a single Razorpay payment from confirming multiple registrations.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_committees_code ON committees (code);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_portfolios_committee_country
+  ON countries_portfolios (committee_id, country_name);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_registrations_razorpay_payment_id
+  ON registrations (razorpay_payment_id) WHERE razorpay_payment_id IS NOT NULL;
+
 CREATE INDEX IF NOT EXISTS idx_registrations_payment_status 
   ON registrations (payment_status, status);
 
@@ -136,11 +144,14 @@ select cron.schedule(
   'expire-pending-seat-holds',
   '0 * * * *',
   $$
-    -- Step 1: Mark registrations older than 48 hours as expired
+    -- Step 1: Mark unpaid registrations older than 48 hours as expired.
+    -- The register route writes payment_status = 'pending', so match both legacy
+    -- ('awaiting_manual_confirmation') and current ('pending') values — matching
+    -- only the legacy value silently leaves phantom 'submitted' rows forever.
     UPDATE registrations
     SET status = 'expired'
     WHERE status = 'submitted'
-      AND payment_status = 'awaiting_manual_confirmation'
+      AND payment_status IN ('pending', 'awaiting_manual_confirmation')
       AND created_at < NOW() - INTERVAL '48 hours';
 
     -- Step 2: Release pending seats back to available

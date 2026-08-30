@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ArrowUpRight, X, Shield, Sparkles } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import Image from "next/image";
@@ -67,9 +67,9 @@ export function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-4 lg:py-5 bg-[#040814]/90 backdrop-blur-md border-b border-[#D4AF37]/20 shadow-2xl">
-        <a href="/" className="flex items-center gap-3.5 group">
-          <div className="relative w-10 h-10 rounded-full border border-[#D4AF37]/60 overflow-hidden shrink-0 shadow-[0_0_15px_rgba(212,175,55,0.3)] group-hover:border-[#D4AF37] group-hover:scale-105 transition-all">
+      <nav className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-4 lg:py-5 bg-[#040814]/85 backdrop-blur-xl saturate-180 border-b border-[#D4AF37]/20 shadow-2xl transition-all duration-300">
+        <Link href="/" className="flex items-center gap-3.5 group">
+          <div className="relative w-10 h-10 rounded-full border border-[#D4AF37]/60 overflow-hidden shrink-0 shadow-[0_0_15px_rgba(212,175,55,0.3)] group-hover:border-[#D4AF37] group-hover:scale-105 transition-all duration-300">
             <Image
               src="/media/logo.png"
               alt="Bharat Diplomacy Conclave Logo"
@@ -79,14 +79,14 @@ export function Navbar() {
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-podium text-gold-gradient font-bold uppercase text-lg sm:text-xl tracking-wider select-none leading-tight">
+            <span className="font-podium text-gold-gradient font-bold uppercase text-lg sm:text-xl tracking-tight select-none leading-tight">
               BHARAT DIPLOMACY CONCLAVE
             </span>
             <span className="font-inter text-[9px] tracking-[0.25em] text-[#D4AF37]/90 uppercase mt-0.5 font-semibold">
               National Model UN & Strategic Policy Forum
             </span>
           </div>
-        </a>
+        </Link>
 
         <div className="hidden lg:flex items-center gap-7">
           {NAV_SECTIONS.map((id) => {
@@ -95,7 +95,7 @@ export function Navbar() {
               <a
                 key={id}
                 href={href}
-                className={`font-inter text-xs tracking-widest uppercase transition-all duration-300 ${
+                className={`font-inter text-xs tracking-wider uppercase transition-all duration-200 ${
                   activeSection === id
                     ? 'text-[#F6E5A6] font-semibold border-b-2 border-[#D4AF37] pb-1'
                     : 'text-[#94A3B8] hover:text-[#F6E5A6]'
@@ -110,14 +110,14 @@ export function Navbar() {
         {/* Right Controls Container (Grouped for Tablet & Mobile) */}
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="hidden md:flex items-center">
-            <a
+            <Link
               href="/register"
               className="flex items-center gap-2 border border-[#D4AF37]/60 hover:border-[#D4AF37] px-5 sm:px-6 py-2.5 text-[11px] tracking-widest uppercase bg-gradient-to-r from-[#D4AF37]/10 to-[#EABF43]/20 hover:from-[#D4AF37]/20 hover:to-[#EABF43]/30 text-[#FFFDF5] transition-all group font-semibold shadow-[0_0_15px_rgba(212,175,55,0.15)] rounded-sm"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
               APPLY NOW
               <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </Link>
           </div>
 
           <div className="lg:hidden flex items-center">

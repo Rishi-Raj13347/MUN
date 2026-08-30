@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/guides/'],
+      disallow: ['/api/', '/guides/', '/export/', '/export'],
     },
     sitemap: 'https://bharatdiplomacyconclave.com/sitemap.xml',
   };

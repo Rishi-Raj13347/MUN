@@ -20,7 +20,15 @@ export async function POST(req: Request) {
     }
 
     const { passcode } = await req.json();
-    const EXPECTED_PASSCODE = process.env.GUIDES_PASSCODE || "CONCLAVE2026";
+    const EXPECTED_PASSCODE = process.env.GUIDES_PASSCODE || (process.env.NODE_ENV === "production" ? "" : "CONCLAVE2026");
+
+    if (!EXPECTED_PASSCODE) {
+      console.error("GUIDES_PASSCODE environment variable is not configured");
+      return NextResponse.json(
+        { error: "Passcode service is currently unavailable. Please contact the Secretariat." },
+        { status: 503 }
+      );
+    }
 
     if (!passcode || passcode.trim().toUpperCase() !== EXPECTED_PASSCODE.toUpperCase()) {
       return NextResponse.json({ error: "Incorrect passcode. Please check your delegate allotment letter or contact Secretariat." }, { status: 401 });

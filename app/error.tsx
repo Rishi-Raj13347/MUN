@@ -28,10 +28,17 @@ export default function Error({
     console.error("Conclave Application Error:", error);
   }, [error]);
 
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (retrying) {
+      timer = setTimeout(() => setRetrying(false), 1000);
+    }
+    return () => clearTimeout(timer);
+  }, [retrying]);
+
   const handleReset = () => {
     setRetrying(true);
     reset();
-    setTimeout(() => setRetrying(false), 1000);
   };
 
   return (

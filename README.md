@@ -72,3 +72,32 @@ Open [http://localhost:3000](http://localhost:3000) to view the portal.
 npm run build
 npm run start
 ```
+
+---
+
+## 📁 Repository Structure
+
+```
+.
+├── app/                  # Next.js 16 App Router (pages, layouts, API routes)
+│   ├── api/              # Secure backend endpoints (matrix, register, razorpay, export)
+│   ├── export/           # Organizer registration & revenue audit registry
+│   ├── guides/           # Passcode-gated background guide research portal
+│   ├── matrix/           # Dedicated 156-seat live portfolio matrix
+│   └── register/         # 4-step delegate registration & payment flow
+├── components/           # UI components, layout headers, and section blocks
+│   ├── layout/           # Navbar, footer, and navigation overlays
+│   ├── sections/         # CountryMatrix, RegistrationForm, RulesOfProcedure, etc.
+│   └── ui/               # BackgroundVideo, cards, and animated elements
+├── data/                 # Static references, chamber seeds, and site metadata
+├── docs/                 # Operational, setup, scaling, and recovery guides
+│   ├── SETUP_AND_SCALING_GUIDE.md
+│   ├── ROLLBACK_AND_DISASTER_RECOVERY.md
+│   └── BUGS_AND_ERRORS.md
+├── lib/                  # Server utilities (Supabase clients, Razorpay, rate limits)
+├── public/               # Static brand assets, high-res seal logos, and video media
+├── scripts/              # Maintenance and automated database backup utilities
+└── supabase/             # Postgres schema definitions, RLS policies, and migrations
+    ├── supabase-schema.sql
+    └── supabase-razorpay-migration.sql
+```

@@ -94,16 +94,14 @@ export function RegistrationForm() {
 
   // Dynamically load Razorpay Checkout Script
   useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
+    const scriptId = "razorpay-checkout-sdk";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
   }, []);
 
   // Fetch committees and countries
@@ -561,7 +559,7 @@ export function RegistrationForm() {
           {/* Active Fill Line */}
           <div 
             className="absolute left-6 top-5 -translate-y-1/2 h-0.5 bg-gradient-to-r from-[#D4AF37] to-[#EABF43] -z-0 transition-all duration-500" 
-            style={{ width: `calc(${((step - 1) / (STEPS.length - 1)) * 100}% * 0.88)` }}
+            style={{ width: `calc(${((step - 1) / (STEPS.length - 1))} * (100% - 3rem))` }}
           />
 
           {STEPS.map((s) => {

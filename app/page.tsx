@@ -45,6 +45,7 @@ import {
   UserPlus
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { RulesOfProcedure } from "@/components/sections/RulesOfProcedure";
 import { VenueMap } from "@/components/sections/VenueMap";
 import { CountryMatrix } from "@/components/sections/CountryMatrix";
@@ -116,14 +117,14 @@ export default function LandingPage() {
 
             {/* Action CTAs */}
             <div className="animate-fade-up-delay-3 mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto">
-              <a
+              <Link
                 href="/register"
                 className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] rounded-sm group text-center"
               >
                 <Sparkles className="w-4 h-4 text-[#040814]" />
                 APPLY FOR DELEGATION
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </a>
+              </Link>
 
               <a
                 href="#chambers"
@@ -658,36 +659,14 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <a 
+                <Link 
                   href="/register" 
                   className="flex items-center justify-center gap-2.5 w-full py-4 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] font-bold text-xs sm:text-sm tracking-widest uppercase rounded-sm shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-all"
                 >
                   <Sparkles className="w-4 h-4 text-[#040814]" />
                   Apply for Portfolio Allotment (₹1,299)
                   <ArrowUpRight className="w-4 h-4 text-[#040814]" />
-                </a>
-              </div>
-
-              {/* Closing Banner */}
-              <div className="mt-20 p-8 sm:p-14 bg-gradient-to-b from-[#071022]/95 to-[#040814]/95 border border-[#D4AF37]/40 shadow-2xl text-center max-w-4xl mx-auto backdrop-blur-md">
-                <span className="font-inter text-xs tracking-[0.3em] uppercase text-[#D4AF37] font-semibold">
-                  BHARAT DIPLOMACY CONCLAVE 2026
-                </span>
-                <p className="font-serif italic text-lg sm:text-2xl text-white my-4">
-                  &ldquo;Constructive diplomacy and informed leadership begin with thoughtful dialogue.&rdquo;
-                </p>
-                <div className="my-6 border-t border-b border-[#D4AF37]/20 py-4">
-                  <p className="font-podium text-sm sm:text-base text-[#F6E5A6] uppercase tracking-widest">
-                    NEGOTIATE TODAY. SHAPE TOMORROW. LEAD BHAARAT.
-                  </p>
-                </div>
-                <a
-                  href="/register"
-                  className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#D4AF37] via-[#EABF43] to-[#D4AF37] hover:brightness-110 text-[#040814] px-8 sm:px-10 py-4 text-xs sm:text-sm tracking-widest uppercase font-bold transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] rounded-sm mt-4 w-full sm:w-auto"
-                >
-                  PROCEED TO DELEGATE REGISTRATION
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                </Link>
               </div>
 
             </div>
@@ -696,22 +675,22 @@ export default function LandingPage() {
           {/* 12. FAQ Section */}
           <FAQ />
 
-          {/* 13. Regal Footer */}
-          <footer className="relative border-t border-[#D4AF37]/20 bg-[#03060F]/90 backdrop-blur-md px-6 sm:px-10 lg:px-16 py-20 text-center overflow-hidden">
-            
-            <div className="relative z-10 max-w-5xl mx-auto">
-              <div className="flex flex-col items-center justify-center gap-3 mb-4">
-                <div className="relative w-16 h-16 rounded-full border border-[#D4AF37]/60 overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+          {/* 13. High-Craft Footer */}
+          <footer className="px-6 sm:px-10 lg:px-16 py-16 border-t border-[#D4AF37]/20 bg-[#040814] relative z-10">
+            <div className="max-w-7xl mx-auto text-center">
+              
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="relative w-8 h-8 rounded-full border border-[#D4AF37]/60 overflow-hidden shadow-[0_0_10px_rgba(212,175,55,0.3)]">
                   <Image
                     src="/media/logo.png"
-                    alt="Official Bharat Diplomacy Conclave Seal"
+                    alt="Bharat Diplomacy Conclave Logo"
                     fill
                     className="object-cover"
                   />
                 </div>
-                <div className="font-podium text-gold-gradient text-2xl sm:text-3xl uppercase tracking-widest font-bold">
-                  BHARAT DIPLOMACY CONCLAVE
-                </div>
+                <span className="font-podium text-lg sm:text-xl text-gold-gradient uppercase tracking-wider">
+                  Bharat Diplomacy Conclave
+                </span>
               </div>
               <p className="font-inter text-[#94A3B8] text-xs sm:text-sm mb-10 tracking-widest uppercase">
                 Where Perspectives Meet • Solutions Emerge • 2026 Edition
@@ -719,21 +698,30 @@ export default function LandingPage() {
               
               <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-10 mb-12 border-t border-b border-[#D4AF37]/15 py-6">
                 {[
-                  { name: "Portfolio Matrix", href: "/matrix" },
-                  { name: "Registration", href: "/register" },
-                  { name: "Background Guides", href: "/guides" },
-                  { name: "Official Export", href: "/export" },
-                  { name: "Privacy Policy", href: "/privacy" },
-                  { name: "Terms & Conditions", href: "/terms" },
-                  { name: "Contact Secretariat", href: siteMetadata.social.email },
+                  { name: "Portfolio Matrix", href: "/matrix", isExternal: false },
+                  { name: "Registration", href: "/register", isExternal: false },
+                  { name: "Background Guides", href: "/guides", isExternal: false },
+                  { name: "Privacy Policy", href: "/privacy", isExternal: false },
+                  { name: "Terms & Conditions", href: "/terms", isExternal: false },
+                  { name: "Contact Secretariat", href: `mailto:${siteMetadata.social.email}`, isExternal: true },
                 ].map(link => (
-                  <a 
-                    key={link.name} 
-                    href={link.href} 
-                    className="font-inter text-xs tracking-widest uppercase text-[#94A3B8] hover:text-[#D4AF37] transition-colors p-1"
-                  >
-                    {link.name}
-                  </a>
+                  link.isExternal ? (
+                    <a 
+                      key={link.name} 
+                      href={link.href} 
+                      className="font-inter text-xs tracking-widest uppercase text-[#94A3B8] hover:text-[#D4AF37] transition-colors p-1"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link 
+                      key={link.name} 
+                      href={link.href} 
+                      className="font-inter text-xs tracking-widest uppercase text-[#94A3B8] hover:text-[#D4AF37] transition-colors p-1"
+                    >
+                      {link.name}
+                    </Link>
+                  )
                 ))}
               </div>
 

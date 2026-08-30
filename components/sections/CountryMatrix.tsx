@@ -33,8 +33,11 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
   }, [search, commFilter, statusFilter, preview]);
 
   useEffect(() => {
+    let isInitial = true;
     const fetchData = async () => {
-      setLoading(true);
+      if (isInitial && data.length === 0) {
+        setLoading(true);
+      }
       setError(null);
       try {
         const res = await fetch("/api/matrix");
@@ -43,9 +46,14 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
         setData(json.data || []);
       } catch (err: any) {
         console.error("Failed to fetch matrix", err);
-        setError(err.message || "Failed to load portfolios");
+        if (data.length === 0) {
+          setError(err.message || "Failed to load portfolios");
+        }
       } finally {
-        setLoading(false);
+        if (isInitial) {
+          setLoading(false);
+          isInitial = false;
+        }
       }
     };
     
@@ -286,13 +294,13 @@ export function CountryMatrix({ preview = false }: { preview?: boolean }) {
 
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full md:w-auto">
             {preview ? (
-              <a
+              <Link
                 href="/matrix"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 border border-[#D4AF37] text-xs tracking-widest uppercase bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#FFFDF5] transition-all font-semibold shadow-[0_0_20px_rgba(212,175,55,0.15)] rounded-sm text-center"
               >
                 Open Full Matrix ({data.length} Portfolios)
                 <ArrowUpRight className="w-4 h-4 text-[#D4AF37]" />
-              </a>
+              </Link>
             ) : (
               visibleCount < filteredData.length && (
                 <button

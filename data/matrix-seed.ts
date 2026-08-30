@@ -21,7 +21,7 @@ export const committees: CommitteeSeed[] = [
     name: 'National Policy Assembly',
     agenda: 'Navigating Governance Crises, Federal Reforms, and Internal Political Conflict',
     level: 'Flagship / Advanced',
-    guideUrl: 'https://docs.google.com/document/d/1bdc2026_npa_background_guide/edit?usp=sharing'
+    guideUrl: 'https://docs.google.com/document/d/1bdc2026_npa_background_guide/preview'
   },
   {
     id: 'comm_gsc',
@@ -29,7 +29,7 @@ export const committees: CommitteeSeed[] = [
     name: 'Global Security Council',
     agenda: 'Escalating Geopolitical Tensions, Deterrence Architecture, and Peace Treaties',
     level: 'Flagship / Advanced',
-    guideUrl: 'https://docs.google.com/document/d/1bdc2026_gsc_background_guide/edit?usp=sharing'
+    guideUrl: 'https://docs.google.com/document/d/1bdc2026_gsc_background_guide/preview'
   },
   {
     id: 'comm_swr',
@@ -37,7 +37,7 @@ export const committees: CommitteeSeed[] = [
     name: 'Strategic War Room',
     agenda: 'High-Velocity Crisis Response: Border Escalation and Asymmetric Defense Emergencies',
     level: 'Continuous Crisis',
-    guideUrl: 'https://docs.google.com/document/d/1bdc2026_swr_background_guide/edit?usp=sharing'
+    guideUrl: 'https://docs.google.com/document/d/1bdc2026_swr_background_guide/preview'
   },
   {
     id: 'comm_unga',
@@ -45,7 +45,7 @@ export const committees: CommitteeSeed[] = [
     name: 'General Assembly (DISEC)',
     agenda: 'Geopolitical Ramifications of Autonomous Weapons and Artificial Intelligence in Warfare',
     level: 'Intermediate',
-    guideUrl: 'https://docs.google.com/document/d/1bdc2026_unga_background_guide/edit?usp=sharing'
+    guideUrl: 'https://docs.google.com/document/d/1bdc2026_unga_background_guide/preview'
   },
   {
     id: 'comm_aippm',
@@ -53,7 +53,7 @@ export const committees: CommitteeSeed[] = [
     name: 'All India Political Parties Meet',
     agenda: 'Review of the Uniform Civil Code, Electoral Reforms, and Legislative Consensus',
     level: 'Advanced',
-    guideUrl: 'https://docs.google.com/document/d/1bdc2026_aippm_background_guide/edit?usp=sharing'
+    guideUrl: 'https://docs.google.com/document/d/1bdc2026_aippm_background_guide/preview'
   },
   {
     id: 'comm_ipc',
@@ -61,7 +61,7 @@ export const committees: CommitteeSeed[] = [
     name: 'International Press Corps',
     agenda: 'Real-time Diplomatic Reporting, Press Briefings, Exposés, and Editorial Scrutiny',
     level: 'All Levels',
-    guideUrl: 'https://docs.google.com/document/d/1bdc2026_ipc_background_guide/edit?usp=sharing'
+    guideUrl: 'https://docs.google.com/document/d/1bdc2026_ipc_background_guide/preview'
   },
 ];
 

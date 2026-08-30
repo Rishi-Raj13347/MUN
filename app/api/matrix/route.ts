@@ -43,9 +43,11 @@ export async function GET() {
         }
 
         if (seedRows.length > 0) {
+          // upsert (ignore duplicates) so two concurrent cold-start requests can't
+          // double-seed; relies on UNIQUE(committee_id, country_name) in the schema.
           const { error: seedError } = await supabase
             .from("countries_portfolios")
-            .insert(seedRows);
+            .upsert(seedRows, { onConflict: "committee_id,country_name", ignoreDuplicates: true });
 
           if (!seedError) {
             // Re-fetch seeded records

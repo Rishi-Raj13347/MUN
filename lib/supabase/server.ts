@@ -5,7 +5,7 @@ export async function createClient() {
   const cookieStore = await cookies()
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
   if (!url || !key) {
     console.warn("Supabase environment variables are missing.")
@@ -34,10 +34,12 @@ export async function createClient() {
   )
 }
 
-// For privileged operations (like locking a country), use the Service Role Key with safe fallback
+// For privileged operations (like locking a country). Requires the Service Role
+// Key — NEVER falls back to the anon key, because privileged writes under RLS
+// with the anon key silently no-op (seats never lock, payments never recorded).
 export async function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
 
   if (!url || !key) {
     return null

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { CountryMatrix } from "@/components/sections/CountryMatrix";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function MatrixPage() {
   return (

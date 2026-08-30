@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
   const startTime = Date.now();
   let dbStatus = "unknown";
   let dbLatencyMs = 0;
@@ -30,14 +30,38 @@ export async function GET() {
     dbError = err.message;
   }
 
+  const isHealthy = dbStatus === "healthy" || dbStatus === "unconfigured";
+  const uptimeSeconds = Math.floor(process.uptime());
+
+  // Check if caller is authorized for detailed diagnostics
+  const expectedToken = process.env.EXPORT_ADMIN_TOKEN;
+  const authHeader = req.headers.get("authorization") || "";
+  const urlToken = new URL(req.url).searchParams.get("token") || "";
+  const providedToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : urlToken;
+  const isAuthorized = !!(expectedToken && providedToken === expectedToken) || process.env.NODE_ENV !== "production";
+
+  // Public health check payload
+  if (!isAuthorized) {
+    return NextResponse.json(
+      {
+        status: isHealthy ? "healthy" : "degraded",
+        timestamp: new Date().toISOString(),
+        uptimeSeconds,
+      },
+      {
+        status: isHealthy ? 200 : 503,
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+        },
+      }
+    );
+  }
+
+  // Detailed diagnostics for authorized organizers/monitoring
   const isRazorpayConfigured = !!(
     process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
   );
-
   const mem = process.memoryUsage();
-  const uptimeSeconds = Math.floor(process.uptime());
-
-  const isHealthy = dbStatus === "healthy" || dbStatus === "unconfigured";
 
   return NextResponse.json(
     {
